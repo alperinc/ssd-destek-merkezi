@@ -1,0 +1,174 @@
+﻿@model Orion_GKK_UI.Dtos.KontrolFormuDtos.CreateKontrolFormuDto
+
+@{
+    ViewData["Title"] = "Kontrol Formu Ekle";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- Select2 JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-database me-2"></i>
+                    Bu sayfa kontrol formu eklemek içindir.
+                    <br>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">Yeni Kontrol Formu</h3>
+                    <a href="@Url.Action("Index", "KontrolFormu")" class="btn btn-lg btn-lg-square btn-dark m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+
+                <form asp-action="Create" method="post" class="form-horizontal">
+                    <div class="form-group">
+                        <span asp-validation-for="kf_tarih" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kf_isemrino_search" class="text-primary mb-0" style="font-weight: bold;">İş Emri Ara</label>
+                        <div class="input-group mb-2">
+                            <span class="input-group-text bg-primary text-white" id="basic-addon1">
+                                <i class="fa fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control bg-primary text-white" id="kf_isemrino_search" placeholder="Listelenecek İş Emrini Ara..." aria-label="Search" aria-describedby="basic-addon1" style="color: white;">
+                        </div>
+                        <select asp-for="kf_isemrino" class="form-control mt-2" asp-items="ViewBag.IsemriList" id="kf_isemrino"></select>
+                        <span asp-validation-for="kf_isemrino" class="text-danger"></span>
+                    </div>
+
+                    <label for="kf_urunkodu" class="text-primary mb-0" style="font-weight: bold;">Detaylar</label>
+
+                    <!-- Ürün Kodu Input -->
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-text bg-primary text-white" id="basic-addon1">
+                                <i class="fa fa-cube"></i>
+                            </span>
+                            <input asp-for="kf_urunkodu" class="form-control bg-primary text-white" id="kf_urunkodu" readonly aria-describedby="basic-addon1" />
+                        </div>
+                        <span asp-validation-for="kf_urunkodu" class="text-danger"></span>
+                    </div>
+
+                    <!-- Ürün Adı Input -->
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-text bg-primary text-white" id="basic-addon2">
+                                <i class="fa fa-tag"></i>
+                            </span>
+                            <input asp-for="kf_urunadi" class="form-control bg-primary text-white" id="kf_urunadi" readonly aria-describedby="basic-addon2" />
+                        </div>
+                        <span asp-validation-for="kf_urunadi" class="text-danger"></span>
+                    </div>
+
+                    <!-- Müşteri Input -->
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-text bg-primary text-white" id="basic-addon3">
+                                <i class="fa fa-user"></i>
+                            </span>
+                            <input asp-for="kf_musteri" class="form-control bg-primary text-white" id="kf_musteri" readonly aria-describedby="basic-addon3" />
+                        </div>
+                        <span asp-validation-for="kf_musteri" class="text-danger"></span>
+                    </div>
+
+                   @*  <div class="form-group">
+                        <label for="kf_partiadedi" class="text-primary mb-0" style="font-weight: bold;">Parti Miktar</label>
+                        <input asp-for="kf_partiadedi" class="form-control" type="number" min="0" max="99999" oninput="validateMax(this);" />
+                        <span asp-validation-for="kf_partiadedi" class="text-danger"></span>
+                    </div> *@
+                    <input type="hidden" asp-for="kf_partiadedi" value="1" />
+
+
+                    <div class="mb-3">
+                        <label for="kf_kontroleden" class="text-primary mb-0" style="font-weight: bold;">Kontrol Eden</label>
+                        <select class="form-control" id="kf_kontroleden" name="kf_kontroleden" required>
+                            <option value="Kerem" selected="@Model?.kf_kontroleden == " Kerem"">Kerem</option>
+                            <option value="Selin" selected="@Model?.kf_kontroleden == " Selin"">Selin</option>
+                            <option value="Hakan" selected="@Model?.kf_kontroleden == " Hakan"">Hakan</option>
+                            <option value="Tolga" selected="@Model?.kf_kontroleden == " Tolga"">Tolga</option>
+                            <option value="Derya" selected="@Model?.kf_kontroleden == " Derya"">Derya</option>
+                            <option value="Yusuf" selected="@Model?.kf_kontroleden == " Yusuf"">Yusuf</option>
+                        </select>
+                        <span asp-validation-for="kf_kontroleden" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input asp-for="kf_statü" type="hidden" value="Kontrol Süreci" />
+                    </div>
+                    <div class="form-group">
+                        <input asp-for="kf_islemsonuc" type="hidden" value="Beklemede" />
+                    </div>
+                    <div class="form-group">
+                        <span asp-validation-for="kf_islemtarihi" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                    </div>
+                </form>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript">
+        function validateMax(input) {
+            if (input.value > 99999) {
+                input.value = 99999;
+            }
+            input.value = input.value.replace(/[^0-9]/g, '');
+        }
+
+        $(document).ready(function () {
+            $('#kf_isemrino').change(function () {
+                var isemriId = $(this).val();
+                if (isemriId) {
+                    $.ajax({
+                        url: '@Url.Action("GetIsemriDetails", "KontrolFormu")',
+                        data: { id: isemriId },
+                        success: function (data) {
+                            $('#kf_urunadi').val(data.isemri_adi);
+                            $('#kf_urunkodu').val(data.isemri_mamul);
+                            $('#kf_musteri').val(data.isemri_kodu);
+                        }
+                    });
+                } else {
+                    $('#kf_urunadi').val('');
+                    $('#kf_urunkodu').val('');
+                    $('#kf_musteri').val('');
+                }
+            });
+
+            $('#kf_isemrino_search').on('input', function () {
+                var filter = this.value.toLowerCase();
+                var options = $('#kf_isemrino option');
+
+                options.each(function () {
+                    var optionText = $(this).text().toLowerCase();
+                    if (optionText.includes(filter)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+        });
+    </script>
+}

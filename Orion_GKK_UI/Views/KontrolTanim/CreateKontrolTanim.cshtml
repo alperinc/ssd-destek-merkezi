@@ -1,0 +1,156 @@
+﻿@model Orion_GKK_UI.Dtos.KontrolTanimDtos.CreateKontrolTanimDto
+
+@{
+    ViewData["Title"] = "CreateKontrolTanim";
+    Layout = "~/Views/Admin/Index.cshtml";  // Layout dosyanıza uygun şekilde düzenleyin
+}
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- Select2 JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-exclamation-circle me-2"></i>
+                    Bu sayfa kontrol tanımlarını eklemek içindir. Yalnızca .jpeg, .jpg, .png, ve .pdf formatındaki dosyalar yüklenebilir ve dosya boyutu 5 MB'ı geçmemelidir. Bu kurallara uyulmayan işlemler kaydedilmeyecektir.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">Yeni Kontrol Tanımı</h3>
+                    <a href="@Url.Action("Index", "KontrolTanim")" class="btn btn-lg btn-lg-square btn-primary m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+                <form method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                       
+                        <label for="file" class="text-primary mb-0" style="font-weight: bold;">Resim Yükle</label>
+                        <input type="file" class="form-control" name="file" id="file" />
+                    </div>
+                    <div class="mb-3">
+                        
+                        <label for="kt_stokid" class="text-primary mb-0" style="font-weight: bold;">Stok Seç</label>
+                        <div class="input-group mb-2">
+                            <span class="input-group-text bg-primary text-white" id="basic-addon1">
+                                <i class="fa fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control bg-primary text-white" id="kt_stokid_search" placeholder="Listelenecek Ürünü Ara..." aria-label="Search" aria-describedby="basic-addon1">
+                        </div>
+                        <select class="form-control mt-2" name="kt_stokid" id="kt_stokid" required>
+                            @if (ViewBag.StokList != null)
+                            {
+                                @foreach (var stok in ViewBag.StokList)
+                                {
+                                    <option value="@stok.s_id">@stok.s_adi - @stok.s_kod</option>
+                                }
+                            }
+                            else
+                            {
+                                <option value="">Stok Listesi Yüklenemedi</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="kt_tanim" class="text-primary mb-0" style="font-weight: bold;">Tanım</label>
+
+                        <input type="text" class="form-control" name="kt_tanim" id="kt_tanim" required maxlength="150" />
+                        <div id="kt_tanim_feedback" class="form-text">En fazla 150 karakter.</div>
+                    </div>
+                    <div class="mb-3">
+                     
+                        <label for="kt_kabulkriteri" class="text-primary mb-0" style="font-weight: bold;">Kabul Kriteri</label>
+                        <input type="text" class="form-control" name="kt_kabulkriteri" id="kt_kabulkriteri" required maxlength="150" />
+                        <div id="kt_kabulkriteri_feedback" class="form-text">En fazla 150 karakter.</div>
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="kt_sartliesik" class="text-primary mb-0" style="font-weight: bold;">Şartlı Eşik</label>
+                        <input type="number" class="form-control" name="kt_sartliesik" id="kt_sartliesik" required
+                               min="0" max="9999999" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                        <div id="kt_sartliesik_feedback" class="form-text">Değer 0 ile 9,999,999 arasında olmalıdır.</div>
+                    </div>
+                    <div class="mb-3">
+      
+                        <label for="kt_redesik" class="text-primary mb-0" style="font-weight: bold;">Red Eşiği</label>
+                        <input type="number" class="form-control" name="kt_redesik" id="kt_redesik" required
+                               min="0" max="9999999" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                        <div id="kt_redesik_feedback" class="form-text">Değer 0 ile 9,999,999 arasında olmalıdır.</div>
+                    </div>
+
+                    <div class="mb-3">
+                    
+                        <label for="kt_aciklama" class="text-primary mb-0" style="font-weight: bold;">Açıklama</label>
+                        <textarea class="form-control" name="kt_aciklama" id="kt_aciklama" required maxlength="2000"></textarea>
+                        <div id="kt_aciklama_feedback" class="form-text">En fazla 2000 karakter.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </form>
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('kt_tanim').addEventListener('input', function () {
+        var maxLength = 150;
+        var currentLength = this.value.length;
+        document.getElementById('kt_tanim_feedback').textContent = `${currentLength}/${maxLength} karakter`;
+    });
+
+    document.getElementById('kt_kabulkriteri').addEventListener('input', function () {
+        var maxLength = 150;
+        var currentLength = this.value.length;
+        document.getElementById('kt_kabulkriteri_feedback').textContent = `${currentLength}/${maxLength} karakter`;
+    });
+    document.getElementById('kt_aciklama').addEventListener('input', function () {
+        var maxLength = 2000;
+        var currentLength = this.value.length;
+        document.getElementById('kt_aciklama_feedback').textContent = `${currentLength}/${maxLength} karakter`;
+    });
+    document.getElementById('kt_sartliesik').addEventListener('input', function () {
+        var minValue = 0;
+        var maxValue = 9999999;
+        var currentValue = parseInt(this.value);
+        if (currentValue < minValue || currentValue > maxValue) {
+            this.setCustomValidity('Değer 0 ile 9,999,999 arasında olmalıdır.');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+
+    document.getElementById('kt_redesik').addEventListener('input', function () {
+        var minValue = 0;
+        var maxValue = 9999999;
+        var currentValue = parseInt(this.value);
+        if (currentValue < minValue || currentValue > maxValue) {
+            this.setCustomValidity('Değer 0 ile 9,999,999 arasında olmalıdır.');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+    document.getElementById('kt_stokid_search').addEventListener('input', function () {
+        var filter = this.value.toLowerCase();
+        var options = document.getElementById('kt_stokid').options;
+
+        for (var i = 0; i < options.length; i++) {
+            var optionText = options[i].text.toLowerCase();
+            if (optionText.includes(filter)) {
+                options[i].style.display = '';
+            } else {
+                options[i].style.display = 'none';
+            }
+        }
+    });
+</script>

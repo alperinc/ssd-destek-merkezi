@@ -1,0 +1,44 @@
+﻿@model Orion_GKK_UI.Dtos.SsdYapiTipDtos.CreateSsdYapiTipDto
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["Klavuz"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h3 class="text-primary mb-4">@localizer["SSD - Özet Akış"]</h3>
+
+                <h5 class="text-dark">1️⃣ - Bildirim Kaydı</h5>
+                <p>Müşteri bildirimi üzerine SSD operatörü ile görüşür. Bildirim sebebi, ilgili ürün ve müşteri bilgi alanları SSD programına girilip kaydedilir. Kayıtlı müşteriler için bilgileri yeniden doldurmaya gerek yoktur, müşteri seçim kutusundan tekrar seçilebilir.</p>
+
+                <h5 class="text-dark">2️⃣ - Aksiyon Alma</h5>
+                <p>Bu aşama, SSD operatörünün konuyu nasıl çözeceğini belirlediği alandır. Yani SSD departmanının bildirim için aldığı aksiyondur.</p>
+                <ul>
+                    <li>Bildirim için uygun servis veya kargo tipi belirlenerek aksiyon kaydedilir.</li>
+                    <li>Servisin müsaitlik bilgisi, kargonun hangi firmadan ne zaman gönderileceği sistemde tutulmaz. Operatör bunu ilgilisiyle telefon üzerinden organize eder.</li>
+                    <li>Sistem, aksiyon tarihini SSD departmanının harekete geçtiği zamana binaen otomatik olarak kaydeder.</li>
+                </ul>
+                <h6 class="text-dark">Aksiyon Doldurma Alanları:</h6>
+                <ul>
+                    <li><strong>Seçim:</strong> Servis mi yoksa kargo mu seçileceğini belirlenen alan.</li>
+                    <li><strong>İlgili Kişi:</strong> Fabrikadaki ilgili kişi. (Kim yönlendirdi servisi veya kim ilgileniyor kargoyla)</li>
+                    <li><strong>Servis:</strong> Seçimde seçildiyse servisi gerçekleştirecek kişi.</li>
+                    <li><strong>Kargo:</strong> Seçimde seçildiyse gönderilecek ürün/parça.</li>
+                    <li><strong>Bilgi:</strong> Ekstra bilgi eklenebilir. (Örneğin: "Ben şu tarih saat için görüştüm, servis gidecek")</li>
+                </ul>
+
+                <h5 class="text-dark">3️⃣ - Kapatma</h5>
+                <p>Servis, aksiyonlar bölümünde üzerine açılmış kaydı müşterinin adresine giderek tamamladığında, kırmızı butona basıp bildirimi kapar.</p>
+                <p>Kargo, gönderildiyse operatör müşteriyi arayıp teyit eder. Kapatma alanı operatör tarafından doldurulup bildirim kapatılır.</p>
+
+                <h5 class="text-primary text-center">📌 Özet</h5>
+                <p class="text-center">Talep oluşturulur ➝ Aksiyon belirlenir ➝ Servis işlem yapar ve bildirim kapatılır.</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,178 @@
+﻿@{
+    ViewData["Title"] = "Klavuz2";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h3 class="text-primary mb-4">SSD – Detaylı Akış</h3>
+
+                <h5 class="text-dark">1. Müşteri Kayıt Alanı</h5>
+                <p>Bu alan, yeni bir müşteri kaydı oluşturmak veya daha önce kayıtlı bir müşteriyi seçmek için kullanılır.</p>
+                <h6 class="text-dark">Alan Açıklamaları:</h6>
+                <ul>
+                    <li><strong>Müşteri Adı:</strong> Yeni müşteri eklenirken buraya müşteri adı girilir.</li>
+                    <li><strong>Telefon Numarası:</strong> Müşterinin iletişim numarası girilir.</li>
+                    <li><strong>Governorate (İl) Seçimi:</strong> Müşterinin bulunduğu ili seçmek için kullanılır.</li>
+                    <li><strong>District (İlçe) Seçimi:</strong> Seçilen ile bağlı ilçelerden birini seçmek için kullanılır.</li>
+                    <li><strong>Açık Adres:</strong> Müşterinin adres bilgileri girilir.</li>
+                    <li><strong>Müşteriyi Kaydet Butonu:</strong> Yeni müşteri kaydını tamamlamak için kullanılır.</li>
+                </ul>
+                <p><strong>📌 Not:</strong> Daha önce kayıtlı bir müşteri için tekrar bu bilgileri doldurmaya gerek yoktur. Kayıtlı müşteri, Bildirim Kayıt Alanı içerisindeki müşteri seçim kutusundan seçilebilir.</p>
+
+                <h5 class="text-dark">2. Bildirim Kayıt Alanı</h5>
+                <p>Bu alan, müşterilerden gelen SSD servis taleplerini kaydetmek için kullanılır.</p>
+                <h6 class="text-dark">Alan Açıklamaları:</h6>
+                <ul>
+                    <li><strong>Müşteri:</strong> Daha önce kaydedilmiş bir müşteriyi seçmek için kullanılır.</li>
+                    <li><strong>Sebep:</strong> Servis talebinin nedenini seçmek için bir açılır menü bulunur.</li>
+                    <li><strong>Ürün:</strong> Servis talebinin ilgili olduğu ürün seçilir.</li>
+                    <li><strong>Açıklama:</strong> Servis talebiyle ilgili ek bilgiler buraya girilir.</li>
+                    <li><strong>Garanti:</strong> Ürünün garanti kapsamında olup olmadığı gösterilir.</li>
+                    <li><strong>Adet:</strong> Talebin kaç adet ürün için oluşturulduğunu gösterir.</li>
+                    <li><strong>Tarih:</strong> Talebin oluşturulduğu veya işleme alınacağı tarih belirtilir.</li>
+                    <li><strong>Yapı Tipi:</strong> Talebin gerçekleştirileceği yerin türü (örneğin, ev, iş yeri) seçilir.</li>
+                    <li><strong>Bildirimi Kaydet Butonu:</strong> Talebi kaydetmek için kullanılır.</li>
+                </ul>
+
+                <h5 class="text-dark">3. SSD Bildirim Listesi</h5>
+                <p>Bir bildirim kaydı oluşturulduktan sonra, sistem kullanıcıyı SSD Bildirim Listesi sayfasına yönlendirir. Burada Yeni Bildirimler başlığı altında oluşturulan kayıt görüntülenir.</p>
+                <h6 class="text-dark">Alan Açıklamaları:</h6>
+                <ul>
+                    <li><strong>Arama Yapın:</strong> Kayıtlı bildirimleri filtrelemek için kullanılır.</li>
+                    <li><strong>Bildirim Adı:</strong> SSD talebinin sistemdeki benzersiz numarasıdır.</li>
+                    <li><strong>Sebep:</strong> Servis talebinin nedeni buraya yansır.</li>
+                    <li><strong>Ürün:</strong> Servis talebi hangi ürünü kapsıyorsa burada görünür.</li>
+                    <li><strong>Müşteri:</strong> Talebi oluşturan müşteri adı veya yetkilisi burada gösterilir.</li>
+                    <li><strong>Tarih:</strong> Talebin sisteme kayıt edildiği tarih.</li>
+                    <li>
+                        <strong>İşlemler:</strong>
+                        <ul>
+                            <li><strong>Mavi Buton (Düzenle):</strong> Mevcut bildirimi düzenlemek için.</li>
+                            <li><strong>Yeşil Buton (Aksiyon Al):</strong> İlgili bildirim için aksiyon belirlemek için.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><strong>📌 Önemli Not:</strong> Bildirimlerin zaman yönetimi açısından takibini yapmak için bu liste kritik öneme sahiptir. Buradan bildirimler istenildiği gibi düzenlenebilir veya işleme alınabilir.</p>
+
+                <h5 class="text-dark">4. Aksiyon Alma Menüsü</h5>
+                <p>Bildirim listesinde yeşil butona tıklandığında, aksiyon alma ekranı açılır.</p>
+                <h6 class="text-dark">Alan Açıklamaları:</h6>
+                <ul>
+                    <li><strong>Bildirim İsmi:</strong> Otomatik olarak belirlenen bildirim numarasıdır.</li>
+                    <li><strong>Tarih:</strong> Bildirimin sisteme giriş tarihi.</li>
+                    <li><strong>Müşteri:</strong> İlgili müşterinin adı.</li>
+                    <li><strong>Yapı Tipi:</strong> Servisin gerçekleştirileceği yerin türü (örneğin, iş yeri, alışveriş merkezi, ev).</li>
+                    <li><strong>Ürün:</strong> Servis çağrısının ilgili olduğu ürün.</li>
+                    <li><strong>Garanti:</strong> Ürünün garanti kapsamında olup olmadığı gösterilir.</li>
+                    <li><strong>Sebep:</strong> Servis talebinin sebebi.</li>
+                    <li><strong>Adet:</strong> Talep edilen işlem kaç adet ürün için yapılıyorsa burada belirtilir.</li>
+                    <li><strong>Açıklama:</strong> Detaylı açıklama girilebilir.</li>
+                    <li><strong>Yönlendiren:</strong> Talebi oluşturan kişi veya kurum buraya yazılır.</li>
+                </ul>
+
+                <h5 class="text-dark">5. Yeni Aksiyon Tanımlama</h5>
+                <p>Burada aksiyonun gerçekleştirildiği tarih değil, aksiyonun alındığı tarih kaydedilir.</p>
+                <h6 class="text-dark">Aksiyon Alanları:</h6>
+                <ul>
+                    <li><strong>Seçim:</strong> Servis mi yoksa kargo mu seçileceğini belirler.</li>
+                    <li><strong>İlgili Kişi:</strong> Aksiyonun yönlendirildiği kişi.</li>
+                    <li><strong>Servis:</strong> Servisi gerçekleştirecek kişi veya ekip.</li>
+                    <li><strong>Bilgi:</strong> Ekstra bilgi eklenebilir (örneğin, müşteriyle telefon görüşmesi yapılıp yönlendirme sağlandı).</li>
+                </ul>
+                <p><strong>📌 Önemli Not:</strong> Burada servisin ne zaman gideceği, müşterinin hangi saatlerde müsait olduğu gibi bilgiler girilmez. Sadece ilgili kişi belirlenir.</p>
+                <p><strong>✅ Kaydet Butonu:</strong> Aksiyon alındığında, bilgileri sisteme kaydetmek için kullanılır.</p>
+
+                <h5 class="text-dark">6. İşlemde Bulunan Bildirimler</h5>
+                <p>Aksiyon alındığında, bildirim otomatik olarak İşlemde Bulunanlar listesine eklenir. Bu liste, hâlâ devam eden bildirimleri gösterir.</p>
+                <h6 class="text-dark">Alan Açıklamaları:</h6>
+                <ul>
+                    <li><strong>Arama Yapın:</strong> Açık işlemler arasında arama yapma imkanı sunar.</li>
+                    <li><strong>Bildirim Adı:</strong> SSD talebinin benzersiz kodu.</li>
+                    <li><strong>Sebep:</strong> Talebin nedeni.</li>
+                    <li><strong>Ürün:</strong> Servis talebiyle ilgili ürün bilgisi.</li>
+                    <li><strong>Müşteri:</strong> Talebi oluşturan müşteri adı veya yetkilisi.</li>
+                    <li><strong>Tarih:</strong> Bildirimin sisteme giriş tarihi.</li>
+                    <li>
+                        <strong>İşlemler:</strong>
+                        <ul>
+                            <li><strong>Yeşil Buton (Aksiyon Ekle):</strong> Mevcut bildirime ek aksiyon eklemek için kullanılır.</li>
+                            <li><strong>Kırmızı Buton (Bildirim Kapat):</strong> İşlem tamamlandığında bildirimi kapatma ekranını açar.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><strong>📌 Not:</strong> Burada ek aksiyonlar tanımlanabilir. Örneğin, servis gönderilmiş ancak gitmemişse veya yeni bir ürün kargo ile gönderilecekse Yeşil Buton kullanılarak eklenebilir.</p>
+
+                <h5 class="text-dark">7. SSD Bildirim Kapatma</h5>
+                <p>Bildirim kapatma ekranı, bir bildirim tamamlandığında sürecin detaylandırılması için kullanılır.</p>
+                <h6 class="text-dark">Alan Açıklamaları:</h6>
+                <h6 class="text-dark">Bildirim Bilgileri</h6>
+                <ul>
+                    <li><strong>Bildirim İsmi:</strong> SSD kaydının benzersiz kodu.</li>
+                    <li><strong>Tarih:</strong> Bildirimin kayıt tarihi.</li>
+                    <li><strong>Müşteri:</strong> Talebin oluşturulduğu müşteri bilgisi.</li>
+                    <li><strong>Yapı Tipi:</strong> İşlemin yapıldığı alan türü (ev, alışveriş merkezi, fabrika vb.).</li>
+                    <li><strong>Ürün:</strong> Talep edilen ürün bilgisi.</li>
+                    <li><strong>Garanti:</strong> Ürünün garanti kapsamında olup olmadığı.</li>
+                    <li><strong>Sebep:</strong> Servis talebinin sebebi.</li>
+                    <li><strong>Adet:</strong> İşleme alınan ürün adedi.</li>
+                </ul>
+                <h6 class="text-dark">Aksiyon Bilgileri</h6>
+                <p>Bu bölümde, bildirim için daha önce alınan aksiyonlar listelenir.</p>
+                <ul>
+                    <li><strong>Aksiyon:</strong> Aksiyonu gerçekleştiren kişi/servis bilgisi.</li>
+                    <li><strong>Ürün:</strong> Aksiyonun hangi ürünle ilgili olduğu.</li>
+                    <li><strong>Miktar:</strong> İşleme alınan ürün sayısı.</li>
+                    <li><strong>Notlar:</strong> Aksiyon hakkında girilen ek açıklamalar.</li>
+                    <li><strong>Tarih:</strong> Aksiyonun gerçekleştirildiği tarih.</li>
+                </ul>
+                <h6 class="text-dark">Kapama Notu</h6>
+                <p>Servisin gittiği tarih ve ilgili bulgular bu alana girilir.</p>
+                <ul>
+                    <li><strong>Üretim Tarihi:</strong> Ürünün üzerinde yazan üretim tarihi buraya girilir. Bu bilgi, aynı tarihte bantta benzer hatalar olup olmadığını kontrol etmek için kullanılır.</li>
+                    <li><strong>Teşhis:</strong> Bildirime ait teşhis (sorunun kesin nedeni) buraya girilir.</li>
+                </ul>
+                <p><strong>📌 Önemli Not:</strong> Bu aşamada servisin gerçekten gidip gitmediği ve bildirime dair tüm sürecin tamamlanıp tamamlanmadığı kontrol edilerek "Bildirimi Kapat" butonuna basılır.</p>
+
+                <h5 class="text-dark">8. Çözülen Bildirimler</h5>
+                <p>Bir bildirim kapatıldığında, artık İşlemde Bulunanlar listesinden çıkar ve Çözülenler listesine düşer. Bu bölüm, tamamlanan bildirimlerin detaylarını görmek için kullanılır.</p>
+                <h6 class="text-dark">Alan Açıklamaları:</h6>
+                <ul>
+                    <li><strong>Arama Yapın:</strong> Çözülen bildirimler arasında filtreleme yapar.</li>
+                    <li><strong>Bildirim Adı:</strong> SSD kaydının benzersiz numarası.</li>
+                    <li><strong>Sebep:</strong> Servis talebinin nedeni.</li>
+                    <li><strong>Ürün:</strong> Talebin ilgili olduğu ürün.</li>
+                    <li><strong>Müşteri:</strong> Talebi oluşturan müşteri.</li>
+                    <li><strong>Tarih:</strong> Bildirimin sisteme kaydedildiği tarih.</li>
+                    <li>
+                        <strong>İşlemler:</strong>
+                        <ul>
+                            <li><strong>Sarı Buton (Detay Görüntüleme):</strong> Bu butona tıklayarak bildirimin tüm süreci görüntülenebilir.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><strong>📌 Not:</strong> Çözülen bildirimler üzerinde düzenleme veya ek aksiyon alma işlemi yapılmaz. Bu liste sadece geriye dönük inceleme amaçlıdır.</p>
+
+                <h5 class="text-dark">9. Bildirim Detayları Görüntüleme</h5>
+                <p>Sarı detay butonu tıklandığında, bildirimin tamamına ait süreçleri gösteren detay ekranı açılır.</p>
+                <h6 class="text-dark">Gösterilen Bilgiler:</h6>
+                <h6 class="text-dark">Bildirim Bilgileri:</h6>
+                <ul>
+                    <li>Bildirim ismi, müşteri bilgileri, yapı tipi, ürün, garanti durumu, sebep, adet gibi temel bilgiler.</li>
+                </ul>
+                <h6 class="text-dark">Aksiyon Bilgileri:</h6>
+                <ul>
+                    <li>Bildirime ait tüm aksiyonlar burada listelenir (kim tarafından alındı, hangi işlem yapıldı, tarih bilgileri).</li>
+                </ul>
+                <h6 class="text-dark">Kapatma Notları:</h6>
+                <ul>
+                    <li>Servis personelinin bildirim kapanırken eklediği notlar burada görüntülenir.</li>
+                    <li>Üretim tarihi bilgisi (bant analizleri için kullanılır).</li>
+                    <li>Teşhis bilgisi (sorunun kesin tanımı ve nedeni).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

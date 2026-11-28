@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SSD Bildirim Güncelle" xml:space="preserve">
+    <value>Обновить уведомление SSD</value>
+  </data>
+  <data name="Bu sayfa, mevcut SSD bildiriminin bilgilerini güncellemek için kullanılmaktadır:" xml:space="preserve">
+    <value>Эта страница используется для обновления существующего уведомления SSD</value>
+  </data>
+  <data name="Müşteri alanından bildirime ait müşteriyi seçebilirsiniz." xml:space="preserve">
+    <value>Из поля Клиент вы можете выбрать клиента для уведомления.</value>
+  </data>
+  <data name="Sebep ve Ürün alanlarından uygun seçenekleri belirleyebilirsiniz." xml:space="preserve">
+    <value>Вы можете выбрать соответствующие параметры из полей Причина и Продукт.</value>
+  </data>
+  <data name="Garanti durumunu ve Adet bilgilerini güncelleyebilirsiniz." xml:space="preserve">
+    <value>Вы можете обновить статус гарантии и количество.</value>
+  </data>
+  <data name="Tarih ve diğer bilgileri düzenleyerek bildirimi güncel hale getirebilirsiniz." xml:space="preserve">
+    <value>Настроив дату и другую информацию, вы можете обновить уведомление.</value>
+  </data>
+  <data name="Bildirim Güncelleme Alanı" xml:space="preserve">
+    <value>Область обновления уведомления</value>
+  </data>
+  <data name="Müşteri" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="Lütfen bir müşteri seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите клиента</value>
+  </data>
+  <data name="Müşteri Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список клиентов</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="Lütfen bir sebep seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите причину</value>
+  </data>
+  <data name="Sebep Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список причин</value>
+  </data>
+  <data name="Ürün" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="Lütfen bir ürün seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите продукт</value>
+  </data>
+  <data name="Ürün Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список продуктов</value>
+  </data>
+  <data name="Garanti" xml:space="preserve">
+    <value>Гарантия</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="Yönlendiren" xml:space="preserve">
+    <value>Направляющий</value>
+  </data>
+  <data name="Lütfen bir yönlendiren seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите направляющего</value>
+  </data>
+  <data name="Yönlendiren Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список направляющих</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="Bildirim İsmi" xml:space="preserve">
+    <value>Название уведомления</value>
+  </data>
+  <data name="Bildirimi Güncelle" xml:space="preserve">
+    <value>Обновить уведомление</value>
+  </data>
+</root>

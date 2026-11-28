@@ -1,0 +1,44 @@
+﻿@model Orion_GKK_UI.Dtos.SsdIadeDtos.UpdateSsdIadeDto
+
+@{
+    ViewData["Title"] = "SSD İade Güncelle";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light rounded h-100 p-4">
+        <h3 class="text-primary">SSD İade Güncelle</h3>
+        <form method="post">
+            <input type="hidden" name="iade_id" value="@Model.iade_id" />
+            <div class="mb-3">
+                <label for="iade_servis">Servis</label>
+                <input type="text" class="form-control" id="iade_servis" name="iade_servis" value="@Model.iade_servis" required />
+            </div>
+            <div class="mb-3">
+                <label for="iade_gelen">Gelen Ürün</label>
+                <input type="text" class="form-control" id="iade_gelen" name="iade_gelen" value="@Model.iade_gelen" required />
+            </div>
+            <div class="mb-3">
+                <label for="iade_gelenadet">Gelen Adet</label>
+                <input type="number" class="form-control" id="iade_gelenadet" name="iade_gelenadet" value="@Model.iade_gelenadet" required />
+            </div>
+            <div class="mb-3">
+                <label for="iade_giden">Giden Ürün</label>
+                <input type="text" class="form-control" id="iade_giden" name="iade_giden" value="@Model.iade_giden" required />
+            </div>
+            <div class="mb-3">
+                <label for="iade_gidenadet">Giden Adet</label>
+                <input type="number" class="form-control" id="iade_gidenadet" name="iade_gidenadet" value="@Model.iade_gidenadet" required />
+            </div>
+            <div class="mb-3">
+                <label for="iade_tarih">İade Tarihi</label>
+                <input type="datetime-local" class="form-control" id="iade_tarih" name="iade_tarih" value="@Model.iade_tarih.ToString("yyyy-MM-ddTHH:mm")" required />
+            </div>
+            <div class="mb-3">
+                <label for="iade_bilgi">İade Bilgi</label>
+                <textarea class="form-control" id="iade_bilgi" name="iade_bilgi" rows="3" required>@Model.iade_bilgi</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Güncelle</button>
+        </form>
+    </div>
+</div>

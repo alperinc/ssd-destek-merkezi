@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SSD_Bildirim_Listesi" xml:space="preserve">
+    <value>Список уведомлений SSD</value>
+  </data>
+  <data name="Bu sayfa, SSD bildirimlerini yönetmek ve aksiyon girmek için kullanılmaktadır:" xml:space="preserve">
+    <value>Эта страница используется для управления уведомлениями SSD и добавления действий в программе отслеживания послепродажной поддержки SSD.</value>
+  </data>
+  <data name="Güncelle butonu bildirim detaylarını düzenlemek içindir." xml:space="preserve">
+    <value>Кнопка Обновить предназначена для редактирования деталей уведомления.</value>
+  </data>
+  <data name="Aksiyon butonu kargo ve servis işlemlerini kontrol etmek içindir." xml:space="preserve">
+    <value>Кнопка Действие предназначена для управления операциями грузоперевозок и сервиса.</value>
+  </data>
+  <data name="Sonlandır butonu işlemdeki bir bildirimi tamamlamak için kullanılır." xml:space="preserve">
+    <value>Кнопка Завершить используется для завершения уведомления в процессе.</value>
+  </data>
+  <data name="Yeni_Bildirim_Ekle" xml:space="preserve">
+    <value>Добавить новое уведомление</value>
+  </data>
+  <data name="Yeni_Bildirimler" xml:space="preserve">
+    <value>Новые уведомления</value>
+  </data>
+  <data name="Arama_Yapin" xml:space="preserve">
+    <value>Поиск...</value>
+  </data>
+  <data name="Bildirim_Adi" xml:space="preserve">
+    <value>Название уведомления</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="Urun" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="Musteri" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="Islemler" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Detay" xml:space="preserve">
+    <value>Деталь</value>
+  </data>
+  <data name="Incele" xml:space="preserve">
+    <value>Просмотреть</value>
+  </data>
+  <data name="Yeni_Bildirim_Bulunamadi" xml:space="preserve">
+    <value>Новых уведомлений не найдено.</value>
+  </data>
+  <data name="Islemde_Bulunanlar" xml:space="preserve">
+    <value>Уведомления в процессе</value>
+  </data>
+  <data name="Sonlandir" xml:space="preserve">
+    <value>Завершить</value>
+  </data>
+  <data name="Islemde_Bildirim_Bulunamadi" xml:space="preserve">
+    <value>Нет уведомлений в процессе.</value>
+  </data>
+  <data name="Cozulenler" xml:space="preserve">
+    <value>Разрешенные уведомления</value>
+  </data>
+  <data name="Cozulen_Bildirim_Bulunamadi" xml:space="preserve">
+    <value>Нет разрешенных уведомлений.</value>
+  </data>
+</root>

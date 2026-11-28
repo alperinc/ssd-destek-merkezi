@@ -1,0 +1,188 @@
+﻿@model Orion_GKK_UI.Dtos.ServisPortalDtos.GetServisIsDto
+@{
+    ViewData["Title"] = "Hizmet Formu";
+    Layout = "~/Views/Shared/_ServisLayout.cshtml";
+}
+
+<h2 style="color:#14505b; font-size:1.1rem; margin:6px 0 4px;">Teknik Servis Hizmet Formu</h2>
+<div style="font-size:.85rem; color:#666; margin-bottom:10px;">
+    @Model.bil_isim — @DateTime.Now.ToString("dd.MM.yyyy")
+</div>
+
+<form method="post" asp-controller="Servis" asp-action="Form" enctype="multipart/form-data" id="hizmetFormu">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="sf_aksiyon_id" value="@Model.aks_id" />
+    <input type="hidden" name="sf_bildirim_id" value="@Model.bil_id" />
+    <input type="hidden" name="ts_imza_base64" id="ts_imza_base64" />
+    <input type="hidden" name="musteri_imza_base64" id="musteri_imza_base64" />
+
+    <div class="bolum-baslik">MÜŞTERİ BİLGİLERİ</div>
+    <div class="bolum">
+        <div class="form-grup">
+            <label>Adı Soyadı</label>
+            <input type="text" name="sf_musteri_adsoyad" value="@Model.mus_isim" />
+        </div>
+        <div class="form-grup">
+            <label>Telefon</label>
+            <input type="tel" name="sf_musteri_tel" value="@Model.mus_tel" />
+        </div>
+        <div class="form-grup">
+            <label>Adres</label>
+            <textarea name="sf_musteri_adres">@($"{Model.mus_il} {Model.mus_ilce} {Model.mus_adres}".Trim())</textarea>
+        </div>
+    </div>
+
+    <div class="bolum-baslik">ÜRÜN BİLGİSİ</div>
+    <div class="bolum">
+        <div class="form-grup">
+            <label>Modeli / Kodu</label>
+            <input type="text" name="sf_urun_model" value="@($"{Model.urun_ad} {Model.urun_kod}".Trim())" />
+        </div>
+        <div class="form-grup">
+            <label>Satın Alındığı / Kurulduğu Tarih</label>
+            <input type="text" name="sf_satinalma_tarih" placeholder="örn: 03/2024 veya yaklaşık 2 yıl önce" />
+        </div>
+    </div>
+
+    <div class="bolum-baslik">MÜŞTERİNİN ŞİKAYETİ</div>
+    <div class="bolum">
+        <div class="form-grup">
+            <textarea name="sf_musteri_sikayeti" required>@Model.bil_aciklama</textarea>
+        </div>
+    </div>
+
+    <div class="bolum-baslik">ARIZA AÇIKLAMASI</div>
+    <div class="bolum">
+        <div class="form-grup">
+            <textarea name="sf_ariza_aciklamasi" required></textarea>
+        </div>
+        <div class="radio-grup">
+            <label><input type="radio" name="sf_garanti_kapsaminda" value="true" required /> Garanti Kapsamında</label>
+            <label><input type="radio" name="sf_garanti_kapsaminda" value="false" /> Garanti Kapsamında Değil</label>
+        </div>
+    </div>
+
+    <div class="bolum-baslik">HATA SEBEBİ</div>
+    <div class="bolum">
+        <div class="radio-grup">
+            <label><input type="radio" name="sf_hata_sebebi" value="1" required /> Kurulum Hatası</label>
+            <label><input type="radio" name="sf_hata_sebebi" value="2" /> Kullanıcı Hatası</label>
+            <label><input type="radio" name="sf_hata_sebebi" value="3" /> Yıpranma-Eskime</label>
+            <label><input type="radio" name="sf_hata_sebebi" value="4" /> Üretim Hatası</label>
+        </div>
+    </div>
+
+    <div class="bolum-baslik">YAPILAN SERVİS HİZMETİ</div>
+    <div class="bolum">
+        <div class="form-grup">
+            <textarea name="sf_yapilan_hizmet" required></textarea>
+        </div>
+        <div style="display:flex; gap:10px;">
+            <div class="form-grup" style="flex:1;">
+                <label>Yapılan Km</label>
+                <input type="number" name="sf_yapilan_km" step="0.1" min="0" inputmode="decimal" />
+            </div>
+            <div class="form-grup" style="flex:1;">
+                <label>Hizmet Tutarı (₺)</label>
+                <input type="number" name="sf_hizmet_tutari" step="0.01" min="0" inputmode="decimal" />
+            </div>
+        </div>
+    </div>
+
+    <div class="bolum-baslik">SONUÇ</div>
+    <div class="bolum">
+        <div class="radio-grup" style="margin-bottom:10px;">
+            <label><input type="radio" name="sf_sonuc_giderildi" value="true" required /> Şikayet Giderildi</label>
+            <label><input type="radio" name="sf_sonuc_giderildi" value="false" /> Şikayet Giderilemedi</label>
+        </div>
+        <div class="form-grup">
+            <label>Açıklama</label>
+            <textarea name="sf_sonuc_aciklama"></textarea>
+        </div>
+    </div>
+
+    <div class="bolum-baslik">FOTOĞRAFLAR (hatalı ürün)</div>
+    <div class="bolum">
+        <div class="form-grup">
+            <label>Fotoğraf çek veya seç (birden fazla seçilebilir)</label>
+            <input type="file" name="fotograflar" accept="image/*" capture="environment" multiple />
+        </div>
+    </div>
+
+    <div class="bolum-baslik">TEKNİK SERVİS İMZASI</div>
+    <div class="bolum">
+        <canvas class="imza" id="tsImza"></canvas>
+        <button type="button" class="imza-temizle" data-hedef="tsImza">İmzayı Temizle</button>
+    </div>
+
+    <div class="bolum-baslik">MÜŞTERİ İMZASI</div>
+    <div class="bolum">
+        <canvas class="imza" id="musteriImza"></canvas>
+        <button type="button" class="imza-temizle" data-hedef="musteriImza">İmzayı Temizle</button>
+    </div>
+
+    <div style="margin-top:18px;">
+        <button type="submit" class="btn" id="gonderBtn">Formu Gönder</button>
+    </div>
+    <div style="margin-top:10px;">
+        <a class="btn ikincil" href="/Servis/Index">İptal / Geri Dön</a>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+(function () {
+    // --- İmza çizimi (dokunmatik + fare) ---
+    var dolu = {};
+    function imzaKur(id) {
+        var c = document.getElementById(id);
+        var dpr = window.devicePixelRatio || 1;
+        // Görünür boyuta göre gerçek çözünürlük ayarla
+        var rect = c.getBoundingClientRect();
+        c.width = rect.width * dpr;
+        c.height = 140 * dpr;
+        var ctx = c.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = '#14505b';
+        var ciziyor = false;
+
+        function nokta(e) {
+            var r = c.getBoundingClientRect();
+            var p = e.touches ? e.touches[0] : e;
+            return { x: p.clientX - r.left, y: p.clientY - r.top };
+        }
+        function basla(e) { ciziyor = true; var n = nokta(e); ctx.beginPath(); ctx.moveTo(n.x, n.y); e.preventDefault(); }
+        function ciz(e) { if (!ciziyor) return; var n = nokta(e); ctx.lineTo(n.x, n.y); ctx.stroke(); dolu[id] = true; e.preventDefault(); }
+        function bitir() { ciziyor = false; }
+
+        c.addEventListener('mousedown', basla); c.addEventListener('mousemove', ciz);
+        window.addEventListener('mouseup', bitir);
+        c.addEventListener('touchstart', basla, { passive: false });
+        c.addEventListener('touchmove', ciz, { passive: false });
+        c.addEventListener('touchend', bitir);
+    }
+    imzaKur('tsImza'); imzaKur('musteriImza');
+
+    document.querySelectorAll('.imza-temizle').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var c = document.getElementById(b.dataset.hedef);
+            c.getContext('2d').clearRect(0, 0, c.width, c.height);
+            dolu[b.dataset.hedef] = false;
+        });
+    });
+
+    // --- Gönderim: imzaları hidden alanlara aktar ---
+    document.getElementById('hizmetFormu').addEventListener('submit', function (e) {
+        if (!dolu['tsImza'] || !dolu['musteriImza']) {
+            e.preventDefault();
+            alert('Lütfen hem teknik servis hem müşteri imzasını alın.');
+            return;
+        }
+        document.getElementById('ts_imza_base64').value = document.getElementById('tsImza').toDataURL('image/png');
+        document.getElementById('musteri_imza_base64').value = document.getElementById('musteriImza').toDataURL('image/png');
+        var btn = document.getElementById('gonderBtn');
+        btn.disabled = true; btn.textContent = 'Gönderiliyor...';
+    });
+})();
+</script>
+}

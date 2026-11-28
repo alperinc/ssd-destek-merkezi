@@ -1,0 +1,66 @@
+﻿@model Orion_GKK_UI.Dtos.SsdMusteriDtos.UpdateSsdMusteriDto
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["Update SSD Musteri"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-database me-2"></i>
+                    @localizer["Bu sayfa musteri bilgilerini guncellemek icindir."]
+                    <br>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">@localizer["Musteri Guncelle"]</h3>
+                    <a href="@Url.Action("Index", "SsdMusteri")" class="btn btn-lg btn-lg-square btn-dark m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+                <form method="post" asp-action="Update">
+                    <input type="hidden" name="mus_id" value="@Model.mus_id" />
+
+                    <div class="mb-3">
+                        <label for="mus_isim" class="text-primary mb-0" style="font-weight: bold;">@localizer["Musteri Adi"]</label>
+                        <input type="text" class="form-control" name="mus_isim" id="mus_isim" value="@Model.mus_isim" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mus_tel" class="text-primary mb-0" style="font-weight: bold;">@localizer["Telefon Numarasi"]</label>
+                        <input type="tel" class="form-control" name="mus_tel" id="mus_tel" value="@Model.mus_tel" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mus_il" class="text-primary mb-0" style="font-weight: bold;">@localizer["Il"]</label>
+                        <input type="text" class="form-control" name="mus_il" id="mus_il" value="@Model.mus_il" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mus_ilce" class="text-primary mb-0" style="font-weight: bold;">@localizer["Ilce"]</label>
+                        <input type="text" class="form-control" name="mus_ilce" id="mus_ilce" value="@Model.mus_ilce" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mus_adres" class="text-primary mb-0" style="font-weight: bold;">@localizer["Adres"]</label>
+                        <textarea class="form-control" name="mus_adres" id="mus_adres" rows="3" required>@Model.mus_adres</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">@localizer["Guncelle"]</button>
+                </form>
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

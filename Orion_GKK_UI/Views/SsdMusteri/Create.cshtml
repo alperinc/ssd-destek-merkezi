@@ -1,0 +1,190 @@
+﻿@model Orion_GKK_UI.Dtos.SsdMusteriDtos.CreateSsdMusteriDto
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["Create SSD Musteri"];
+    Layout = "~/Views/Admin/Index.cshtml";  // Adjust according to your layout file
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-database me-2"></i>
+                    @localizer["Bu sayfa musteri eklemek icindir."]
+                    <br>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">@localizer["Yeni Musteri Kaydi"]</h3>
+                    <a href="@Url.Action("Index", "SsdMusteri")" class="btn btn-lg btn-lg-square btn-dark m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label for="mus_isim" class="text-primary mb-0" style="font-weight: bold;">@localizer["Musteri Adi"]</label>
+                        <input type="text" class="form-control" name="mus_isim" id="mus_isim" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mus_tel" class="text-primary mb-0" style="font-weight: bold;">@localizer["Telefon Numarasi"]</label>
+                        <input type="tel" class="form-control" name="mus_tel" id="mus_tel" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mus_il" class="text-primary mb-0" style="font-weight: bold;">@localizer["Il"]</label>
+                        <select class="form-control" name="mus_il" id="mus_il" required>
+                            <option value="">@localizer["Il seciniz"]</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mus_ilce" class="text-primary mb-0" style="font-weight: bold;">@localizer["Ilce"]</label>
+                        <select class="form-control" name="mus_ilce" id="mus_ilce" required>
+                            <option value="">@localizer["Ilce seciniz"]</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="mus_adres" class="text-primary mb-0" style="font-weight: bold;">@localizer["Adres"]</label>
+                        <textarea class="form-control" name="mus_adres" id="mus_adres" rows="3" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">@localizer["Kaydet"]</button>
+                </form>
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Include the following script at the end of your view -->
+<script>
+    // Müşteri Adı formatlama (Maksimum 40 karakter)
+    document.getElementById('mus_isim').addEventListener('input', function () {
+        let input = this.value;
+        this.value = input
+            .toLowerCase()
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    });
+
+    // Telefon Numarası formatlama
+    const telInput = document.getElementById('mus_tel');
+
+    // Başlangıç değeri olarak +90 eklenmesi ve silinmesine engel olunması
+    telInput.addEventListener('focus', function () {
+        if (telInput.value === '') {
+            telInput.value = '+90 ';
+        }
+    });
+
+    telInput.addEventListener('keydown', function (e) {
+        // Eğer kullanıcı +90 kısmını silmeye çalışıyorsa engelle
+        const start = telInput.selectionStart;
+        if (start <= 4 && (e.key === 'Backspace' || e.key === 'Delete')) {
+            e.preventDefault();
+        }
+    });
+
+    // Telefon numarası girişini maskeleme ve formatlama
+    telInput.addEventListener('input', function (e) {
+        let value = e.target.value;
+
+        // Sadece rakamları al ve +90 kısmını sabit tut
+        value = value.replace(/\D/g, ''); // Sadece rakamları al
+        if (value.startsWith('90')) {
+            value = value.slice(2); // Eğer +90 zaten varsa, tekrarlamamak için çıkar
+        }
+
+        value = '+90 ' + value; // Başına +90 ekle
+
+        // Formatlama: 5XX XXX XX XX şeklinde
+        if (value.length > 7) {
+            value = value.slice(0, 7) + ' ' + value.slice(7); // İlk 3 rakamdan sonra boşluk ekle
+        }
+        if (value.length > 11) {
+            value = value.slice(0, 11) + ' ' + value.slice(11); // 6. rakamdan sonra boşluk ekle
+        }
+        if (value.length > 14) {
+            value = value.slice(0, 14) + ' ' + value.slice(14); // 8. rakamdan sonra boşluk ekle
+        }
+
+        // Maksimum 10 rakam (yani +90'dan sonraki 10 rakam) sınırı
+        if (value.replace(/\D/g, '').length > 12) { // +90 kısmını dahil etmeden 10 rakam sınırı
+            value = value.slice(0, -1); // Fazla karakteri çıkar
+        }
+
+        // Değeri tekrar input'a yaz
+        e.target.value = value;
+    });
+
+    var ilceler = {
+        "Adana": ["Aladağ", "Ceyhan", "Çukurova", "Feke", "İmamoğlu", "Karaisalı", "Karataş", "Kozan", "Pozantı", "Saimbeyli", "Sarıçam", "Seyhan", "Tufanbeyli", "Yumurtalık", "Yüreğir"],
+        "Adıyaman": ["Besni", "Çelikhan", "Gerger", "Gölbaşı", "Kahta", "Merkez", "Samsat", "Sincik", "Tut"],
+     
+    };
+    window.onload = function () {
+        var iller = Object.keys(ilceler);
+        var ilSelect = document.getElementById("mus_il");
+        var ilceSelect = document.getElementById("mus_ilce");
+
+        // İlleri dolduruyoruz
+        for (var i = 0; i < iller.length; i++) {
+            var option = document.createElement("option");
+            option.value = iller[i];
+            option.text = iller[i];
+            ilSelect.appendChild(option);
+        }
+
+        // İl değiştiğinde çalışacak fonksiyon
+        ilSelect.onchange = function () {
+            var selectedIl = ilSelect.value;
+            var ilcelerList = ilceler[selectedIl];
+
+            // Mevcut seçenekleri temizliyoruz
+            ilceSelect.innerHTML = '';
+
+            if (ilcelerList) {
+                for (var i = 0; i < ilcelerList.length; i++) {
+                    var option = document.createElement("option");
+                    option.value = ilcelerList[i];
+                    option.text = ilcelerList[i];
+                    ilceSelect.appendChild(option);
+                }
+
+                // "Merkez" ilçesi varsa otomatik olarak seçiyoruz
+                var merkezIndex = ilcelerList.indexOf("Merkez");
+                if (merkezIndex !== -1) {
+                    ilceSelect.selectedIndex = merkezIndex;
+                } else {
+                    // "Merkez" ilçesi yoksa ilk ilçeyi seçiyoruz
+                    ilceSelect.selectedIndex = 0;
+                }
+            } else {
+                // İlçe yoksa seçim kutusunu boşaltıyoruz
+                ilceSelect.innerHTML = '<option value="">İlçe seçiniz</option>';
+            }
+        };
+
+        // Sayfa yüklendiğinde varsayılan olarak ilk ili seçiyoruz (isteğe bağlı)
+        // İl seçimi boş geliyorsa bu kısmı kaldırabilirsiniz
+        if (ilSelect.options.length > 1) {
+            ilSelect.selectedIndex = 1; // İlk ili seç
+            ilSelect.onchange(); // İlçe listesini güncelle ve "Merkez" ilçesini seç
+        }
+    };
+
+
+</script>

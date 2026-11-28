@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Musteri Listesi" xml:space="preserve">
+    <value>Musteri Listesi</value>
+  </data>
+  <data name="Bu sayfa kayitli musterileri gostermektedir. Ikonlara tiklayarak ilgili islemleri gerceklestirebilirsiniz." xml:space="preserve">
+    <value>Bu sayfa kayitli musterileri gostermektedir. Ikonlara tiklayarak ilgili islemleri gerceklestirebilirsiniz.</value>
+  </data>
+  <data name="Duzenleme" xml:space="preserve">
+    <value>Duzenleme</value>
+  </data>
+  <data name="Musteri Ekle" xml:space="preserve">
+    <value>Musteri Ekle</value>
+  </data>
+  <data name="Arama yapin..." xml:space="preserve">
+    <value>Arama yapin...</value>
+  </data>
+  <data name="Musteri ID" xml:space="preserve">
+    <value>Musteri ID</value>
+  </data>
+  <data name="Isim" xml:space="preserve">
+    <value>Isim</value>
+  </data>
+  <data name="Telefon" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="Il" xml:space="preserve">
+    <value>Il</value>
+  </data>
+  <data name="Ilce" xml:space="preserve">
+    <value>Ilce</value>
+  </data>
+  <data name="Adres" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="Islem" xml:space="preserve">
+    <value>Islem</value>
+  </data>
+  <data name="Kaydi Guncelle" xml:space="preserve">
+    <value>Kaydi Guncelle</value>
+  </data>
+  <data name="Update SSD Musteri" xml:space="preserve">
+    <value>Update SSD Musteri</value>
+  </data>
+  <data name="Bu sayfa musteri bilgilerini guncellemek icindir." xml:space="preserve">
+    <value>Bu sayfa musteri bilgilerini guncellemek icindir.</value>
+  </data>
+  <data name="Musteri Guncelle" xml:space="preserve">
+    <value>Musteri Guncelle</value>
+  </data>
+  <data name="Musteri Adi" xml:space="preserve">
+    <value>Musteri Adi</value>
+  </data>
+  <data name="Telefon Numarasi" xml:space="preserve">
+    <value>Telefon Numarasi</value>
+  </data>
+  <data name="Guncelle" xml:space="preserve">
+    <value>Guncelle</value>
+  </data>
+</root>

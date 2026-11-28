@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aksiyon Ekle" xml:space="preserve">
+    <value>Add Action</value>
+  </data>
+  <data name="Bu sayfa yeni aksiyon eklemek içindir." xml:space="preserve">
+    <value>This page is for adding a new action.</value>
+  </data>
+  <data name="Seçim" xml:space="preserve">
+    <value>Selection</value>
+  </data>
+  <data name="Seçiniz" xml:space="preserve">
+    <value>Please select</value>
+  </data>
+  <data name="Servis" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Kargo" xml:space="preserve">
+    <value>Cargo</value>
+  </data>
+  <data name="İlgili Bildirim" xml:space="preserve">
+    <value>Related Notification</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Bilgi" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="İlgili Kişi" xml:space="preserve">
+    <value>Relevant Person</value>
+  </data>
+  <data name="Kaydet" xml:space="preserve">
+    <value>Save</value>
+  </data>
+</root>

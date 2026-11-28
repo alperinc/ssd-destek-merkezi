@@ -1,0 +1,132 @@
+﻿@model Orion_GKK_UI.Dtos.KontrolKayitDtos.KontrolKayitDto
+
+@{
+    Layout = "~/Views/Admin/Index.cshtml";
+    ViewBag.Title = "Kontrol Kaydı Güncelle";
+    var kontrolTanim = ViewBag.KontrolTanim as Orion_GKK_UI.Dtos.KontrolTanimDtos.KontrolTanimDto;
+    var defaultImagePath = Url.Content("~/images/orion_logo.svg");
+    var imagePath = string.IsNullOrWhiteSpace(kontrolTanim?.kt_foto1) ? defaultImagePath : Url.Content($"~/{kontrolTanim.kt_foto1}");
+}
+
+<style>
+    .hidden-row {
+        display: none;
+    }
+</style>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+          @*       <h3 class="mb-4 text-center">Görev Detayları</h3> *@
+
+                <h4>Görev Tanımı</h4>
+                <table class="table table-bordered mb-4">
+                    <tr class="hidden-row">
+                        <th>ID</th>
+                        <td>@kontrolTanim.kt_id</td>
+                    </tr>
+                    <tr class="hidden-row">
+                        <th>Stok ID</th>
+                        <td>@kontrolTanim.kt_stokid</td>
+                    </tr>
+                    <tr>
+                        <th>Tanım</th>
+                        <td>@kontrolTanim.kt_tanim</td>
+                    </tr>
+                    <tr>
+                        <th>Acıklama</th>
+                        <td>@kontrolTanim.kt_aciklama</td>
+                    </tr>
+                 
+                    <tr>
+                        <th>Kabul Kriteri</th>
+                        <td>@kontrolTanim.kt_kabulkriteri</td>
+                    </tr>
+                    <tr>
+                        <th>Şartlı Eşik</th>
+                        <td>@kontrolTanim.kt_sartliesik</td>
+                    </tr>
+                    <tr>
+                        <th>Red Eşik</th>
+                        <td>@kontrolTanim.kt_redesik</td>
+                    </tr>
+                    <tr>
+                        <th>Tarih</th>
+                        <td>@kontrolTanim.kt_tarih</td>
+                    </tr>
+                    <tr>
+                        <th>Statü</th>
+                        <td>@(kontrolTanim.kt_statu ? "Aktif" : "Pasif")</td>
+                    </tr>
+                    <tr>
+                        <th>İlgili Belge               <a href="@imagePath" class="btn btn-warning btn-block" download> İndir</a> </th>
+                        <td>
+                            <img src="@imagePath" alt="Fotoğraf" style="width: 200px; height: 135px;" />
+       @*                      <a href="@imagePath" class="btn btn-warning btn-block" download> İndir</a> *@
+                        </td>
+                    </tr>
+                </table>
+
+                <h4>Sonuç Girişi</h4>
+                <form asp-action="UpdateKontrolKayit" method="post">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>ID</th>
+                            <td>
+                                <input type="text" class="form-control" id="kk_id" name="kk_id" value="@Model.kk_id" readonly />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>GKK ID</th>
+                            <td>
+                                <input type="text" class="form-control" id="kk_gkkid" name="kk_gkkid" value="@Model.kk_gkkid" readonly />
+                            </td>
+                        </tr>
+                        <input type="hidden" id="kk_ktid" name="kk_ktid" value="@Model.kk_ktid" />
+                        <tr>
+                            <th>Kabul Adet</th>
+                            <td>
+                                <input type="text" class="form-control" id="kk_kabuladet" name="kk_kabuladet" value="@Model.kk_kabuladet"
+                                       maxlength="4" oninput="validateNumber(this)" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Red Adet</th>
+                            <td>
+                                <input type="text" class="form-control" id="kk_redadet" name="kk_redadet" value="@Model.kk_redadet"
+                                       maxlength="4" oninput="validateNumber(this)" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Sonuç</th>
+                            <td>
+                                <select class="form-control" id="kk_sonuc" name="kk_sonuc">
+                                    @* Options without @ *@
+                                    <option value="Beklemede" selected="@Model.kk_sonuc == " Beklemede"">Beklemede</option>
+                                    <option value="Tamamlandı" selected="@Model.kk_sonuc == " Tamamlandı"">Tamamlandı</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="text-center">
+                                <button type="submit" class="btn btn-primary btn-block btn-lg">Kaydet</button>
+                            </td>
+                        </tr>
+                    </table>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function validateNumber(input) {
+        input.value = input.value.replace(/[^0-9]/g, ''); // Remove non-numeric characters
+        if (parseInt(input.value) > 9999) {
+            input.value = '9999'; // Ensure the value does not exceed 9999
+        }
+    }
+</script>
+
+
+

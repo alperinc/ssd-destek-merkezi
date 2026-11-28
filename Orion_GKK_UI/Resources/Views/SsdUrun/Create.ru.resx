@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Yeni SSD Ürün Ekle" xml:space="preserve">
+    <value>Добавить новый SSD продукт</value>
+  </data>
+  <data name="Bu sayfa yeni SSD ürün eklemek içindir." xml:space="preserve">
+    <value>Эта страница для добавления нового SSD продукта</value>
+  </data>
+  <data name="Ürün Adı" xml:space="preserve">
+    <value>Название продукта</value>
+  </data>
+  <data name="Ürün Kodu" xml:space="preserve">
+    <value>Код продукта</value>
+  </data>
+  <data name="Ekle" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="Stokları SSD Ürünlerine Kopyala" xml:space="preserve">
+    <value>Копировать запасы в продукты SSD</value>
+  </data>
+  <data name="Bu sayfa, seçtiğiniz stokları SSD Ürün tablosuna kopyalamanıza olanak tanır." xml:space="preserve">
+    <value>Эта страница позволяет копировать выбранные запасы в таблицу продуктов SSD</value>
+  </data>
+  <data name="Kaynak Stok" xml:space="preserve">
+    <value>Исходный запас</value>
+  </data>
+  <data name="Stok Ara" xml:space="preserve">
+    <value>Поиск склада</value>
+  </data>
+  <data name="Stok Seçiniz" xml:space="preserve">
+    <value>Выберите запас</value>
+  </data>
+  <data name="Kopyala" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Ürün Listesi" xml:space="preserve">
+    <value>Список продуктов</value>
+  </data>
+  <data name="Henüz listelenecek ürün bulunmamaktadır." xml:space="preserve">
+    <value>Пока нет продуктов для отображения</value>
+  </data>
+  <data name="Lütfen bir kaynak stok seçiniz." xml:space="preserve">
+    <value>Пожалуйста, выберите исходный запас</value>
+  </data>
+  <data name="Başarıyla Kaydedildi:" xml:space="preserve">
+    <value>Успешно сохранено:</value>
+  </data>
+  <data name="Başarıyla Kaydedildi. Sayfayı Yenileyin Ve Kontrol Edin [F5]:" xml:space="preserve">
+    <value>Успешно сохранено. Обновите страницу и проверьте [F5]:</value>
+  </data>
+  <data name="Belki Sadece Yeniden Başlamadı:" xml:space="preserve">
+    <value>Возможно, он просто не перезапустился:</value>
+  </data>
+  <data name="Arama yapın..." xml:space="preserve">
+    <value>Поиск...</value>
+  </data>
+  <data name="SSD Ürün Listesi" xml:space="preserve">
+    <value>Список продуктов SSD</value>
+  </data>
+  <data name="Bu sayfa SSD ürünlerini listelemek içindir." xml:space="preserve">
+    <value>Эта страница для списка продуктов SSD</value>
+  </data>
+  <data name="Ürün Ekle" xml:space="preserve">
+    <value>Добавить продукт</value>
+  </data>
+  <data name="İşlemler" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Ürünü Güncelle" xml:space="preserve">
+    <value>Обновить продукт</value>
+  </data>
+  <data name="SSD Ürün Güncelle" xml:space="preserve">
+    <value>Обновить SSD продукт</value>
+  </data>
+  <data name="Bu sayfa SSD ürünü güncellemek içindir." xml:space="preserve">
+    <value>Эта страница для обновления SSD продукта</value>
+  </data>
+  <data name="Güncelle" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+</root>

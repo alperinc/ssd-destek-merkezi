@@ -1,0 +1,52 @@
+﻿@model Orion_GKK_UI.Dtos.SsdServisDtos.UpdateSsdServisDto
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["Servis Guncelle"];
+    Layout = "~/Views/Admin/Index.cshtml";  // Layout dosyanıza uygun şekilde düzenleyin
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h3 class="text-primary mb-4">@localizer["Servis Guncelle"]</h3>
+                <form method="post" asp-action="update">
+                    <input type="hidden" name="servis_id" value="@Model.servis_id" />
+                    <div class="mb-3">
+                        <label for="servis_adi" class="form-label">@localizer["Servis Adi"]</label>
+                        <input type="text" class="form-control" id="servis_adi" name="servis_adi" value="@Model.servis_adi" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_il" class="form-label">@localizer["Servis Il"]</label>
+                        <input type="text" class="form-control" id="servis_il" name="servis_il" value="@Model.servis_il" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_tel" class="form-label">@localizer["Telefon Numarasi"]</label>
+                        <input type="text" class="form-control" id="servis_tel" name="servis_tel" value="@Model.servis_tel" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_bilgi" class="form-label">@localizer["Bilgi"]</label>
+                        <input type="text" class="form-control" id="servis_bilgi" name="servis_bilgi" value="@Model.servis_bilgi" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_statu" class="form-label">@localizer["Durum"]</label>
+                        <input type="text" class="form-control" id="servis_statu" name="servis_statu" value="@Model.servis_statu" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_bilgi2" class="form-label">@localizer["Bilgi 2"]</label>
+                        <input type="text" class="form-control" id="servis_bilgi2" name="servis_bilgi2" value="@Model.servis_bilgi2" />
+                    </div>
+                    <button type="submit" class="btn btn-primary">@localizer["Guncelle"]</button>
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger mt-3">
+                            @ViewBag.ErrorMessage
+                        </div>
+                    }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

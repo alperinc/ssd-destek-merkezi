@@ -1,0 +1,102 @@
+﻿@model Orion_GKK_UI.Dtos.GkkKayitDtos.CreateGkkKayitDto
+
+@{
+    ViewData["Title"] = "CreateGkkKayit";
+    Layout = "~/Views/Admin/Index.cshtml";  // Layout dosyanıza uygun şekilde düzenleyin
+}
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- Select2 JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-database me-2"></i>
+                    Bu sayfa giriş kontrolü eklemek içindir.
+                    <br>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">Yeni GKK Kaydı</h3>
+                    <a href="@Url.Action("Index", "GkkKayit")" class="btn btn-lg btn-lg-square btn-dark m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="gkk_stokhareketid" class="text-primary mb-0" style="font-weight: bold;">Stok Seç</label>
+                        <select class="form-control mt-2" name="gkk_stokhareketid" id="gkk_stokhareketid" required onchange="updateMiktar()">
+                            @if (ViewBag.StokHareketList != null)
+                            {
+                                @foreach (var hareket in (List<StokHareketStokDto>)ViewBag.StokHareketList)
+                                {
+                                    <option value="@hareket.sh_id" data-miktar="@hareket.sh_miktar">@hareket.s_adi - @(string.IsNullOrEmpty(hareket.sh_tedarikci) ? string.Empty : hareket.sh_tedarikci.Substring(0, Math.Min(11, hareket.sh_tedarikci.Length))) - @hareket.s_kod - @hareket.sh_tarih.ToString("yyyy-MM-dd")</option>
+                                }
+                            }
+                            else
+                            {
+                                <option value="">Stok Hareket Listesi Yüklenemedi</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                  @*       <label for="gkk_stokhareketmiktar" class="text-primary mb-0" style="font-weight: bold;">Stok Hareket Miktarı</label> *@
+                        <div class="input-group">
+                            <span class="input-group-text bg-primary text-white" id="basic-addon1">
+                                <i class="fa fa-cubes"></i>
+                            </span>
+                            <input type="text" class="form-control bg-primary text-white" name="gkk_stokhareketmiktar" id="gkk_stokhareketmiktar" required readonly aria-describedby="basic-addon1" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="gkk_orneklesemsayisi" class="text-primary mb-0" style="font-weight: bold;">Örneklem Sayısı</label>
+                        <input type="number" class="form-control" name="gkk_orneklesemsayisi" id="gkk_orneklesemsayisi" required min="0" max="9999" oninput="validity.valid||(value='');" />
+                        <div id="gkk_orneklesemsayisi_feedback" class="form-text">Değer 0 ile 9,999 arasında olmalıdır.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="gkk_kontroleden" class="text-primary mb-0" style="font-weight: bold;">Kontrol Eden</label>
+                        <select class="form-control" id="gkk_kontroleden" name="gkk_kontroleden" required>
+                            <option value="Kerem" selected="@Model?.gkk_kontroleden == " Kerem"">Kerem</option>
+                            <option value="Selin" selected="@Model?.gkk_kontroleden == " Selin"">Selin</option>
+                            <option value="Hakan" selected="@Model?.gkk_kontroleden == " Hakan"">Hakan</option>
+                            <option value="Tolga" selected="@Model?.gkk_kontroleden == " Tolga"">Tolga</option>
+                            <option value="Derya" selected="@Model?.gkk_kontroleden == " Derya"">Derya</option>
+                            <option value="Yusuf" selected="@Model?.gkk_kontroleden == " Yusuf"">Yusuf</option>
+                        </select>
+                    </div>
+                    <input type="hidden" name="gkk_sonuc" id="gkk_sonuc" value="Kontrol Süreci" />
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">Kaydet</button>
+                </form>
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateMiktar() {
+        var select = document.getElementById('gkk_stokhareketid');
+        var miktar = select.options[select.selectedIndex].getAttribute('data-miktar');
+        document.getElementById('gkk_stokhareketmiktar').value = miktar;
+        updateOrneklemSayisi();
+    }
+
+    function updateOrneklemSayisi() {
+        var miktar = document.getElementById('gkk_stokhareketmiktar').value;
+        var orneklemSayisi = Math.floor(miktar / 20);
+        document.getElementById('gkk_orneklesemsayisi').value = orneklemSayisi;
+    }
+</script>

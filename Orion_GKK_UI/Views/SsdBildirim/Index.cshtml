@@ -1,0 +1,287 @@
+﻿@model Orion_GKK_UI.ViewModels.SsdBildirimIndexViewModel
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer
+
+@{
+    ViewData["Title"] = @localizer["SSD_Bildirim_Listesi"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="fa fa-info-circle me-2"></i>
+        @localizer["Bu sayfa, SSD bildirimlerini yönetmek ve aksiyon girmek için kullanılmaktadır:"]
+        <ul class="mt-2" style="list-style-type: none; padding-left: 0;">
+            <li><i class="bi bi-pencil"></i> @localizer["Güncelle butonu bildirim detaylarını düzenlemek içindir."]</li>
+            <li><i class="bi bi-truck"></i> @localizer["Aksiyon butonu kargo ve servis işlemlerini kontrol etmek içindir."]</li>
+            <li><i class="bi bi-check2-square"></i> @localizer["Sonlandır butonu işlemdeki bir bildirimi tamamlamak için kullanılır."]</li>
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+
+    <!-- Yeni Bildirimler Section -->
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <h3 class="text-primary mb-4">@localizer["SSD_Bildirim_Listesi"]</h3>
+                    <a href="@Url.Action("Create", "SsdBildirim")" class="btn btn-primary">
+                        <i class="fa fa-plus me-2"></i> @localizer["Yeni_Bildirim_Ekle"]
+                    </a>
+                </div>
+
+                <h4 class="text-secondary">@localizer["Yeni_Bildirimler"]</h4>
+
+                <div class="mb-3">
+                    <input type="text" id="searchInput1" class="form-control" placeholder="@localizer["Arama_Yapin"]">
+                </div>
+
+                <div class="table-responsive" style="max-height:220px; overflow-y:auto;">
+                    <table class="table table-striped align-middle" id="bildirimTable1">
+                        <thead>
+                            <tr>
+                                <th>@localizer["Bildirim_Adi"]</th>
+                                <th>@localizer["Sebep"]</th>
+                                <th>@localizer["Urun"]</th>
+                                <th>@localizer["Musteri"]</th>
+                                <th>@localizer["Tarih"]</th>
+                                <th>@localizer["Islemler"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Yeni.Any())
+                            {
+                                foreach (var item in Model.Yeni)
+                                {
+                                    <tr>
+                                        <td>@item.bil_isim</td>
+                                        <td>@item.sebep_ad</td>
+                                        <td>@item.urun_ad</td>
+                                        <td>@item.musteri_ad</td>
+                                        <td>@item.bil_tarih.ToString("dd.MM.yyyy")</td>
+                                        <td>
+                                            <a asp-action="Update" asp-route-id="@item.bil_id" class="btn btn-sm btn-primary" title="@localizer["Detay"]">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Incele" asp-route-id="@item.bil_id" class="btn btn-sm btn-success" title="@localizer["Incele"]">
+                                                <i class="bi bi-truck"></i>
+                                            </a>
+                                            <form asp-action="Delete" asp-route-id="@item.bil_id" method="post" style="display:inline"
+                                                  onsubmit="return confirm('Silmek istediğinizden emin misiniz?');">
+                                                <button type="submit" class="btn btn-sm btn-danger" title="@localizer["Sil"]">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center">@localizer["Yeni_Bildirim_Bulunamadi"]</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- İşlemde Olanlar Section -->
+    <div class="row g-4 mt-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+
+                <h4 class="text-secondary">@localizer["Islemde_Bulunanlar"]</h4>
+
+                <div class="mb-3">
+                    <input type="text" id="searchInput2" class="form-control" placeholder="@localizer["Arama_Yapin"]">
+                </div>
+
+                <div class="table-responsive" style="max-height:220px; overflow-y:auto;">
+                    <table class="table table-striped align-middle" id="bildirimTable2">
+                        <thead>
+                            <tr>
+                                <th>@localizer["Bildirim_Adi"]</th>
+                                <th>@localizer["Sebep"]</th>
+                                <th>@localizer["Urun"]</th>
+                                <th>@localizer["Musteri"]</th>
+                                <th>@localizer["Tarih"]</th>
+                                <th>@localizer["Islemler"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Islemde.Any())
+                            {
+                                foreach (var item in Model.Islemde)
+                                {
+                                    <tr>
+                                        <td>@item.bil_isim</td>
+                                        <td>@item.sebep_ad</td>
+                                        <td>@item.urun_ad</td>
+                                        <td>@item.musteri_ad</td>
+                                        <td>@item.bil_tarih.ToString("dd.MM.yyyy")</td>
+                                        <td>
+                                            <a asp-action="Kapama" asp-route-id="@item.bil_id" class="btn btn-sm btn-danger" title="@localizer["Sonlandir"]">
+                                                <i class="bi bi-check2-square"></i>
+                                            </a>
+                                            <a asp-action="Incele" asp-route-id="@item.bil_id" class="btn btn-sm btn-success" title="@localizer["Incele"]">
+                                                <i class="bi bi-truck"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center">@localizer["Islemde_Bildirim_Bulunamadi"]</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Çözülenler Section -->
+    <div class="row g-4 mt-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+
+                <h4 class="text-secondary">@localizer["Cozulenler"]</h4>
+
+                <form method="get" asp-action="Index" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" name="arama" value="@Model.Arama" class="form-control" placeholder="@localizer["Arama_Yapin"] (ad, müşteri, ürün)">
+                        <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i></button>
+                        @if (!string.IsNullOrWhiteSpace(Model.Arama))
+                        {
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary">@localizer["Temizle"]</a>
+                        }
+                    </div>
+                </form>
+
+                <div class="table-responsive" style="max-height:220px; overflow-y:auto;">
+                    <table class="table table-striped align-middle" id="bildirimTable3">
+                        <thead>
+                            <tr>
+                                <th>@localizer["Bildirim_Adi"]</th>
+                                <th>@localizer["Sebep"]</th>
+                                <th>@localizer["Urun"]</th>
+                                <th>@localizer["Musteri"]</th>
+                                <th>@localizer["Tarih"]</th>
+                                <th>@localizer["Islemler"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Cozulenler.Any())
+                            {
+                                foreach (var item in Model.Cozulenler)
+                                {
+                                    <tr>
+                                        <td>@item.bil_isim</td>
+                                        <td>@item.sebep_ad</td>
+                                        <td>@item.urun_ad</td>
+                                        <td>@item.musteri_ad</td>
+                                        <td>@item.bil_tarih.ToString("dd.MM.yyyy")</td>
+                                        <td>
+                                            <a asp-action="Detay" asp-route-id="@item.bil_id" class="btn btn-sm btn-warning" title="@localizer["Detay"]">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a href="/SsdBildirim/Update/@item.bil_id" class="btn btn-warning btn-sm">
+                                                <i class="fa fa-edit"></i> @localizer[""]
+                                            </a>
+
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center">@localizer["Cozulen_Bildirim_Bulunamadi"]</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (Model.CozulenToplam > 0)
+                {
+                    <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
+                        <small class="text-muted">@localizer["Toplam"] @Model.CozulenToplam @localizer["kayit"] — @localizer["Sayfa"] @Model.Sayfa / @Math.Max(Model.ToplamSayfa, 1)</small>
+                        @if (Model.ToplamSayfa > 1)
+                        {
+                            <nav>
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item @(Model.Sayfa <= 1 ? "disabled" : "")">
+                                        <a class="page-link" href="@Url.Action("Index", new { sayfa = Model.Sayfa - 1, arama = Model.Arama })">«</a>
+                                    </li>
+                                    @{
+                                        int basla = Math.Max(1, Model.Sayfa - 2);
+                                        int bitir = Math.Min(Model.ToplamSayfa, basla + 4);
+                                        basla = Math.Max(1, bitir - 4);
+                                    }
+                                    @for (int s = basla; s <= bitir; s++)
+                                    {
+                                        <li class="page-item @(s == Model.Sayfa ? "active" : "")">
+                                            <a class="page-link" href="@Url.Action("Index", new { sayfa = s, arama = Model.Arama })">@s</a>
+                                        </li>
+                                    }
+                                    <li class="page-item @(Model.Sayfa >= Model.ToplamSayfa ? "disabled" : "")">
+                                        <a class="page-link" href="@Url.Action("Index", new { sayfa = Model.Sayfa + 1, arama = Model.Arama })">»</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        function filterTable(inputId, tableId) {
+            const searchInput = document.getElementById(inputId);
+            const table = document.getElementById(tableId);
+            const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+            searchInput.addEventListener('keyup', function () {
+                const filter = searchInput.value.toLowerCase();
+
+                for (let i = 0; i < rows.length; i++) {
+                    let rowText = rows[i].innerText.toLowerCase();
+
+                    if (rowText.includes(filter)) {
+                        rows[i].style.display = '';
+                    } else {
+                        rows[i].style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Yeni ve İşlemde küçük listeler: anlık client-side filtre
+            filterTable('searchInput1', 'bildirimTable1');
+            filterTable('searchInput2', 'bildirimTable2');
+            // Çözülenler artık sunucu taraflı arama + sayfalama kullanıyor
+        });
+    </script>
+}

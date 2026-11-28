@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SSD Bildirim Güncelle" xml:space="preserve">
+    <value>Update SSD Notification</value>
+  </data>
+  <data name="Bu sayfa, mevcut SSD bildiriminin bilgilerini güncellemek için kullanılmaktadır:" xml:space="preserve">
+    <value>This page is used to update the details of an existing SSD notification.</value>
+  </data>
+  <data name="Müşteri alanından bildirime ait müşteriyi seçebilirsiniz." xml:space="preserve">
+    <value>From the Customer field, you can select the customer for the notification.</value>
+  </data>
+  <data name="Sebep ve Ürün alanlarından uygun seçenekleri belirleyebilirsiniz." xml:space="preserve">
+    <value>You can select appropriate options from the Reason and Product fields.</value>
+  </data>
+  <data name="Garanti durumunu ve Adet bilgilerini güncelleyebilirsiniz." xml:space="preserve">
+    <value>You can update the warranty status and quantity.</value>
+  </data>
+  <data name="Tarih ve diğer bilgileri düzenleyerek bildirimi güncel hale getirebilirsiniz." xml:space="preserve">
+    <value>By adjusting the date and other information, you can update the notification.</value>
+  </data>
+  <data name="Bildirim Güncelleme Alanı" xml:space="preserve">
+    <value>Notification Update Area</value>
+  </data>
+  <data name="Müşteri" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Lütfen bir müşteri seçin" xml:space="preserve">
+    <value>Please select a customer</value>
+  </data>
+  <data name="Müşteri Listesi Yüklenemedi" xml:space="preserve">
+    <value>Customer list could not be loaded</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Lütfen bir sebep seçin" xml:space="preserve">
+    <value>Please select a reason</value>
+  </data>
+  <data name="Sebep Listesi Yüklenemedi" xml:space="preserve">
+    <value>Reason list could not be loaded</value>
+  </data>
+  <data name="Ürün" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="Lütfen bir ürün seçin" xml:space="preserve">
+    <value>Please select a product</value>
+  </data>
+  <data name="Ürün Listesi Yüklenemedi" xml:space="preserve">
+    <value>Product list could not be loaded</value>
+  </data>
+  <data name="Garanti" xml:space="preserve">
+    <value>Warranty</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Yönlendiren" xml:space="preserve">
+    <value>Referrer</value>
+  </data>
+  <data name="Lütfen bir yönlendiren seçin" xml:space="preserve">
+    <value>Please select a referrer</value>
+  </data>
+  <data name="Yönlendiren Listesi Yüklenemedi" xml:space="preserve">
+    <value>Referrer list could not be loaded</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Bildirim İsmi" xml:space="preserve">
+    <value>Notification Name</value>
+  </data>
+  <data name="Bildirimi Güncelle" xml:space="preserve">
+    <value>Update Notification</value>
+  </data>
+</root>

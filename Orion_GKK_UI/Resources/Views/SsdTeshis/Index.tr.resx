@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Yeni Teşhis Ekle" xml:space="preserve">
+    <value>Yeni Teşhis Ekle</value>
+  </data>
+  <data name="Bu sayfa yeni teşhis eklemek içindir." xml:space="preserve">
+    <value>Bu sayfa yeni teşhis eklemek içindir.</value>
+  </data>
+  <data name="Teşhis Adı" xml:space="preserve">
+    <value>Teşhis Adı</value>
+  </data>
+  <data name="Kaydet" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="Teşhis Listesi" xml:space="preserve">
+    <value>Teşhis Listesi</value>
+  </data>
+  <data name="Yeni Teshis Ekle" xml:space="preserve">
+    <value>Yeni Teshis Ekle</value>
+  </data>
+  <data name="İşlemler" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="Teşhisi Güncelle" xml:space="preserve">
+    <value>Teşhisi Güncelle</value>
+  </data>
+  <data name="Teşhisi Sil" xml:space="preserve">
+    <value>Teşhisi Sil</value>
+  </data>
+  <data name="Teşhis bulunamadı." xml:space="preserve">
+    <value>Teşhis bulunamadı.</value>
+  </data>
+  <data name="Teşhis Güncelle" xml:space="preserve">
+    <value>Teşhis Güncelle</value>
+  </data>
+  <data name="Bu sayfa teşhis bilgilerini güncellemek içindir." xml:space="preserve">
+    <value>Bu sayfa teşhis bilgilerini güncellemek içindir.</value>
+  </data>
+</root>

@@ -1,0 +1,45 @@
+# ----- .NET build çıktıları -----
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.userprefs
+
+# ----- Sırlar / ortama özel ayarlar (commit ETME) -----
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.local.json
+
+# ----- Loglar ve geçici dosyalar -----
+*.log
+deneme.txt
+
+# ----- Çalışma zamanında yüklenen kullanıcı dosyaları (kaynak kontrolüne girmez) -----
+/Orion_GKK_Api_Service/wwwroot/images/servisform/*
+!/Orion_GKK_Api_Service/wwwroot/images/servisform/.gitkeep
+/Orion_GKK_Api_Service/wwwroot/images/imza/*
+!/Orion_GKK_Api_Service/wwwroot/images/imza/.gitkeep
+
+# ----- Claude Code worktree/durum -----
+.claude/worktrees/
+
+# ----- OS -----
+Thumbs.db
+.DS_Store
+
+# ----- Demo ortamı: gizli ayarlar, günlükler, yayınlanmış örnekler (commit ETME) -----
+/demo/.yerel/
+/demo/.calisma/
+
+# Local AI tooling
+.claude/
+

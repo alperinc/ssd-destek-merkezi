@@ -1,0 +1,537 @@
+﻿@model Orion_GKK_UI.Dtos.SsdBildirimDtos.CreateSsdBildirimDto
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer
+
+@{
+    ViewData["Title"] = localizer["Yeni SSD Bildirim Oluştur"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<!-- Select2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<!-- Select2 JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-exclamation-circle me-2"></i>
+                    @localizer["Bu sayfa yeni SSD bildirimlerini eklemek içindir."]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="text-primary mb-4">@localizer["Müşteri Kayıt Alanı"]</h5>
+                    <a href="@Url.Action("Index", "SsdBildirim")" class="btn btn-lg btn-lg-square btn-dark m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+                <form method="post">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Müşteri Ekleme Formu -->
+                    <div id="musteriForm">
+                        <div class="mb-3 d-flex">
+                            <div class="flex-fill me-2">
+                                <label for="new_mus_isim" class="form-label">@localizer["Müşteri Adı"]</label>
+                                <input type="text" id="new_mus_isim" name="new_mus_isim" class="form-control" maxlength="40" style="width: 100%;" />
+                            </div>
+                            <div class="flex-fill ms-2">
+                                <label for="new_mus_tel" class="form-label">@localizer["Telefon Numarası"]</label>
+                                <input type="tel" id="new_mus_tel" name="new_mus_tel" class="form-control" style="width: 100%;" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3 d-flex">
+                            <div class="flex-fill me-2">
+                                <div class="input-with-icon">
+                                    <i class="fa fa-map-signs"></i>
+                                    <!-- Burada localizer KULLANILMIYOR, sabit İngilizce metin -->
+                                    <select class="form-select bg-primary text-white" name="new_mus_il" id="new_mus_il" style="width: 100%;">
+                                        <option value="">Please select a Governorate</option>
+
+                                        <option value="Alexandria">Alexandria</option>
+                                        <option value="Aswan">Aswan</option>
+                                        <option value="Assiut">Assiut</option>
+                                        <option value="Beheira">Beheira</option>
+                                        <option value="Beni Suef">Beni Suef</option>
+                                        <option value="Cairo">Cairo</option>
+                                        <option value="Dakahlia">Dakahlia</option>
+                                        <option value="Damietta">Damietta</option>
+                                        <option value="Fayoum">Fayoum</option>
+                                        <option value="Gharbia">Gharbia</option>
+                                        <option value="Giza">Giza</option>
+                                        <option value="Ismailia">Ismailia</option>
+                                        <option value="Kafr El Sheikh">Kafr El Sheikh</option>
+                                        <option value="Luxor">Luxor</option>
+                                        <option value="Matrouh">Matrouh</option>
+                                        <option value="Minya">Minya</option>
+                                        <option value="Menoufia">Menoufia</option>
+                                        <option value="New Valley">New Valley</option>
+                                        <option value="North Sinai">North Sinai</option>
+                                        <option value="Port Said">Port Said</option>
+                                        <option value="Qalyubia">Qalyubia</option>
+                                        <!-- Eksik olan Qena eklendi -->
+                                        <option value="Qena">Qena</option>
+                                        <option value="Red Sea">Red Sea</option>
+                                        <option value="Sharqia">Sharqia</option>
+                                        <option value="Sohag">Sohag</option>
+                                        <option value="South Sinai">South Sinai</option>
+                                        <option value="Suez">Suez</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flex-fill ms-2">
+                                <div class="input-with-icon">
+                                    <i class="fa fa-street-view"></i>
+                                    <!-- Burada localizer KULLANILMIYOR, sabit İngilizce metin -->
+                                    <select class="form-select bg-primary text-white" name="new_mus_ilce" id="new_mus_ilce" style="width: 100%;">
+                                        <option value="">Please select a District</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <!-- Burada localizer var çünkü özel isim değil -->
+                            <textarea class="form-control" name="new_mus_adres" placeholder="@localizer["Açık Adres"]" id="new_mus_adres" rows="1" style="width: 100%;"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <button type="button" id="saveMusteri" class="btn btn-primary" style="float: right;"
+                                    onclick="document.getElementById('new_mus_adres').value = document.getElementById('new_mus_adres').value.trim() || document.getElementById('new_mus_adres').placeholder;">
+                                @localizer["Müşteriyi Kaydet"]
+                            </button>
+                        </div>
+                        <br />
+                    </div>
+                    <h5 class="text-primary mb-4">@localizer["Bildirim Kayıt Alanı"]</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label" style="font-weight: bold;">@localizer["Müşteri"]</label>
+
+                        <!-- Filtre Input -->
+                        <input type="text" id="musteriSearch" class="form-control mb-2" placeholder="Müşteri ara..." />
+
+                        <!-- Dropdown -->
+                        <select id="bil_musteri" name="bil_musteri" class="form-control" size="7" required>
+                            <option value="">@localizer["Lütfen bir müşteri seçin"]</option>
+                            @if (ViewBag.MusteriList != null)
+                            {
+                                foreach (SelectListItem item in ViewBag.MusteriList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+
+                    <!-- Sebep Dropdown -->
+                    <div class="mb-3 d-flex">
+                        <div class="flex-fill me-2">
+                            <label for="bil_sebep" class="form-label" style="font-weight: bold;">@localizer["Sebep"]</label>
+                            <select id="bil_sebep" name="bil_sebep" class="form-control select2" required>
+                                <option value="">@localizer["Lütfen bir sebep seçin"]</option>
+                                @if (ViewBag.SebepList != null)
+                                {
+                                    foreach (SelectListItem item in ViewBag.SebepList)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                                else
+                                {
+                                    <option value="">@localizer["Sebep Listesi Yüklenemedi"]</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="flex-fill ms-2">
+                            <label for="bil_urun" class="form-label" style="font-weight: bold;">@localizer["Ürün"]</label>
+                            <select id="bil_urun" name="bil_urun" class="form-control select2" required>
+                                <option value="">@localizer["Lütfen bir ürün seçin"]</option>
+                                @if (ViewBag.UrunList != null)
+                                {
+                                    foreach (SelectListItem item in ViewBag.UrunList)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                                else
+                                {
+                                    <option value="">@localizer["Ürün Listesi Yüklenemedi"]</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="bil_aciklama" class="form-label" style="font-weight: bold;">@localizer["Açıklama"]</label>
+                        <textarea class="form-control" name="bil_aciklama" id="bil_aciklama" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3 d-flex">
+                        <div class="flex-fill me-2">
+                            <label for="bil_garanti" class="form-label" style="font-weight: bold;">@localizer["Garanti"]</label>
+                            <select id="bil_garanti" name="bil_garanti" class="form-control">
+                                @* Değer her dilde Var/Yok olarak saklanır (güncelleme ve rapor ekranları bunu bekler); etiket çevrilir. Eski kayıtlardaki Yes/No güncelleme ekranında Var/Yok olarak tanınır. *@
+                                <option value="Var">@localizer["Var"]</option>
+                                <option value="Yok">@localizer["Yok"]</option>
+                            </select>
+                        </div>
+                        <div class="flex-fill ms-2">
+                            <label for="bil_adet" class="form-label" style="font-weight: bold;">@localizer["Adet"]</label>
+                            <input type="number" class="form-control" name="bil_adet" id="bil_adet" value="1" min="1" />
+                        </div>
+                    </div>
+                    <div class="mb-3 d-flex">
+                        <div class="flex-fill me-2">
+                            <label for="bil_tarih" class="form-label" style="font-weight: bold;">@localizer["Tarih"]</label>
+                            <input type="date" class="form-control" name="bil_tarih" id="bil_tarih" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="flex-fill ms-2">
+                            <label for="bil_yapitip" class="form-label" style="font-weight: bold;">@localizer["Yapı Tipi"]</label>
+                            <select id="bil_yapitip" name="bil_yapitip" class="form-control select2">
+                                <option value="">@localizer["Lütfen bir yapı tipi seçin"]</option>
+                                @if (ViewBag.YapiTipList != null)
+                                {
+                                    foreach (SelectListItem item in ViewBag.YapiTipList)
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                                else
+                                {
+                                    <option value="">@localizer["Yapı Tip Listesi Yüklenemedi"]</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="bil_yonlendiren" class="form-label" style="font-weight: bold;">@localizer["Yönlendiren"]</label>
+                        <select id="bil_yonlendiren" name="bil_yonlendiren" class="form-control">
+                            <option value="">@localizer["Seçiniz (isteğe bağlı)"]</option>
+                            @if (ViewBag.YonlendirenList != null)
+                            {
+                                foreach (SelectListItem item in ViewBag.YonlendirenList)
+                                {
+                                    <option value="@item.Value">@item.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <!-- Hidden fields: yeni bildirim "Yeni" (2) durumunda açılır. Aksiyon/kapama tarihleri
+                         ve kapama notu ilgili adımlarda dolar (önceden bugünün tarihiyle dolduruluyordu). -->
+                    <input type="hidden" name="bil_isim" id="bil_isim" value="@ViewBag.NewBilIsim" />
+                    <input type="hidden" name="bil_durum" value="2" />
+
+                    <button type="submit" class="btn btn-primary" style="float: right;">@localizer["Bildirimi Kaydet"]</button>
+                    <br />
+                </form>
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+         $(document).ready(function () {
+
+        // Türkçe + Arapça + Unicode normalize fonksiyonu
+        function normalizeText(text) {
+            if (!text) return "";
+
+            let normalized = text.normalize("NFKD").toLowerCase();
+
+            // Türkçe
+            normalized = normalized
+                .replace(/ç/g, 'c').replace(/ö/g, 'o').replace(/ğ/g, 'g')
+                .replace(/ş/g, 's').replace(/ı/g, 'i').replace(/ü/g, 'u');
+
+            // Arapça
+            normalized = normalized
+                .replace(/[أإآا]/g, 'ا')  // Elif
+                .replace(/[يىئ]/g, 'ی')   // Ya varyasyonları
+                .replace(/[ؤ]/g, 'و')     // Vav varyasyonu
+                .replace(/[هة]/g, 'ه');   // He + Te marbuta
+
+            return normalized;
+        }
+
+        // GERÇEK FİLTRE
+        $("#musteriSearch").on("input", function () {
+            let value = normalizeText($(this).val());
+
+            $("#bil_musteri option").each(function () {
+
+                let text = normalizeText($(this).text());
+
+                if (text.startsWith(value)) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+
+            });
+        });
+
+    });
+
+
+    // Select2 initialization
+    $(document).ready(function () {
+        $('.select2').select2({
+            width: '100%'
+        });
+    });
+
+    // Format customer name (Maximum 40 characters)
+    $('#new_mus_isim').on('input', function () {
+        let input = $(this).val().substring(0, 40);
+        $(this).val(
+            input
+                .toLowerCase()
+                .split(' ')
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(' ')
+        );
+    });
+
+    // Phone number formatting (Değişiklik: +20)
+    const telInput = $('#new_mus_tel');
+    telInput.on('focus', function () {
+        if (telInput.val() === '') {
+            telInput.val('+20 ');
+        }
+    });
+
+    telInput.on('keydown', function (e) {
+        const start = this.selectionStart;
+        if (start <= 4 && (e.key === 'Backspace' || e.key === 'Delete')) {
+            e.preventDefault();
+        }
+    });
+
+    telInput.on('input', function (e) {
+        let value = $(this).val().replace(/\D/g, '');
+        if (value.startsWith('20')) {
+            value = value.slice(2);
+        }
+        value = '+20 ' + value;
+        if (value.length > 6) value = value.slice(0, 6) + ' ' + value.slice(6);
+        if (value.length > 10) value = value.slice(0, 10) + ' ' + value.slice(10);
+        if (value.length > 13) value = value.slice(0, 13) + ' ' + value.slice(13);
+        if (value.replace(/\D/g, '').length > 12) value = value.slice(0, -1);
+        $(this).val(value);
+    });
+
+    // Governorates and Districts for Egypt
+    var ilceler = {
+      "Aswan": ["Aswan", "Kom Ombo", "Edfu", "Nasr El Nuba", "Daraw"],
+      "Assiut": ["Assiut", "Dairut", "Manfalut", "Abnub", "Abu Tig"],
+      "Beni Suef": ["Beni Suef", "Al Fashn", "Al Wasta", "Nasser", "Sumusta"],
+      "Beheira": ["Beheira","Damanhur", "Kafr El Dawwar", "Rosetta", "Edku", "Abu Hummus"],
+      "Dakahlia": ["Dakahlia","Mansoura", "Talkha", "Mit Ghamr", "Belqas", "Sherbin"],
+      "Damietta": ["Damietta", "Faraskur", "Kafr Saad", "Ezbet El Borg", "Al Ruwaisat"],
+      "Fayoum": ["Fayoum", "Sinnuris", "Tamiya", "Ibsheway", "Yusuf as-Sidiq"],
+      "Gharbia": ["Gharbia","Tanta", "El Mahalla El Kubra", "Kafr El Zayat", "Zifta", "Samannoud"],
+      "Giza": ["Giza", "6th of October City", "Sheikh Zayed", "Al Haram", "El Badrashin"],
+      "South Sinai": ["South Sinai","El Tor", "Sharm El Sheikh", "Dahab", "Nuweiba", "Taba"],
+      "Alexandria": ["Alexandria", "Borg El Arab", "Montaza", "Sidi Gaber", "Attarin"],
+      "Ismailia": ["Ismailia", "Fayed", "Abu Suweir", "Qantara", "Tell El Kebir"],
+      "Kafr El Sheikh": ["Kafr El Sheikh", "Desouk", "Fuwah", "Sidi Salem", "Baltim"],
+      "Cairo": ["Cairo", "Nasr City", "Heliopolis", "Maadi", "Zamalek"],
+      "Qalyubia": ["Qalyubia","Banha", "Qalyub", "Shubra El Kheima", "El Khanka", "El Qanater"],
+      "Red Sea": ["Red Sea","Hurghada", "Safaga", "Quseir", "Marsa Alam", "Ras Ghareb"],
+      "North Sinai": ["North Sinai","El Arish", "Sheikh Zuweid", "Rafah", "Bir Al-Abed", "Al Hasana"],
+      "Luxor": ["Luxor", "Armant", "Esna", "Al Bayadiya", "Al Toud"],
+      "Matrouh": ["Marsa Matrouh", "Siwa", "El Alamein", "Dabaa", "Salloum"],
+      "Minya": ["Minya", "Beni Mazar", "Maghagha", "Mallawi", "Deir Mawas"],
+      "Menoufia": ["Menoufia","Shibin El Kom", "Menouf", "Ashmoun", "Sers El Layan", "Al Bagour"],
+      "Port Said": ["Port Said", "Port Fuad", "Al Arab", "Al Manakh", "Al Zohour"],
+      "Sohag": ["Sohag", "Akhmim", "Girga", "Tahta", "El Balyana"],
+      "Suez": ["Suez", "Ain Sokhna", "Al Ganayen", "Al Arbaeen", "Ataka"],
+      "Sharqia": ["Sharqia","Zagazig", "Bilbeis", "Al Ibrahimiya", "Abu Kabir", "Al Qurein"],
+      "New Valley": ["New Valley","El Kharga", "El Dakhla", "Farafra", "Balat", "Mut"],
+      // Eksik olan Qena eklendi
+      "Qena": ["Qena", "Qus", "Naga Hammadi", "Abu Tesht", "Deshna", "Farshut", "Qift"]
+    };
+
+    function populateIlceler(ilSelectId, ilceSelectId) {
+        var ilSelect = $('#' + ilSelectId);
+        var ilceSelect = $('#' + ilceSelectId);
+
+        ilSelect.on('change', function () {
+            var selectedIl = $(this).val();
+            var ilcelerList = ilceler[selectedIl];
+
+            ilceSelect.html('<option value="">Please select a District</option>');
+
+            if (ilcelerList) {
+                ilcelerList.forEach(function (ilce) {
+                    ilceSelect.append('<option value="' + ilce + '">' + ilce + '</option>');
+                });
+                ilceSelect.prop('selectedIndex', 1);
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        populateIlceler('new_mus_il', 'new_mus_ilce');
+    });
+
+    // Save customer and update dropdown
+    $('#saveMusteri').on('click', function () {
+        var mus_isim = $('#new_mus_isim').val();
+        var mus_tel = $('#new_mus_tel').val();
+        var mus_il = $('#new_mus_il').val();
+        var mus_ilce = $('#new_mus_ilce').val();
+        var mus_adres = $('#new_mus_adres').val();
+
+        if (!mus_isim || !mus_tel || !mus_il || !mus_ilce || !mus_adres) {
+            alert('Please fill in all fields.');
+            return;
+        }
+
+        var data = {
+            mus_isim: mus_isim,
+            mus_tel: mus_tel,
+            mus_il: mus_il,
+            mus_ilce: mus_ilce,
+            mus_adres: mus_adres
+        };
+
+        fetch('@Url.Action("CreateJson", "SsdMusteri")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': $('input[name="__RequestVerificationToken"]').val()
+            },
+            body: JSON.stringify(data)
+        })
+            .then(response => {
+                if (response.ok) {
+                    return response.text();
+                } else {
+                    throw new Error('An error occurred while adding the customer.');
+                }
+            })
+            .then(() => {
+                alert('Customer added successfully.');
+                updateMusteriDropdown();
+                $('#new_mus_isim').val('');
+                $('#new_mus_tel').val('');
+                $('#new_mus_il').val('');
+                $('#new_mus_ilce').html('<option value="">Please select a District</option>');
+                $('#new_mus_adres').val('');
+            })
+            .catch(error => {
+                alert(error.message);
+            });
+    });
+
+    function updateMusteriDropdown() {
+        fetch('@Url.Action("GetMusteriList", "SsdBildirim")')
+            .then(response => response.json())
+            .then(data => {
+                var musteriDropdown = $('#bil_musteri');
+                musteriDropdown.html('<option value="">@localizer["Lütfen bir müşteri seçin"]</option>');
+                data.forEach(function (item) {
+                    musteriDropdown.append('<option value="' + item.value + '">' + item.text + '</option>');
+                });
+                musteriDropdown.val(data[data.length - 1].value);
+            })
+            .catch(error => {
+                console.error('Müşteri listesi güncellenemedi:', error);
+            });
+    }
+
+    // Müşteri seçilince geçmiş bildirimleri göster
+    $('#bil_musteri').on('change', function () {
+        var musteriId = $(this).val();
+        var musteriAdi = $(this).find('option:selected').text();
+        if (!musteriId) return;
+
+        fetch('@Url.Action("GetBildirimlerByMusteri", "SsdBildirim")?musteriId=' + musteriId)
+            .then(response => response.json())
+            .then(function (data) {
+                var tbody = $('#gecmisBildirimlerTablo tbody');
+                tbody.empty();
+
+                if (data.length === 0) {
+                    tbody.append('<tr><td colspan="4" class="text-center text-muted">Bu müşteriye ait kayıtlı bildirim bulunmuyor.</td></tr>');
+                } else {
+                    data.forEach(function (b) {
+                        var tarih = new Date(b.bil_tarih).toLocaleDateString('tr-TR');
+                        tbody.append(
+                            '<tr>' +
+                            '<td><strong>' + b.bil_isim + '</strong></td>' +
+                            '<td>' + (b.sebep_ad || '-') + '</td>' +
+                            '<td>' + (b.urun_ad || '-') + '</td>' +
+                            '<td><span class="badge bg-secondary">' + (b.durum_ad || '-') + '</span></td>' +
+                            '<td>' + tarih + '</td>' +
+                            '</tr>'
+                        );
+                    });
+                }
+
+                $('#gecmisMusteriAdi').text(musteriAdi);
+                $('#gecmisBildirimSayisi').text(data.length > 0 ? data.length + ' kayıt bulundu' : '');
+                var modal = new bootstrap.Modal(document.getElementById('gecmisBildirimlerModal'));
+                modal.show();
+            })
+            .catch(function () {
+                $('#bil_sebep').focus();
+            });
+    });
+
+    // Modal kapatılınca sebep alanına odaklan
+    document.getElementById('gecmisBildirimlerModal').addEventListener('hidden.bs.modal', function () {
+        $('#bil_sebep').focus();
+    });
+</script>
+
+<!-- Geçmiş Bildirimler Modal -->
+<div class="modal fade" id="gecmisBildirimlerModal" tabindex="-1" aria-labelledby="gecmisBildirimlerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title" id="gecmisBildirimlerModalLabel">
+                    <i class="fa fa-history me-2"></i>
+                    Müşteri Geçmiş Bildirimleri — <span id="gecmisMusteriAdi"></span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="px-3 pt-3 pb-1 text-muted small" id="gecmisBildirimSayisi"></div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm mb-0" id="gecmisBildirimlerTablo">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Bildirim No</th>
+                                <th>Sebep</th>
+                                <th>Ürün</th>
+                                <th>Durum</th>
+                                <th>Tarih</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <small class="text-muted me-auto">Devam etmek için Tamam'a basın, sebep alanına geçilecektir.</small>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                    <i class="fa fa-check me-1"></i> Tamam, Devam Et
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

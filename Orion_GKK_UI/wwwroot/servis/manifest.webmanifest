@@ -1,0 +1,25 @@
+{
+  "name": "ORION Teknik Servis Portalı",
+  "short_name": "Orion Servis",
+  "description": "Orion teknik servis iş takibi ve hizmet formu",
+  "start_url": "/Servis/Index",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#1b6775",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/images/orion_ssd.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/orion_ssd.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

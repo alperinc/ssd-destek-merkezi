@@ -1,0 +1,83 @@
+﻿@model Orion_GKK_UI.Dtos.ServisPortalDtos.FormDetayViewModel
+@{
+    ViewData["Title"] = "Form Detayı";
+    Layout = "~/Views/Shared/_ServisLayout.cshtml";
+    var f = Model.form;
+    string[] hataSebepleri = { "", "Kurulum Hatası", "Kullanıcı Hatası", "Yıpranma-Eskime", "Üretim Hatası" };
+}
+
+<h2 style="color:#14505b; font-size:1.1rem; margin:6px 0 4px;">Hizmet Formu @f.sf_no</h2>
+<div style="font-size:.85rem; color:#666; margin-bottom:10px;">
+    @f.bil_isim — @f.sf_tarih.ToString("dd.MM.yyyy HH:mm")
+</div>
+
+<div class="kart">
+    <h3>Müşteri</h3>
+    <div class="satir"><b>Adı:</b> @f.sf_musteri_adsoyad</div>
+    <div class="satir"><b>Tel:</b> @f.sf_musteri_tel</div>
+    <div class="satir"><b>Adres:</b> @f.sf_musteri_adres</div>
+</div>
+
+<div class="kart">
+    <h3>Ürün</h3>
+    <div class="satir"><b>Model/Kod:</b> @f.sf_urun_model</div>
+    <div class="satir"><b>Satın Alma/Kurulum:</b> @f.sf_satinalma_tarih</div>
+</div>
+
+<div class="kart">
+    <h3>Şikayet ve Arıza</h3>
+    <div class="satir"><b>Müşteri Şikayeti:</b> @f.sf_musteri_sikayeti</div>
+    <div class="satir"><b>Arıza Açıklaması:</b> @f.sf_ariza_aciklamasi</div>
+    <div class="satir"><b>Garanti:</b> @(f.sf_garanti_kapsaminda == true ? "Kapsamında" : f.sf_garanti_kapsaminda == false ? "Kapsamında Değil" : "-")</div>
+    <div class="satir"><b>Hata Sebebi:</b> @(f.sf_hata_sebebi != null && f.sf_hata_sebebi < hataSebepleri.Length ? hataSebepleri[f.sf_hata_sebebi.Value] : "-")</div>
+</div>
+
+<div class="kart">
+    <h3>Yapılan Hizmet</h3>
+    <div class="satir">@f.sf_yapilan_hizmet</div>
+    <div class="satir"><b>Km:</b> @(f.sf_yapilan_km?.ToString("0.#") ?? "-") &nbsp; <b>Tutar:</b> @(f.sf_hizmet_tutari?.ToString("0.00") ?? "-") ₺</div>
+    <div class="satir">
+        <b>Sonuç:</b>
+        @if (f.sf_sonuc_giderildi == true)
+        {
+            <span class="etiket tamam">Şikayet Giderildi</span>
+        }
+        else if (f.sf_sonuc_giderildi == false)
+        {
+            <span class="etiket bekliyor">Şikayet Giderilemedi</span>
+        }
+    </div>
+    @if (!string.IsNullOrEmpty(f.sf_sonuc_aciklama))
+    {
+        <div class="satir"><b>Açıklama:</b> @f.sf_sonuc_aciklama</div>
+    }
+</div>
+
+@if (Model.resimler.Any())
+{
+    <div class="kart">
+        <h3>Fotoğraflar (@Model.resimler.Count)</h3>
+        @foreach (var r in Model.resimler)
+        {
+            <div style="margin-bottom:8px;">
+                <img class="kucuk" src="@(ViewBag.ApiBaseUrl + "/" + r.fr_yol)" alt="form fotoğrafı" loading="lazy" />
+            </div>
+        }
+    </div>
+}
+
+<div class="kart">
+    <h3>İmzalar</h3>
+    <div style="display:flex; gap:10px;">
+        @if (!string.IsNullOrEmpty(f.sf_ts_imza_yolu))
+        {
+            <div style="flex:1;"><div class="satir"><b>Teknik Servis</b></div><img class="kucuk" src="@(ViewBag.ApiBaseUrl + "/" + f.sf_ts_imza_yolu)" alt="ts imza" /></div>
+        }
+        @if (!string.IsNullOrEmpty(f.sf_musteri_imza_yolu))
+        {
+            <div style="flex:1;"><div class="satir"><b>Müşteri</b></div><img class="kucuk" src="@(ViewBag.ApiBaseUrl + "/" + f.sf_musteri_imza_yolu)" alt="müşteri imza" /></div>
+        }
+    </div>
+</div>
+
+<a class="btn" href="/Servis/Index">İşlerime Dön</a>

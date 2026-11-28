@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Admin" xml:space="preserve">
+    <value>Администратор</value>
+  </data>
+  <data name="Bildirim" xml:space="preserve">
+    <value>Уведомление</value>
+  </data>
+  <data name="Bildirim Ekle" xml:space="preserve">
+    <value>Добавить уведомление</value>
+  </data>
+  <data name="Bildirimler" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="Aksiyon" xml:space="preserve">
+    <value>Действие</value>
+  </data>
+  <data name="Aksiyon Ekle" xml:space="preserve">
+    <value>Добавить действие</value>
+  </data>
+  <data name="Aksiyonlar" xml:space="preserve">
+    <value>Действия</value>
+  </data>
+  <data name="Servis" xml:space="preserve">
+    <value>Сервис</value>
+  </data>
+  <data name="Servis Ekle" xml:space="preserve">
+    <value>Добавить сервис</value>
+  </data>
+  <data name="Servisler" xml:space="preserve">
+    <value>Сервисы</value>
+  </data>
+  <data name="Müşteri" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="Müşteri Ekle" xml:space="preserve">
+    <value>Добавить клиента</value>
+  </data>
+  <data name="Müşteri Kayıtlar" xml:space="preserve">
+    <value>Записи о клиентах</value>
+  </data>
+  <data name="Ürün" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="Ürün Ekle" xml:space="preserve">
+    <value>Добавить продукт</value>
+  </data>
+  <data name="Ürünler" xml:space="preserve">
+    <value>Продукты</value>
+  </data>
+  <data name="Stok Kopyala" xml:space="preserve">
+    <value>Копировать запасы</value>
+  </data>
+  <data name="Tanımlamalar" xml:space="preserve">
+    <value>Определения</value>
+  </data>
+  <data name="Sebepler" xml:space="preserve">
+    <value>Причины</value>
+  </data>
+  <data name="Teşhisler" xml:space="preserve">
+    <value>Диагнозы</value>
+  </data>
+  <data name="Yapı Tipleri" xml:space="preserve">
+    <value>Типы конструкций</value>
+  </data>
+  <data name="Yönlendirenler" xml:space="preserve">
+    <value>Направляющие</value>
+  </data>
+  <data name="İadeler" xml:space="preserve">
+    <value>Возвраты</value>
+  </data>
+  <data name="Ara" xml:space="preserve">
+    <value>Поиск...</value>
+  </data>
+  <data name="Mesajlar" xml:space="preserve">
+    <value>Сообщения</value>
+  </data>
+  <data name="Admin sana bir mesaj gönderdi" xml:space="preserve">
+    <value>Админ отправил вам сообщение</value>
+  </data>
+  <data name="Bir süre önce" xml:space="preserve">
+    <value>Некоторое время назад</value>
+  </data>
+  <data name="Tüm Mesajlar" xml:space="preserve">
+    <value>Все сообщения</value>
+  </data>
+  <data name="Dil Seçenekleri" xml:space="preserve">
+    <value>Языковые опции</value>
+  </data>
+  <data name="Sorun Bildir" xml:space="preserve">
+    <value>Сообщить о проблеме</value>
+  </data>
+  <data name="Çıkış" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="Denetimler" xml:space="preserve">
+    <value>Контрольная форма</value>
+  </data>
+  <data name="Rapor Tasarımcısı" xml:space="preserve">
+    <value>Конструктор отчетов</value>
+  </data>
+  <data name="Klavuzlar" xml:space="preserve">
+    <value>Руководства</value>
+  </data>
+  <data name="Özet Akış" xml:space="preserve">
+    <value>Сводный поток</value>
+  </data>
+  <data name="Detaylı Akış" xml:space="preserve">
+    <value>Детализированный поток</value>
+  </data>
+  <data name="Döküman" xml:space="preserve">
+    <value>Документ</value>
+  </data>
+</root>

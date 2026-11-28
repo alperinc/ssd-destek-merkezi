@@ -1,0 +1,72 @@
+﻿@model List<Orion_GKK_UI.Dtos.ServisPortalDtos.GetServisIsDto>
+@{
+    ViewData["Title"] = "İşlerim";
+    Layout = "~/Views/Shared/_ServisLayout.cshtml";
+    var bekleyen = Model.Count(i => i.sf_id == null);
+}
+
+<h2 style="color:#14505b; font-size:1.1rem; margin: 6px 0 14px;">
+    İşlerim
+    @if (bekleyen > 0)
+    {
+        <span class="etiket bekliyor">@bekleyen bekleyen iş</span>
+    }
+</h2>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="uyari hata">@ViewBag.ErrorMessage</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="kart" style="text-align:center; color:#666;">
+        Size atanmış iş bulunmuyor.
+    </div>
+}
+
+@foreach (var isKaydi in Model)
+{
+    <div class="kart">
+        <div style="display:flex; justify-content:space-between; align-items:start;">
+            <h3>@(isKaydi.bil_isim ?? ("İş #" + isKaydi.aks_id))</h3>
+            @if (isKaydi.sf_id == null)
+            {
+                <span class="etiket bekliyor">Form Bekliyor</span>
+            }
+            else
+            {
+                <span class="etiket tamam">Form Dolduruldu</span>
+            }
+        </div>
+        <div class="satir"><b>Müşteri:</b> @isKaydi.mus_isim</div>
+        @if (!string.IsNullOrEmpty(isKaydi.mus_tel))
+        {
+            <div class="satir"><b>Tel:</b> <a href="tel:@isKaydi.mus_tel">@isKaydi.mus_tel</a></div>
+        }
+        <div class="satir"><b>Adres:</b> @isKaydi.mus_il @isKaydi.mus_ilce — @isKaydi.mus_adres</div>
+        <div class="satir"><b>Ürün:</b> @isKaydi.urun_ad (@isKaydi.aks_adet adet)</div>
+        @if (!string.IsNullOrEmpty(isKaydi.bil_aciklama))
+        {
+            <div class="satir"><b>Müşteri şikâyeti:</b> @isKaydi.bil_aciklama</div>
+        }
+        @if (!string.IsNullOrEmpty(isKaydi.aks_bilgi))
+        {
+            <div class="satir"><b>SSD notu:</b> @isKaydi.aks_bilgi</div>
+        }
+        @if (isKaydi.aks_tarih != null)
+        {
+            <div class="satir"><b>Tarih:</b> @isKaydi.aks_tarih.Value.ToString("dd.MM.yyyy")</div>
+        }
+        <div style="margin-top:10px;">
+            @if (isKaydi.sf_id == null)
+            {
+                <a class="btn" href="/Servis/Form?aksId=@isKaydi.aks_id">Hizmet Formu Doldur</a>
+            }
+            else
+            {
+                <a class="btn ikincil" href="/Servis/FormDetay?sfId=@isKaydi.sf_id">Formu Görüntüle</a>
+            }
+        </div>
+    </div>
+}

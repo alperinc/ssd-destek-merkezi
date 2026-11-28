@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Yapı Tip Listesi" xml:space="preserve">
+    <value>قائمة أنواع البناء</value>
+  </data>
+  <data name="Yeni Yapı Tipi Ekle" xml:space="preserve">
+    <value>إضافة نوع بناء جديد</value>
+  </data>
+  <data name="Yapı Adı" xml:space="preserve">
+    <value>اسم البناء</value>
+  </data>
+  <data name="İşlemler" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="Yapı Tipini Sil" xml:space="preserve">
+    <value>حذف نوع البناء</value>
+  </data>
+  <data name="Bu sayfa yeni yapı tipi eklemek içindir." xml:space="preserve">
+    <value>هذه الصفحة لإضافة نوع بناء جديد</value>
+  </data>
+  <data name="Ekle" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+</root>

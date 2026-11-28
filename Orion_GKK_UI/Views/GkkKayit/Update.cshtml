@@ -1,0 +1,102 @@
+﻿@model Orion_GKK_UI.Dtos.GkkKayitDtos.UpdateGkkKayitDto
+
+@{
+    ViewData["Title"] = "UpdateGkkKayit";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-database me-2"></i>
+                    Bu sayfa giriş kontrolü güncellemek içindir.
+                    <br>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">GKK Kaydı Güncelleme Sayfası</h3>
+                    <a href="@Url.Action("Index", "GkkKayit")" class="btn btn-lg btn-lg-square btn-primary m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="gkk_id" class="form-label">ID</label>
+                        <input type="text" class="form-control" name="gkk_id" id="gkk_id" value="@Model?.gkk_id" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="gkk_stokhareketid" class="form-label">Stok Hareket ID</label>
+                        <input type="number" class="form-control" name="gkk_stokhareketid" id="gkk_stokhareketid" value="@Model?.gkk_stokhareketid" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label for="gkk_orneklesemsayisi" class="form-label">Örnekleşme Sayısı</label>
+                        <input type="number" class="form-control" name="gkk_orneklesemsayisi" id="gkk_orneklesemsayisi" value="@Model?.gkk_orneklesemsayisi ?? 0" required min="0" max="9999" oninput="validity.valid||(value='');" />
+                        <div id="gkk_orneklesemsayisi_feedback" class="form-text">Değer 0 ile 9,999 arasında olmalıdır.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="gkk_stokhareketmiktar" class="form-label">Stok Hareket Miktarı</label>
+                        <input type="number" class="form-control" name="gkk_stokhareketmiktar" id="gkk_stokhareketmiktar" value="@Model?.gkk_stokhareketmiktar ?? 0" required min="0" max="9999" oninput="validity.valid||(value='');" />
+                        <div id="gkk_stokhareketmiktar_feedback" class="form-text">Değer 0 ile 9,999 arasında olmalıdır.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="gkk_kontroltarihi" class="form-label">Kontrol Tarihi</label>
+                        <input type="text" class="form-control" name="gkk_kontroltarihi" id="gkk_kontroltarihi" value="@Model?.gkk_kontroltarihi.ToString("yyyy-MM-dd HH:mm:ss")" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label for="gkk_sonuc" class="form-label">Sonuç</label>
+                        <select class="form-control" id="gkk_sonuc" name="gkk_sonuc">
+                            <option value="Tamamlandı" selected="@Model?.gkk_sonuc == " Tamamlandı"">Tamamlandı</option>
+                            <option value="Kontrol Süreci" selected="@Model?.gkk_sonuc == " Kontrol Süreci"">Kontrol Süreci</option>
+                           
+                        </select>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label for="gkk_kontroleden" class="form-label">Kontrol Eden</label>
+                        <select class="form-control" id="gkk_kontroleden" name="gkk_kontroleden">
+                            <option value="Kerem" selected="@Model?.gkk_kontroleden == " Kerem"">Kerem</option>
+                            <option value="Selin" selected="@Model?.gkk_kontroleden == " Selin"">Selin</option>
+                            <option value="Hakan" selected="@Model?.gkk_kontroleden == " Hakan"">Hakan</option>
+                            <option value="Tolga" selected="@Model?.gkk_kontroleden == " Tolga"">Tolga</option>
+                            <option value="Derya" selected="@Model?.gkk_kontroleden == " Derya"">Derya</option>
+                            <option value="Yusuf" selected="@Model?.gkk_kontroleden == " Yusuf"">Yusuf</option>
+                        </select>
+                    </div>
+                    <br />
+                    <div class="form-group">
+                        <label for="gkk_statu" class="form-label">Statü</label>
+                        <select class="form-control" id="gkk_statu" name="gkk_statu">
+                            <option value="false" selected="@Model?.gkk_statu == false">Pasif</option>
+                            <option value="true" selected="@Model?.gkk_statu == true">Aktif</option>
+                         
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:none;">
+                        <label for="gkk_islemtarihi" class="form-label">İşlem Tarihi</label>
+                        <input type="datetime-local" class="form-control" name="gkk_islemtarihi" id="gkk_islemtarihi" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss")" readonly />
+                    </div>
+                    <br />
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">Güncelle</button>
+                </form>
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function validateNumber(input) {
+        input.value = input.value.replace(/[^0-9]/g, ''); // Remove non-numeric characters
+        if (parseInt(input.value) > 9999) {
+            input.value = '9999'; // Ensure the value does not exceed 9999
+        }
+    }
+</script>

@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aktif" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Açıklama" xml:space="preserve">
+    <value>Explanation</value>
+  </data>
+  <data name="Bu sayfa, seçtiğiniz kaynak stoğun görevlerini listeleyip, başka bir hedef stoğa kopyalamanıza olanak tanır. Aşağıdaki işlemleri gerçekleştirebilirsiniz:" xml:space="preserve">
+    <value>This page allows you to list the tasks of the selected source stock and copy them to another target stock. You can perform the following actions:</value>
+  </data>
+  <data name="Bu stok için tanımlanmış görev yok." xml:space="preserve">
+    <value>There are no tasks defined for this stock.</value>
+  </data>
+  <data name="Görev başarıyla kopyalandı." xml:space="preserve">
+    <value>Task successfully copied.</value>
+  </data>
+  <data name="Görev kopyalanamadı." xml:space="preserve">
+    <value>Task could not be copied.</value>
+  </data>
+  <data name="Görevler buraya yüklenecek." xml:space="preserve">
+    <value>Tasks will be loaded here.</value>
+  </data>
+  <data name="Görevleri Getir ve Kopyala" xml:space="preserve">
+    <value>Retrieve and Copy Tasks</value>
+  </data>
+  <data name="Hedef Stok" xml:space="preserve">
+    <value>Target Stock</value>
+  </data>
+  <data name="Hedef Stoğun Görevleri" xml:space="preserve">
+    <value>Tasks of the Target Stock</value>
+  </data>
+  <data name="Hedef stoğun görevleri buraya yüklenecek" xml:space="preserve">
+    <value>The target stock's tasks will be loaded here.</value>
+  </data>
+  <data name="Kabul Kriteri" xml:space="preserve">
+    <value>Acceptance Criteria</value>
+  </data>
+  <data name="Kaynak Stok" xml:space="preserve">
+    <value>Main Stock</value>
+  </data>
+  <data name="Kaynak Stoğun Görevleri" xml:space="preserve">
+    <value>Tasks of the Source Stock</value>
+  </data>
+  <data name="Kopyala: Bir görevi seçerek, başka bir stoğa aynı görevi kopyalayabilirsiniz. Kopyalama işlemi, seçilen hedef stok listesine eklenir." xml:space="preserve">
+    <value>Copy: By selecting a task, you can copy the same task to another stock. The copy operation is added to the selected target stock list.</value>
+  </data>
+  <data name="Kopyalama sırasında hata oluştu." xml:space="preserve">
+    <value>An error occurred during copying.</value>
+  </data>
+  <data name="Lütfen bir stok seçiniz." xml:space="preserve">
+    <value>Please select a stock.</value>
+  </data>
+  <data name="Not: Görevlerin sorunsuz bir şekilde kopyalanması için hem kaynak stoğu hem de hedef stoğu seçtiğinizden emin olun. Eğer kopyalama sırasında herhangi bir hata alırsanız, lütfen işlemi tekrar deneyin." xml:space="preserve">
+    <value>Note: To ensure tasks are copied smoothly, make sure you have selected both the source stock and the target stock. If you encounter any errors during the copy process, please try again.</value>
+  </data>
+  <data name="Pasif" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Red Eşiği" xml:space="preserve">
+    <value>Rejection Threshold</value>
+  </data>
+  <data name="Statü" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Stok Ara" xml:space="preserve">
+    <value>Search Stock</value>
+  </data>
+  <data name="Stok ID" xml:space="preserve">
+    <value>Stock ID</value>
+  </data>
+  <data name="Stok Seçiniz" xml:space="preserve">
+    <value>Select Stock</value>
+  </data>
+  <data name="Tanım" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="İşlem" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Şartlı Eşik" xml:space="preserve">
+    <value>Conditional Threshold</value>
+  </data>
+</root>

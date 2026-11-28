@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Create SSD Musteri" xml:space="preserve">
+    <value>Create SSD Musteri</value>
+  </data>
+  <data name="Bu sayfa musteri eklemek icindir." xml:space="preserve">
+    <value>Bu sayfa musteri eklemek icindir.</value>
+  </data>
+  <data name="Yeni Musteri Kaydi" xml:space="preserve">
+    <value>Yeni Musteri Kaydi</value>
+  </data>
+  <data name="Musteri Adi" xml:space="preserve">
+    <value>Musteri Adi</value>
+  </data>
+  <data name="Telefon Numarasi" xml:space="preserve">
+    <value>Telefon Numarasi</value>
+  </data>
+  <data name="Il" xml:space="preserve">
+    <value>Il</value>
+  </data>
+  <data name="Il seciniz" xml:space="preserve">
+    <value>Il seciniz</value>
+  </data>
+  <data name="Ilce" xml:space="preserve">
+    <value>Ilce</value>
+  </data>
+  <data name="Ilce seciniz" xml:space="preserve">
+    <value>Ilce seciniz</value>
+  </data>
+  <data name="Adres" xml:space="preserve">
+    <value>Adres</value>
+  </data>
+  <data name="Kaydet" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+</root>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SSD Bildirim Kapama" xml:space="preserve">
+    <value>Закрытие уведомления SSD</value>
+  </data>
+  <data name="Bu sayfa SSD bildirimlerini kapatma islemleri icin kullanilmaktadir:" xml:space="preserve">
+    <value>Эта страница используется для выполнения операций по закрытию уведомлений SSD:</value>
+  </data>
+  <data name="Bildirim Bilgileri bolumu kapatilacak bildirimin detaylarini goruntulemenizi saglar." xml:space="preserve">
+    <value>Раздел Информация об уведомлении позволяет просматривать детали уведомления, которое будет закрыто.</value>
+  </data>
+  <data name="Aksiyon Bilgileri bolumu bildirime ait gecmis aksiyonlari listeler." xml:space="preserve">
+    <value>Раздел Информация о действиях перечисляет прошлые действия, связанные с уведомлением.</value>
+  </data>
+  <data name="Kapama Notu alani bildirim kapatma notunuzu ve teshis bilgisini girmenize olanak tanir." xml:space="preserve">
+    <value>Поле Примечание о закрытии позволяет ввести ваше примечание о закрытии и диагностическую информацию.</value>
+  </data>
+  <data name="Bildirim Bilgileri" xml:space="preserve">
+    <value>Информация об уведомлении</value>
+  </data>
+  <data name="Bildirim Ismi" xml:space="preserve">
+    <value>Название уведомления</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="Musteri" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="Yapi Tipi" xml:space="preserve">
+    <value>Тип конструкции</value>
+  </data>
+  <data name="Urun" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="Garanti" xml:space="preserve">
+    <value>Гарантия</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="Aksiyon Bilgileri" xml:space="preserve">
+    <value>Информация о действиях</value>
+  </data>
+  <data name="Aksiyon" xml:space="preserve">
+    <value>Действие</value>
+  </data>
+  <data name="Miktar" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="Notlar" xml:space="preserve">
+    <value>Заметки</value>
+  </data>
+  <data name="Aksiyon bulunamadi." xml:space="preserve">
+    <value>Действия не найдены.</value>
+  </data>
+  <data name="Kapama Notu" xml:space="preserve">
+    <value>Примечание о закрытии</value>
+  </data>
+  <data name="Kapatma Notu" xml:space="preserve">
+    <value>Примечание о закрытии</value>
+  </data>
+  <data name="Uretim Tarihi" xml:space="preserve">
+    <value>Дата производства</value>
+  </data>
+  <data name="Teshis" xml:space="preserve">
+    <value>Диагноз</value>
+  </data>
+  <data name="Lutfen bir teshis secin" xml:space="preserve">
+    <value>Пожалуйста, выберите диагноз</value>
+  </data>
+  <data name="Teshis Listesi Yuklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список диагнозов</value>
+  </data>
+  <data name="Bildirimi Kapat" xml:space="preserve">
+    <value>Закрыть уведомление</value>
+  </data>
+</root>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Yeni Servis Ekle" xml:space="preserve">
+    <value>Yeni Servis Ekle</value>
+  </data>
+  <data name="Servis Adi" xml:space="preserve">
+    <value>Servis Adi</value>
+  </data>
+  <data name="Telefon Numarasi" xml:space="preserve">
+    <value>Telefon Numarasi</value>
+  </data>
+  <data name="Unvan" xml:space="preserve">
+    <value>Unvan</value>
+  </data>
+  <data name="Acik Adres" xml:space="preserve">
+    <value>Acik Adres</value>
+  </data>
+  <data name="Durum" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="Sehir" xml:space="preserve">
+    <value>Sehir</value>
+  </data>
+  <data name="Ekle" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="Bu sayfa SSD servislerini listelemek icindir." xml:space="preserve">
+    <value>Bu sayfa SSD servislerini listelemek icindir.</value>
+  </data>
+  <data name="SSD Servis Listesi" xml:space="preserve">
+    <value>SSD Servis Listesi</value>
+  </data>
+  <data name="Servis Ekle" xml:space="preserve">
+    <value>Servis Ekle</value>
+  </data>
+  <data name="Arama yapin..." xml:space="preserve">
+    <value>Arama yapin...</value>
+  </data>
+  <data name="Telefon" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="Adresler" xml:space="preserve">
+    <value>Adresler</value>
+  </data>
+  <data name="Islemler" xml:space="preserve">
+    <value>Islemler</value>
+  </data>
+  <data name="Servisi Guncelle" xml:space="preserve">
+    <value>Servisi Guncelle</value>
+  </data>
+  <data name="WhatsApp ile Bildirim" xml:space="preserve">
+    <value>WhatsApp ile Bildirim</value>
+  </data>
+  <data name="Servis Guncelle" xml:space="preserve">
+    <value>Servis Guncelle</value>
+  </data>
+  <data name="Servis Il" xml:space="preserve">
+    <value>Servis Il</value>
+  </data>
+  <data name="Bilgi" xml:space="preserve">
+    <value>Bilgi</value>
+  </data>
+  <data name="Bilgi 2" xml:space="preserve">
+    <value>Bilgi 2</value>
+  </data>
+  <data name="Guncelle" xml:space="preserve">
+    <value>Guncelle</value>
+  </data>
+</root>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g transform="translate(156 40)">
+    <circle cx="100" cy="100" r="96" fill="#1b6775"/>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="#ffffff" stroke-width="6" stroke-dasharray="360 130" transform="rotate(-35 100 100)"/>
+    <circle cx="62" cy="128" r="13" fill="#ffffff"/>
+    <circle cx="100" cy="100" r="15" fill="#ffffff"/>
+    <circle cx="138" cy="72" r="13" fill="#ffffff"/>
+  </g>
+  <text x="256" y="390" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="128" font-weight="800" font-style="italic" fill="#1b6775">SSD</text>
+  <text x="256" y="450" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" letter-spacing="10" fill="#1b6775">ORION</text>
+</svg>

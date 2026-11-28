@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aksiyon Listesi" xml:space="preserve">
+    <value>Aksiyon Listesi</value>
+  </data>
+  <data name="Bu sayfa SSD bildirimlerine ait aktif servis ve kargo aksiyonlarini görüntülemek ve yönetmek için kullanilmaktadir:" xml:space="preserve">
+    <value>Bu sayfa SSD bildirimlerine ait aktif servis ve kargo aksiyonlarini görüntülemek ve yönetmek için kullanilmaktadir:</value>
+  </data>
+  <data name="Aktif Servisler bölümü devam eden servis aksiyonlarinin detaylarini icerir." xml:space="preserve">
+    <value>Aktif Servisler bölümü devam eden servis aksiyonlarinin detaylarini icerir.</value>
+  </data>
+  <data name="Aktif Kargolar bölümü devam eden kargo aksiyonlarinin detaylarini icerir." xml:space="preserve">
+    <value>Aktif Kargolar bölümü devam eden kargo aksiyonlarinin detaylarini icerir.</value>
+  </data>
+  <data name="Bildirimi Sonlandir butonu ilgili bildirimi kapatmanizi saglar." xml:space="preserve">
+    <value>Bildirimi Sonlandir butonu ilgili bildirimi kapatmanizi saglar.</value>
+  </data>
+  <data name="Aksiyonu Sil butonu aksiyonu sistemden silmek için kullanilir." xml:space="preserve">
+    <value>Aksiyonu Sil butonu aksiyonu sistemden silmek için kullanilir.</value>
+  </data>
+  <data name="Arama cubuklari servisler ve kargolar arasinda hizlica arama yapmanizi saglar." xml:space="preserve">
+    <value>Arama cubuklari servisler ve kargolar arasinda hizlica arama yapmanizi saglar.</value>
+  </data>
+  <data name="Aktif Servisler" xml:space="preserve">
+    <value>Aktif Servisler</value>
+  </data>
+  <data name="Servislerde arama yapin..." xml:space="preserve">
+    <value>Servislerde arama yapin...</value>
+  </data>
+  <data name="Aksiyon Tarihi" xml:space="preserve">
+    <value>Aksiyon Tarihi</value>
+  </data>
+  <data name="Servis Adi" xml:space="preserve">
+    <value>Servis Adi</value>
+  </data>
+  <data name="Aksiyon Notu" xml:space="preserve">
+    <value>Aksiyon Notu</value>
+  </data>
+  <data name="Ilgilisi" xml:space="preserve">
+    <value>Ilgilisi</value>
+  </data>
+  <data name="Bildirim" xml:space="preserve">
+    <value>Bildirim</value>
+  </data>
+  <data name="Islemler" xml:space="preserve">
+    <value>Islemler</value>
+  </data>
+  <data name="Servis kaydi bulunamadi." xml:space="preserve">
+    <value>Servis kaydi bulunamadi.</value>
+  </data>
+  <data name="Bu aksiyonu silmek istediginize emin misiniz" xml:space="preserve">
+    <value>Bu aksiyonu silmek istediginize emin misiniz</value>
+  </data>
+  <data name="Bildirimi Sonlandir" xml:space="preserve">
+    <value>Bildirimi Sonlandir</value>
+  </data>
+  <data name="Aksiyonu Sil" xml:space="preserve">
+    <value>Aksiyonu Sil</value>
+  </data>
+  <data name="Aktif Kargolar" xml:space="preserve">
+    <value>Aktif Kargolar</value>
+  </data>
+  <data name="Kargolarda arama yapin..." xml:space="preserve">
+    <value>Kargolarda arama yapin...</value>
+  </data>
+  <data name="Kargo Ismi" xml:space="preserve">
+    <value>Kargo Ismi</value>
+  </data>
+  <data name="Kargo kaydi bulunamadi." xml:space="preserve">
+    <value>Kargo kaydi bulunamadi.</value>
+  </data>
+</root>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SSD Bildirim Detay" xml:space="preserve">
+    <value>SSD Bildirim Detay</value>
+  </data>
+  <data name="Bu sayfa, seçili SSD bildiriminin detaylarını görüntülemek için kullanılmaktadır:" xml:space="preserve">
+    <value>Bu sayfa, seçili SSD bildiriminin detaylarını görüntülemek için kullanılmaktadır:</value>
+  </data>
+  <data name="Bildirim Bilgileri bölümü, temel bilgileri içerir." xml:space="preserve">
+    <value>Bildirim Bilgileri bölümü, temel bilgileri içerir.</value>
+  </data>
+  <data name="Aksiyon Bilgileri bölümü, bildirime ait geçmiş aksiyonların detaylarını gösterir." xml:space="preserve">
+    <value>Aksiyon Bilgileri bölümü, bildirime ait geçmiş aksiyonların detaylarını gösterir.</value>
+  </data>
+  <data name="Kapama Notu alanı, bildirim kapatma sırasında girilen notu görüntüler." xml:space="preserve">
+    <value>Kapama Notu alanı, bildirim kapatma sırasında girilen notu görüntüler.</value>
+  </data>
+  <data name="Teşhis, Üretim Tarihi ve Kapanma Tarihi alanları, arızaya ait önemli bilgileri içerir." xml:space="preserve">
+    <value>Teşhis, Üretim Tarihi ve Kapanma Tarihi alanları, arızaya ait önemli bilgileri içerir.</value>
+  </data>
+  <data name="Bildirim Bilgileri" xml:space="preserve">
+    <value>Bildirim Bilgileri</value>
+  </data>
+  <data name="Bildirim İsmi" xml:space="preserve">
+    <value>Bildirim İsmi</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Müşteri" xml:space="preserve">
+    <value>Müşteri</value>
+  </data>
+  <data name="Yapı Tipi" xml:space="preserve">
+    <value>Yapı Tipi</value>
+  </data>
+  <data name="Ürün" xml:space="preserve">
+    <value>Ürün</value>
+  </data>
+  <data name="Garanti" xml:space="preserve">
+    <value>Garanti</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Sebep</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Adet</value>
+  </data>
+  <data name="Yönlendiren" xml:space="preserve">
+    <value>Yönlendiren</value>
+  </data>
+  <data name="Açıklama" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="Aksiyon Bilgileri" xml:space="preserve">
+    <value>Aksiyon Bilgileri</value>
+  </data>
+  <data name="Aksiyon bulunamadı." xml:space="preserve">
+    <value>Aksiyon bulunamadı.</value>
+  </data>
+  <data name="Kapama Notu" xml:space="preserve">
+    <value>Kapama Notu</value>
+  </data>
+  <data name="Teşhis" xml:space="preserve">
+    <value>Teşhis</value>
+  </data>
+  <data name="Üretim Tarihi" xml:space="preserve">
+    <value>Üretim Tarihi</value>
+  </data>
+  <data name="Kapanma Tarihi" xml:space="preserve">
+    <value>Kapanma Tarihi</value>
+  </data>
+  <data name="Geri Dön" xml:space="preserve">
+    <value>Geri Dön</value>
+  </data>
+  <data name="Aksiyon" xml:space="preserve">
+    <value>Aksiyon</value>
+  </data>
+  <data name="Ürün" xml:space="preserve">
+    <value>Ürün</value>
+  </data>
+  <data name="Miktar" xml:space="preserve">
+    <value>Miktar</value>
+  </data>
+  <data name="Notlar" xml:space="preserve">
+    <value>Notlar</value>
+  </data>
+</root>

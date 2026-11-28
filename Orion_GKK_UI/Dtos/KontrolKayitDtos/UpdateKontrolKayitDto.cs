@@ -1,0 +1,12 @@
+﻿namespace Orion_GKK_UI.Dtos.KontrolKayitDtos
+{
+    public class UpdateKontrolKayitDto
+    {
+   public int kk_id { get; set; }
+    public int kk_gkkid { get; set; }
+    public int kk_ktid { get; set; }
+    public int kk_kabuladet { get; set; }
+    public int kk_redadet { get; set; }
+    public string kk_sonuc { get; set; }
+    }
+}

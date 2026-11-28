@@ -1,0 +1,145 @@
+﻿@model Orion_GKK_UI.Dtos.SsdServisDtos.CreateSsdServisDto
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["Yeni Servis Ekle"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h3 class="text-primary mb-4">@localizer["Yeni Servis Ekle"]</h3>
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="servis_adi" class="form-label">@localizer["Servis Adi"]</label>
+                        <input type="text" class="form-control" id="servis_adi" name="servis_adi" required maxlength="40" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_tel" class="form-label">@localizer["Telefon Numarasi"]</label>
+                        <input type="text" class="form-control" id="servis_tel" name="servis_tel" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_bilgi" class="form-label">@localizer["Unvan"]</label>
+                        <input type="text" class="form-control" id="servis_bilgi" name="servis_bilgi" maxlength="255" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_bilgi2" class="form-label">@localizer["Acik Adres"]</label>
+                        <input type="text" class="form-control" id="servis_bilgi2" name="servis_bilgi2" maxlength="255" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_statu" class="form-label">@localizer["Durum"]</label>
+                        <select class="form-select" id="servis_statu" name="servis_statu" required>
+                            <option value="Aktif">@localizer["Aktif"]</option>
+                            <option value="Pasif">@localizer["Pasif"]</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="servis_il" class="form-label">@localizer["Sehir"]</label>
+                        <select class="form-select" id="servis_il" name="servis_il">
+                            <option value="Aswan">Aswan</option>
+                            <option value="Assiut">Assiut</option>
+                            <option value="Beni Suef">Beni Suef</option>
+                            <option value="Beheira">Beheira</option>
+                            <option value="Dakahlia">Dakahlia</option>
+                            <option value="Damietta">Damietta</option>
+                            <option value="Fayoum">Fayoum</option>
+                            <option value="Gharbia">Gharbia</option>
+                            <option value="Giza">Giza</option>
+                            <option value="South Sinai">South Sinai</option>
+                            <option value="Alexandria">Alexandria</option>
+                            <option value="Ismailia">Ismailia</option>
+                            <option value="Kafr El Sheikh">Kafr El Sheikh</option>
+                            <option value="Cairo">Cairo</option>
+                            <option value="Qalyubia">Qalyubia</option>
+                            <option value="Red Sea">Red Sea</option>
+                            <option value="North Sinai">North Sinai</option>
+                            <option value="Luxor">Luxor</option>
+                            <option value="Matrouh">Matrouh</option>
+                            <option value="Minya">Minya</option>
+                            <option value="Menoufia">Menoufia</option>
+                            <option value="Port Said">Port Said</option>
+                            <option value="Sohag">Sohag</option>
+                            <option value="Suez">Suez</option>
+                            <option value="Sharqia">Sharqia</option>
+                            <option value="New Valley">New Valley</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="float: right;">@localizer["Ekle"]</button>
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger mt-3">
+                            @ViewBag.ErrorMessage
+                        </div>
+                    }
+
+                    <br />
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Servis Adı formatlama (Maksimum 40 karakter)
+    document.getElementById('servis_adi').addEventListener('input', function () {
+        let input = this.value;
+        this.value = input
+            .toLowerCase()
+            .split(' ')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+    });
+
+    // Telefon Numarası formatlama
+    const servisTelInput = document.getElementById('servis_tel');
+
+    // Başlangıç değeri olarak +90 eklenmesi ve silinmesine engel olunması
+    servisTelInput.addEventListener('focus', function () {
+        if (servisTelInput.value === '') {
+            servisTelInput.value = '+20 ';
+        }
+    });
+
+    servisTelInput.addEventListener('keydown', function (e) {
+        // Eğer kullanıcı +90 kısmını silmeye çalışıyorsa engelle
+        const start = servisTelInput.selectionStart;
+        if (start <= 4 && (e.key === 'Backspace' || e.key === 'Delete')) {
+            e.preventDefault();
+        }
+    });
+
+    // Telefon numarası girişini maskeleme ve formatlama
+    servisTelInput.addEventListener('input', function (e) {
+        let value = e.target.value;
+
+        // Sadece rakamları al ve +90 kısmını sabit tut
+        value = value.replace(/\D/g, ''); // Sadece rakamları al
+        if (value.startsWith('20')) {
+            value = value.slice(2); // Eğer +90 zaten varsa, tekrarlamamak için çıkar
+        }
+
+        value = '+20 ' + value; // Başına +90 ekle
+
+        // Formatlama: 5XX XXX XX XX şeklinde
+        if (value.length > 7) {
+            value = value.slice(0, 7) + ' ' + value.slice(7); // İlk 3 rakamdan sonra boşluk ekle
+        }
+        if (value.length > 11) {
+            value = value.slice(0, 11) + ' ' + value.slice(11); // 6. rakamdan sonra boşluk ekle
+        }
+        if (value.length > 14) {
+            value = value.slice(0, 14) + ' ' + value.slice(14); // 8. rakamdan sonra boşluk ekle
+        }
+
+        // Maksimum 10 rakam (yani +90'dan sonraki 10 rakam) sınırı
+        if (value.replace(/\D/g, '').length > 12) { // +90 kısmını dahil etmeden 10 rakam sınırı
+            value = value.slice(0, -1); // Fazla karakteri çıkar
+        }
+
+        // Değeri tekrar input'a yaz
+        e.target.value = value;
+    });
+</script>

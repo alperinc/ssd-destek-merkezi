@@ -1,0 +1,169 @@
+﻿@model IEnumerable<Orion_GKK_UI.ViewModels.AksiyonWithBildirimViewModel>
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["Aksiyon Listesi"];
+    Layout = "~/Views/Admin/Index.cshtml"; // Ana düzen dosyanız
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="fa fa-info-circle me-2"></i>
+        @localizer["Bu sayfa SSD bildirimlerine ait aktif servis ve kargo aksiyonlarini görüntülemek ve yönetmek için kullanilmaktadir:"]
+        <ul class="mt-2" style="list-style-type: none; padding-left: 0;">
+            <li><i class="bi bi-wrench"></i> @localizer["Aktif Servisler bölümü devam eden servis aksiyonlarinin detaylarini icerir."]</li>
+            <li><i class="bi bi-box"></i> @localizer["Aktif Kargolar bölümü devam eden kargo aksiyonlarinin detaylarini icerir."]</li>
+            <li><i class="bi bi-clipboard-check"></i> @localizer["Bildirimi Sonlandir butonu ilgili bildirimi kapatmanizi saglar."]</li>
+            <li><i class="bi bi-trash"></i> @localizer["Aksiyonu Sil butonu aksiyonu sistemden silmek için kullanilir."]</li>
+            <li><i class="bi bi-search"></i> @localizer["Arama cubuklari servisler ve kargolar arasinda hizlica arama yapmanizi saglar."]</li>
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <!-- Aktif Servisler -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4 shadow-sm">
+                <h3 class="text-primary mb-3">@localizer["Aktif Servisler"]</h3>
+
+                <!-- Arama Çubuğu -->
+                <div class="mb-3">
+                    <input type="text" id="searchServis" class="form-control" placeholder="@localizer["Servislerde arama yapin..."]">
+                </div>
+
+                <!-- Servisler Tablosu -->
+                <div class="table-responsive" style="max-height:400px; overflow-y:auto;">
+                    <table class="table table-bordered table-hover align-middle" id="servisTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>@localizer["Aksiyon Tarihi"]</th>
+                                <th>@localizer["Servis Adi"]</th>
+                                <th>@localizer["Aksiyon Notu"]</th>
+                                <th>@localizer["Ilgilisi"]</th>
+                                <th>@localizer["Bildirim"]</th>
+                                <th>@localizer["Islemler"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any(a => a.AksiyonTipi == "Servis" && a.BilDurum != 5))
+                            {
+                                foreach (var item in Model.Where(a => a.AksiyonTipi == "Servis" && a.BilDurum != 5).OrderByDescending(a => a.aks_tarih))
+                                {
+                                    <tr>
+                                        <td>@item.aks_tarih?.ToString("dd.MM.yyyy")</td>
+                                        <td>@item.AksiyonServisAd</td>
+                                        <td>@item.Aksiyon.aks_bilgi</td>
+                                        <td>@item.personel_ad</td>
+                                        <td>@item.BilIsim</td>
+                                        <td>
+                                            <a asp-action="Kapama" asp-controller="SsdBildirim" asp-route-id="@item.BilId" class="btn btn-sm btn-success" title="@localizer["Bildirimi Sonlandir"]">
+                                                <i class="bi bi-clipboard-check"></i>
+                                            </a>
+                                            <form asp-action="Delete" asp-controller="SsdAksiyon" asp-route-id="@item.Aksiyon.aks_id" method="post" style="display:inline;" onsubmit="return confirm('@localizer["Bu aksiyonu silmek istediginize emin misiniz"]');">
+                                                <button type="submit" class="btn btn-sm btn-danger" title="@localizer["Aksiyonu Sil"]">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">@localizer["Servis kaydi bulunamadi."]</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aktif Kargolar -->
+    <div class="row">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4 shadow-sm">
+                <h3 class="text-primary mb-3">@localizer["Aktif Kargolar"]</h3>
+
+                <!-- Arama Çubuğu -->
+                <div class="mb-3">
+                    <input type="text" id="searchKargo" class="form-control" placeholder="@localizer["Kargolarda arama yapin..."]">
+                </div>
+
+                <!-- Kargolar Tablosu -->
+                <div class="table-responsive" style="max-height:400px; overflow-y:auto;">
+                    <table class="table table-bordered table-hover align-middle" id="kargoTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>@localizer["Aksiyon Tarihi"]</th>
+                                <th>@localizer["Kargo Ismi"]</th>
+                                <th>@localizer["Aksiyon Notu"]</th>
+                                <th>@localizer["Ilgilisi"]</th>
+                                <th>@localizer["Bildirim"]</th>
+                                <th>@localizer["Islemler"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any(a => a.AksiyonTipi == "Kargo" && a.BilDurum != 5))
+                            {
+                                foreach (var item in Model.Where(a => a.AksiyonTipi == "Kargo" && a.BilDurum != 5).OrderByDescending(a => a.aks_tarih))
+                                {
+                                    <tr>
+                                        <td>@item.aks_tarih?.ToString("dd.MM.yyyy")</td>
+                                        <td>@item.KargoIsim</td>
+                                        <td>@item.Aksiyon.aks_bilgi</td>
+                                        <td>@item.personel_ad</td>
+                                        <td>@item.BilIsim</td>
+                                        <td>
+                                            <a asp-action="Kapama" asp-controller="SsdBildirim" asp-route-id="@item.BilId" class="btn btn-sm btn-success" title="@localizer["Bildirimi Sonlandir"]">
+                                                <i class="bi bi-clipboard-check"></i>
+                                            </a>
+                                            <form asp-action="Delete" asp-controller="SsdAksiyon" asp-route-id="@item.Aksiyon.aks_id" method="post" style="display:inline;" onsubmit="return confirm('@localizer["Bu aksiyonu silmek istediginize emin misiniz"]');">
+                                                <button type="submit" class="btn btn-sm btn-danger" title="@localizer["Aksiyonu Sil"]">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">@localizer["Kargo kaydi bulunamadi."]</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Servis tablosu filtreleme
+        document.getElementById("searchServis").addEventListener("keyup", function () {
+            const filter = this.value.toLowerCase();
+            const rows = document.querySelectorAll("#servisTable tbody tr");
+
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+            });
+        });
+
+        // Kargo tablosu filtreleme
+        document.getElementById("searchKargo").addEventListener("keyup", function () {
+            const filter = this.value.toLowerCase();
+            const rows = document.querySelectorAll("#kargoTable tbody tr");
+
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+            });
+        });
+    </script>
+}

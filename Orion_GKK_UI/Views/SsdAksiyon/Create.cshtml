@@ -1,0 +1,164 @@
+﻿@model Orion_GKK_UI.ViewModels.CreateSsdAksiyonViewModel
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@if (ViewBag.ErrorMessage != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.ErrorMessage
+    </div>
+}
+
+@Html.HiddenFor(m => m.Aksiyon.aks_adet)
+
+
+@{
+    ViewData["Title"] = localizer["Aksiyon Ekle"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-database me-2"></i>
+                    @localizer["Bu sayfa yeni aksiyon eklemek içindir."]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">@localizer["Aksiyon Ekle"]</h3>
+                    <a href="@Url.Action("Index", "SsdAksiyon")" class="btn btn-lg btn-lg-square btn-dark m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+                @if (ViewBag.ModelErrors != null)
+                {
+                    foreach (var error in ViewBag.ModelErrors)
+                    {
+                        <div class="alert alert-danger">@error</div>
+                    }
+                }
+
+                <form method="post">
+                    @Html.AntiForgeryToken()
+                    <!-- Seçim Dropdown -->
+                    <div class="mb-3">
+                        <label asp-for="Aksiyon.aks_secim" class="text-primary mb-0" style="font-weight: bold;">@localizer["Seçim"]</label>
+                        <select asp-for="Aksiyon.aks_secim" class="form-control" required id="aks_secim">
+                            <option value="">@localizer["Seçiniz"]</option>
+                            <option value="1">@localizer["Servis"]</option>
+                            <option value="2">@localizer["Kargo"]</option>
+                        </select>
+                        <span asp-validation-for="Aksiyon.aks_secim" class="text-danger"></span>
+                    </div>
+
+                    <!-- İlgili Bildirim Dropdown -->
+                    <div class="mb-3">
+                        <label asp-for="Aksiyon.bil_id" class="text-primary mb-0" style="font-weight: bold;">@localizer["İlgili Bildirim"]</label>
+                        <select asp-for="Aksiyon.bil_id" class="form-control" required>
+                            <option value="">@localizer["Seçiniz"]</option>
+                            @foreach (var bildirim in Model.BildirimListesi)
+                            {
+                                <option value="@bildirim.Value">@bildirim.Text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Aksiyon.bil_id" class="text-danger"></span>
+                    </div>
+
+                    <!-- Servis Dropdown -->
+                    <div class="mb-3 servis-fields" style="display:none;">
+                        <label asp-for="Aksiyon.aks_servis_id" class="text-primary mb-0" style="font-weight: bold;">@localizer["Servis"]</label>
+                        <select asp-for="Aksiyon.aks_servis_id" class="form-control" id="aks_servis_id">
+                            <option value="">@localizer["Seçiniz"]</option>
+                            @foreach (var servis in Model.ServisListesi)
+                            {
+                                <option value="@servis.Value">@servis.Text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Aksiyon.aks_servis_id" class="text-danger"></span>
+                    </div>
+
+                    <!-- Kargo Dropdown -->
+                    <div class="mb-3 kargo-fields" style="display:none;">
+                        <label asp-for="Aksiyon.aks_urun_id" class="text-primary mb-0" style="font-weight: bold;">@localizer["Kargo/Ürün"]</label>
+                        <select asp-for="Aksiyon.aks_urun_id" class="form-control" id="aks_urun_id">
+                            <option value="">@localizer["Seçiniz"]</option>
+                            @foreach (var kargo in Model.KargoListesi)
+                            {
+                                <option value="@kargo.Value">@kargo.Text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Aksiyon.aks_urun_id" class="text-danger"></span>
+                    </div>
+
+                    <!-- Adet Input -->
+                    <div class="mb-3 kargo-fields" style="display:none;">
+                        <label asp-for="Aksiyon.aks_adet" class="text-primary mb-0" style="font-weight: bold;">@localizer["Adet"]</label>
+                        <input type="number" asp-for="Aksiyon.aks_adet" class="form-control" id="aks_adet" />
+                        <span asp-validation-for="Aksiyon.aks_adet" class="text-danger"></span>
+                    </div>
+
+                    <!-- Bilgi Input -->
+                    <div class="mb-3">
+                        <label asp-for="Aksiyon.aks_bilgi" class="text-primary mb-0" style="font-weight: bold;">@localizer["Bilgi"]</label>
+                        <input type="text" asp-for="Aksiyon.aks_bilgi" class="form-control" />
+                        <span asp-validation-for="Aksiyon.aks_bilgi" class="text-danger"></span>
+                    </div>
+
+                    <!-- İlgili Kişi Dropdown -->
+                    <div class="mb-3">
+                        <label asp-for="Aksiyon.aks_personel_id" class="text-primary mb-0" style="font-weight: bold;">@localizer["İlgili Kişi"]</label>
+                        <select asp-for="Aksiyon.aks_personel_id" class="form-control" required>
+                            <option value="">@localizer["Seçiniz"]</option>
+                            @foreach (var personel in Model.PersonelListesi)
+                            {
+                                <option value="@personel.Value">@personel.Text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Aksiyon.aks_personel_id" class="text-danger"></span>
+                    </div>
+
+                    <!-- Kaydet Butonu -->
+                    <button type="submit" class="btn btn-primary" style="float: right;">
+                         @localizer["Kaydet"]
+                    </button>
+                    <br />
+                    <br />
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        $(document).ready(function () {
+            function updateFields() {
+                var secimValue = $("#aks_secim").val();
+
+                if (secimValue === "1") {
+                    $(".servis-fields").show();
+                    $(".kargo-fields").hide();
+                    $("#aks_urun_id").val("");
+                    $("#aks_adet").val(1);
+                } else if (secimValue === "2") {
+                    $(".servis-fields").hide();
+                    $(".kargo-fields").show();
+                    $("#aks_servis_id").val("").prop("disabled", true);
+                } else {
+                    $(".servis-fields").hide();
+                    $(".kargo-fields").hide();
+                }
+            }
+
+            updateFields();
+            $("#aks_secim").change(updateFields);
+        });
+    </script>
+}

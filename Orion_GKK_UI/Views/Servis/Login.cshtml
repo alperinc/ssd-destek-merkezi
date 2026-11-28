@@ -1,0 +1,38 @@
+@inject Microsoft.Extensions.Options.IOptions<Orion_GKK_UI.Demo.DemoAyarlari> DemoAyar
+@{
+    ViewData["Title"] = "Giriş";
+    Layout = "~/Views/Shared/_ServisLayout.cshtml";
+}
+
+<div style="text-align:center; margin: 36px 0 24px;">
+    <img src="~/images/orion_ssd.svg" alt="ORION" style="max-width:140px; border-radius:8px;" />
+    <h2 style="color:#14505b; margin-top:14px; font-size:1.2rem;">Teknik Servis Portalı</h2>
+</div>
+
+<div class="kart">
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="uyari hata">@ViewBag.ErrorMessage</div>
+    }
+    <form method="post" asp-controller="Servis" asp-action="Login">
+        @Html.AntiForgeryToken()
+        <div class="form-grup">
+            <label for="email">E-posta</label>
+            <input type="email" id="email" name="email" required autocomplete="username" />
+        </div>
+        <div class="form-grup">
+            <label for="sifre">Şifre</label>
+            <input type="password" id="sifre" name="sifre" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn">Giriş Yap</button>
+    </form>
+    @if (DemoAyar.Value.Enabled && DemoAyar.Value.Hesaplar.ContainsKey("Teknisyen"))
+    {
+        <form method="post" asp-controller="Servis" asp-action="DemoGiris" style="margin-top:12px;">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn" style="background:#fff; color:#14505b; border:2px solid #1b6775;">
+                Demo teknisyen hesabıyla gir
+            </button>
+        </form>
+    }
+</div>

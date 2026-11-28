@@ -1,0 +1,229 @@
+﻿@model Orion_GKK_UI.Dtos.SsdBildirimDtos.UpdateSsdBildirimDto
+
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["SSD Bildirim Güncelle"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<div class="container-fluid pt-4 px-4">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="fa fa-info-circle me-2"></i>
+        @localizer["Bu sayfa, mevcut SSD bildiriminin bilgilerini güncellemek için kullanılmaktadır:"]
+        <ul class="mt-2" style="list-style-type: none; padding-left: 0;">
+            <li><i class="bi bi-person-fill"></i> @localizer["Müşteri alanından bildirime ait müşteriyi seçebilirsiniz."]</li>
+            <li><i class="bi bi-box-seam"></i> @localizer["Sebep ve Ürün alanlarından uygun seçenekleri belirleyebilirsiniz."]</li>
+            <li><i class="bi bi-shield-check"></i> @localizer["Garanti durumunu ve Adet bilgilerini güncelleyebilirsiniz."]</li>
+            <li><i class="bi bi-calendar-event"></i> @localizer["Tarih ve diğer bilgileri düzenleyerek bildirimi güncel hale getirebilirsiniz."]</li>
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="text-primary mb-3"># @localizer["Bildirim Güncelleme Alanı"]</h5>
+                    <a href="@Url.Action("Index", "SsdBildirim")" class="btn btn-lg btn-lg-square btn-dark m-2 d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+
+                <form method="post">
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.bil_id)
+
+                    <div class="mb-3">
+                        <label class="form-label" style="font-weight: bold;">@localizer["Müşteri"]</label>
+                        <select id="bil_musteri" name="bil_musteri" class="form-control select2">
+                            <option value="">@localizer["Lütfen bir müşteri seçin"]</option>
+                            @if (ViewBag.MusteriList != null)
+                            {
+                                foreach (var item in ViewBag.MusteriList)
+                                {
+                                    if (Model.bil_musteri == int.Parse(item.Value))
+                                    {
+                                        <option value="@item.Value" selected>@item.Text</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3 d-flex">
+                        <div class="flex-fill me-2">
+                            <label class="form-label" style="font-weight: bold;">@localizer["Sebep"]</label>
+                            <select id="bil_sebep" name="bil_sebep" class="form-control select2">
+                                <option value="">@localizer["Lütfen bir sebep seçin"]</option>
+                                @if (ViewBag.SebepList != null)
+                                {
+                                    foreach (var item in ViewBag.SebepList)
+                                    {
+                                        if (Model.bil_sebep == int.Parse(item.Value))
+                                        {
+                                            <option value="@item.Value" selected>@item.Text</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Value">@item.Text</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="flex-fill ms-2">
+                            <label class="form-label" style="font-weight: bold;">@localizer["Ürün"]</label>
+                            <select id="bil_urun" name="bil_urun" class="form-control select2">
+                                <option value="">@localizer["Lütfen bir ürün seçin"]</option>
+                                @if (ViewBag.UrunList != null)
+                                {
+                                    foreach (var item in ViewBag.UrunList)
+                                    {
+                                        if (Model.bil_urun == int.Parse(item.Value))
+                                        {
+                                            <option value="@item.Value" selected>@item.Text</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.Value">@item.Text</option>
+                                        }
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 d-flex">
+                        <div class="flex-fill me-2">
+                            <label class="form-label" style="font-weight: bold;">@localizer["Garanti"]</label>
+                            <select id="bil_garanti" name="bil_garanti" class="form-control">
+                                @if (Model.bil_garanti == "Var" || Model.bil_garanti == "Yes")
+                                {
+                                    <option value="Var" selected>Var</option>
+                                    <option value="Yok">Yok</option>
+                                }
+                                else if (Model.bil_garanti == "Yok" || Model.bil_garanti == "No")
+                                {
+                                    <option value="Var">Var</option>
+                                    <option value="Yok" selected>Yok</option>
+                                }
+                                else
+                                {
+                                    <option value="Var">Var</option>
+                                    <option value="Yok">Yok</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="flex-fill ms-2">
+                            <label class="form-label" style="font-weight: bold;">@localizer["Adet"]</label>
+                            <input type="number" class="form-control" name="bil_adet" value="@Model.bil_adet" min="1" />
+                        </div>
+                    </div>
+
+                    <!-- KAPAMA NOTU — Garantinin hemen ALTINA ALINDI -->
+                    <div class="mb-3">
+                        <label class="form-label" style="font-weight:bold;">@localizer["Kapama Notu"]</label>
+
+                        <textarea id="bil_kapamanotu"
+                                  name="bil_kapamanotu"
+                                  class="form-control"
+                                  rows="4"
+                                  style="width:100%;"
+                        @(Model.bil_durum == 5 ? "" : "disabled")>@Model.bil_kapamanotu</textarea>
+
+                        @if (Model.bil_durum != 5)
+                        {
+                            <input type="hidden" name="bil_kapamanotu" value="@Model.bil_kapamanotu" />
+                        }
+                    </div>
+                    <!-- BİTTİ -->
+
+                    <div class="mb-3 d-flex">
+                        <div class="flex-fill me-2">
+                            <label class="form-label" style="font-weight: bold;">@localizer["Tarih"]</label>
+                            <input type="date" class="form-control" name="bil_tarih" value="@Model.bil_tarih.ToString("yyyy-MM-dd")" />
+                        </div>
+
+                        <div class="flex-fill ms-2">
+                            <label class="form-label" style="font-weight: bold;">@localizer["Bildirim İsmi"]</label>
+                            <input type="text" class="form-control" name="bil_isim" value="@Model.bil_isim" readonly />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="bil_aciklama" class="form-label" style="font-weight: bold;">@localizer["Müşteri Bildirimi"]</label>
+                        <textarea id="bil_aciklama" name="bil_aciklama" class="form-control" rows="2" required>@Model.bil_aciklama</textarea>
+                    </div>
+
+                    <div class="mb-3 d-flex">
+                        <div class="flex-fill me-2">
+                            <label for="bil_yapitip" class="form-label" style="font-weight: bold;">@localizer["Yapı Tipi"]</label>
+                            <select id="bil_yapitip" name="bil_yapitip" class="form-control">
+                                <option value="">@localizer["Seçiniz"]</option>
+                                @if (ViewBag.YapiTipList != null)
+                                {
+                                    foreach (SelectListItem item in ViewBag.YapiTipList)
+                                    {
+                                        <option value="@item.Value" selected="@(item.Value == Model.bil_yapitip?.ToString())">@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="flex-fill ms-2">
+                            <label for="bil_yonlendiren" class="form-label" style="font-weight: bold;">@localizer["Yönlendiren"]</label>
+                            <select id="bil_yonlendiren" name="bil_yonlendiren" class="form-control">
+                                <option value="">@localizer["Seçiniz"]</option>
+                                @if (ViewBag.YonlendirenList != null)
+                                {
+                                    foreach (SelectListItem item in ViewBag.YonlendirenList)
+                                    {
+                                        <option value="@item.Value" selected="@(item.Value == Model.bil_yonlendiren?.ToString())">@item.Text</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    @* Formda düzenlenmeyen alanlar mevcut değerleriyle geri gönderilir (önceden sabit
+                       değerlerle eziliyor, şikâyet metni "test" oluyor ve teşhis siliniyordu). *@
+                    @Html.HiddenFor(model => model.bil_durum)
+                    <input type="hidden" name="bil_aksiyon" value="@Model.bil_aksiyon" />
+                    <input type="hidden" name="bil_teshis_id" value="@Model.bil_teshis_id" />
+                    <input type="hidden" name="bildirim_kaptarih" value="@Model.bildirim_kaptarih?.ToString("yyyy-MM-dd")" />
+                    <input type="hidden" name="bil_akstarih" value="@Model.bil_akstarih?.ToString("yyyy-MM-dd")" />
+
+                    <button type="submit" class="btn btn-primary" style="float: right;">@localizer["Bildirimi Güncelle"]</button>
+                    <br />
+                </form>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.select2').select2({
+            width: '100%'
+        });
+    });
+</script>

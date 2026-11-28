@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Yeni SSD Bildirim Oluştur" xml:space="preserve">
+    <value>Создать новое уведомление SSD</value>
+  </data>
+  <data name="Bu sayfa yeni SSD bildirimlerini eklemek içindir." xml:space="preserve">
+    <value>Эта страница для добавления новых уведомлений SSD</value>
+  </data>
+  <data name="Müşteri Kayıt Alanı" xml:space="preserve">
+    <value>Область регистрации клиента</value>
+  </data>
+  <data name="Müşteri Adı" xml:space="preserve">
+    <value>Имя клиента</value>
+  </data>
+  <data name="Telefon Numarası" xml:space="preserve">
+    <value>Номер телефона</value>
+  </data>
+  <data name="İl seçiniz" xml:space="preserve">
+    <value>Выберите регион/область</value>
+  </data>
+  <data name="Kırklareli" xml:space="preserve">
+    <value>Киркларели</value>
+  </data>
+  <data name="Tekirdağ" xml:space="preserve">
+    <value>Текирдаг</value>
+  </data>
+  <data name="İlçe seçiniz" xml:space="preserve">
+    <value>Выберите район</value>
+  </data>
+  <data name="Açık Adres" xml:space="preserve">
+    <value>Полный адрес</value>
+  </data>
+  <data name="Müşteriyi Kaydet" xml:space="preserve">
+    <value>Сохранить клиента</value>
+  </data>
+  <data name="Bildirim Kayıt Alanı" xml:space="preserve">
+    <value>Область регистрации уведомления</value>
+  </data>
+  <data name="Müşteri" xml:space="preserve">
+    <value>Клиент</value>
+  </data>
+  <data name="Lütfen bir müşteri seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите клиента</value>
+  </data>
+  <data name="Müşteri Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список клиентов</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="Lütfen bir sebep seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите причину</value>
+  </data>
+  <data name="Sebep Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список причин</value>
+  </data>
+  <data name="Ürün" xml:space="preserve">
+    <value>Продукт</value>
+  </data>
+  <data name="Lütfen bir ürün seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите продукт</value>
+  </data>
+  <data name="Ürün Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список продуктов</value>
+  </data>
+  <data name="Açıklama" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Garanti" xml:space="preserve">
+    <value>Гарантия</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="Yönlendiren" xml:space="preserve">
+    <value>Направляющий</value>
+  </data>
+  <data name="Lütfen bir yönlendiren seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите направляющего</value>
+  </data>
+  <data name="Yönlendiren Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список направляющих</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="Yapı Tipi" xml:space="preserve">
+    <value>Тип конструкции</value>
+  </data>
+  <data name="Lütfen bir yapı tipi seçin" xml:space="preserve">
+    <value>Пожалуйста, выберите тип конструкции</value>
+  </data>
+  <data name="Yapı Tip Listesi Yüklenemedi" xml:space="preserve">
+    <value>Не удалось загрузить список типов строений</value>
+  </data>
+  <data name="Bildirimi Kaydet" xml:space="preserve">
+    <value>Сохранить уведомление</value>
+  </data>
+  <data name="Lütfen tüm alanları doldurun." xml:space="preserve">
+    <value>Пожалуйста, заполните все поля</value>
+  </data>
+  <data name="Müşteri eklenirken bir hata oluştu." xml:space="preserve">
+    <value>Произошла ошибка при добавлении клиента.</value>
+  </data>
+  <data name="Müşteri başarıyla eklendi." xml:space="preserve">
+    <value>Клиент успешно добавлен.</value>
+  </data>
+  <data name="Müşteri listesi güncellenemedi:" xml:space="preserve">
+    <value>Не удалось обновить список клиентов:</value>
+  </data>
+</root>

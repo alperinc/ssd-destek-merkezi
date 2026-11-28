@@ -1,0 +1,85 @@
+﻿@model IEnumerable<Orion_GKK_UI.Dtos.SsdIadeDtos.GetSsdIadeDto>
+
+@{
+    ViewData["Title"] = "SSD İade Listesi";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light rounded h-100 p-4">
+        <h3 class="text-primary">SSD İade Listesi</h3>
+        <div class="d-flex justify-content-between mb-3">
+            <a href="@Url.Action("Create", "SsdIade")" class="btn btn-primary">
+                İade Ekle <i class="fa fa-plus ms-2"></i>
+            </a>
+            <input type="text" id="searchInputIade" class="form-control w-25" placeholder="Arama yapın..." />
+        </div>
+
+        <div class="table-responsive">
+            <table class="table" id="iadeTable">
+                <thead>
+                    <tr>
+                        <th>İade ID</th>
+                        <th>Servis</th>
+                        <th>Gelen Ürün</th>
+                        <th>Gelen Adet</th>
+                        <th>Giden Ürün</th>
+                        <th>Giden Adet</th>
+                        <th>İade Tarihi</th>
+                        <th>İade Bilgi</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.iade_id</td>
+                            <td>@item.iade_servis</td>
+                            <td>@item.iade_gelen</td>
+                            <td>@item.iade_gelenadet</td>
+                            <td>@item.iade_giden</td>
+                            <td>@item.iade_gidenadet</td>
+                            <td>@item.iade_tarih.ToString("dd.MM.yyyy")</td>
+                            <td>@item.iade_bilgi</td>
+                            <td>
+                                <a asp-action="Update" asp-route-id="@item.iade_id" class="btn btn-primary btn-sm me-2">
+                                    Güncelle
+                                </a>
+                                @* Delete yalnızca POST kabul eder; önceki <a> bağlantısı 404/405 veriyordu. *@
+                                <form asp-action="Delete" asp-route-id="@item.iade_id" method="post" class="d-inline"
+                                      onsubmit="return confirm('Bu iade kaydı silinsin mi?');">
+                                    <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @section Scripts {
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    const searchInput = document.getElementById('searchInputIade');
+                    const table = document.getElementById('iadeTable');
+                    const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+                    searchInput.addEventListener('keyup', function () {
+                        const filter = searchInput.value.toLowerCase();
+
+                        for (let i = 0; i < rows.length; i++) {
+                            let rowText = rows[i].innerText.toLowerCase();
+
+                            if (rowText.includes(filter)) {
+                                rows[i].style.display = '';
+                            } else {
+                                rows[i].style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            </script>
+        }
+    </div>
+</div>

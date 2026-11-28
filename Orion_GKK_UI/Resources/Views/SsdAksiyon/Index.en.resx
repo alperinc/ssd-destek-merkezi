@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Aksiyon Listesi" xml:space="preserve">
+    <value>Action List</value>
+  </data>
+  <data name="Bu sayfa SSD bildirimlerine ait aktif servis ve kargo aksiyonlarini görüntülemek ve yönetmek için kullanilmaktadir:" xml:space="preserve">
+    <value>This page is used to display and manage active service and cargo actions for SSD notifications:</value>
+  </data>
+  <data name="Aktif Servisler bölümü devam eden servis aksiyonlarinin detaylarini icerir." xml:space="preserve">
+    <value>The Active Services section contains details of ongoing service actions.</value>
+  </data>
+  <data name="Aktif Kargolar bölümü devam eden kargo aksiyonlarinin detaylarini icerir." xml:space="preserve">
+    <value>The Active Cargoes section contains details of ongoing cargo actions.</value>
+  </data>
+  <data name="Bildirimi Sonlandir butonu ilgili bildirimi kapatmanizi saglar." xml:space="preserve">
+    <value>The Close Notification button allows you to terminate the related notification.</value>
+  </data>
+  <data name="Aksiyonu Sil butonu aksiyonu sistemden silmek için kullanilir." xml:space="preserve">
+    <value>The Delete Action button is used to remove the action from the system.</value>
+  </data>
+  <data name="Arama cubuklari servisler ve kargolar arasinda hizlica arama yapmanizi saglar." xml:space="preserve">
+    <value>The search bars allow you to quickly search among services and cargoes.</value>
+  </data>
+  <data name="Aktif Servisler" xml:space="preserve">
+    <value>Active Services</value>
+  </data>
+  <data name="Servislerde arama yapin..." xml:space="preserve">
+    <value>Search in services...</value>
+  </data>
+  <data name="Aksiyon Tarihi" xml:space="preserve">
+    <value>Action Date</value>
+  </data>
+  <data name="Servis Adi" xml:space="preserve">
+    <value>Service Name</value>
+  </data>
+  <data name="Aksiyon Notu" xml:space="preserve">
+    <value>Action Note</value>
+  </data>
+  <data name="Ilgilisi" xml:space="preserve">
+    <value>Relevant Person</value>
+  </data>
+  <data name="Bildirim" xml:space="preserve">
+    <value>Notification</value>
+  </data>
+  <data name="Islemler" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Servis kaydi bulunamadi." xml:space="preserve">
+    <value>No service record found.</value>
+  </data>
+  <data name="Bu aksiyonu silmek istediginize emin misiniz" xml:space="preserve">
+    <value>Are you sure you want to delete this action</value>
+  </data>
+  <data name="Bildirimi Sonlandir" xml:space="preserve">
+    <value>Close Notification</value>
+  </data>
+  <data name="Aksiyonu Sil" xml:space="preserve">
+    <value>Delete Action</value>
+  </data>
+  <data name="Aktif Kargolar" xml:space="preserve">
+    <value>Active Cargoes</value>
+  </data>
+  <data name="Kargolarda arama yapin..." xml:space="preserve">
+    <value>Search in cargoes...</value>
+  </data>
+  <data name="Kargo Ismi" xml:space="preserve">
+    <value>Cargo Name</value>
+  </data>
+  <data name="Kargo kaydi bulunamadi." xml:space="preserve">
+    <value>No cargo record found.</value>
+  </data>
+</root>

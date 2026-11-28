@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SSD Bildirim Kapama" xml:space="preserve">
+    <value>SSD Notification Closure</value>
+  </data>
+  <data name="Bu sayfa SSD bildirimlerini kapatma islemleri icin kullanilmaktadir:" xml:space="preserve">
+    <value>This page is used to perform SSD notification closure operations:</value>
+  </data>
+  <data name="Bildirim Bilgileri bolumu kapatilacak bildirimin detaylarini goruntulemenizi saglar." xml:space="preserve">
+    <value>The Notification Information section allows you to view the details of the notification to be closed.</value>
+  </data>
+  <data name="Aksiyon Bilgileri bolumu bildirime ait gecmis aksiyonlari listeler." xml:space="preserve">
+    <value>The Action Information section lists past actions related to the notification.</value>
+  </data>
+  <data name="Kapama Notu alani bildirim kapatma notunuzu ve teshis bilgisini girmenize olanak tanir." xml:space="preserve">
+    <value>The Closure Note field allows you to enter your closure note and diagnostic information.</value>
+  </data>
+  <data name="Bildirim Bilgileri" xml:space="preserve">
+    <value>Notification Information</value>
+  </data>
+  <data name="Bildirim Ismi" xml:space="preserve">
+    <value>Notification Name</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Musteri" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Yapi Tipi" xml:space="preserve">
+    <value>Structure Type</value>
+  </data>
+  <data name="Urun" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="Garanti" xml:space="preserve">
+    <value>Warranty</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Aksiyon Bilgileri" xml:space="preserve">
+    <value>Action Information</value>
+  </data>
+  <data name="Aksiyon" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Miktar" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Notlar" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Aksiyon bulunamadi." xml:space="preserve">
+    <value>No actions found.</value>
+  </data>
+  <data name="Kapama Notu" xml:space="preserve">
+    <value>Closure Note</value>
+  </data>
+  <data name="Kapatma Notu" xml:space="preserve">
+    <value>Closure Note</value>
+  </data>
+  <data name="Uretim Tarihi" xml:space="preserve">
+    <value>Production Date</value>
+  </data>
+  <data name="Teshis" xml:space="preserve">
+    <value>Diagnosis</value>
+  </data>
+  <data name="Lutfen bir teshis secin" xml:space="preserve">
+    <value>Please select a diagnosis</value>
+  </data>
+  <data name="Teshis Listesi Yuklenemedi" xml:space="preserve">
+    <value>Diagnosis list could not be loaded</value>
+  </data>
+  <data name="Bildirimi Kapat" xml:space="preserve">
+    <value>Close Notification</value>
+  </data>
+</root>

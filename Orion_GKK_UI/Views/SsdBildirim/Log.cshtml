@@ -1,0 +1,116 @@
+@model IEnumerable<Orion_GKK_UI.Dtos.SsdBildirimLogDtos.GetSsdBildirimLogDto>
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer localizer
+
+@{
+    ViewData["Title"] = localizer["Bildirim Log Kayıtları"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+@functions {
+    string GetDurumAd(int? durum) => durum switch
+    {
+        2 => "Açık",
+        3 => "İnceleniyor",
+        4 => "Aksiyonda",
+        5 => "Kapatıldı",
+        6 => "İade Sürecinde",
+        7 => "Kalite Sürecinde",
+        _ => "Bilinmiyor"
+    };
+
+    string GetDurumBadge(int? durum) => durum switch
+    {
+        2 => "bg-primary",
+        3 => "bg-info text-dark",
+        4 => "bg-warning text-dark",
+        5 => "bg-success",
+        6 => "bg-danger",
+        7 => "bg-secondary",
+        _ => "bg-light text-dark"
+    };
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4 shadow-sm">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">@localizer["Bildirim Log Kayıtları"]</h3>
+                    <a href="@Url.Action("Index", "SsdBildirim")" class="btn btn-dark d-flex justify-content-center align-items-center">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </div>
+
+                <!-- Arama -->
+                <div class="mb-3">
+                    <input type="text" id="searchLog" class="form-control" placeholder="@localizer["Ara..."]">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle" id="logTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>@localizer["Log ID"]</th>
+                                <th>@localizer["Bildirim"]</th>
+                                <th>@localizer["Önceki Durum"]</th>
+                                <th></th>
+                                <th>@localizer["Yeni Durum"]</th>
+                                <th>@localizer["İlgili Kişi"]</th>
+                                <th>@localizer["Açıklama"]</th>
+                                <th>@localizer["Tarih"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var log in Model)
+                                {
+                                    <tr>
+                                        <td>@log.log_id</td>
+                                        <td>@(log.bil_isim ?? log.bil_id.ToString())</td>
+                                        <td>
+                                            @if (log.log_eski_durum == null)
+                                            {
+                                                <span class="text-muted">—</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge @GetDurumBadge(log.log_eski_durum)">@GetDurumAd(log.log_eski_durum)</span>
+                                            }
+                                        </td>
+                                        <td class="text-center text-muted">→</td>
+                                        <td><span class="badge @GetDurumBadge(log.log_yeni_durum)">@GetDurumAd(log.log_yeni_durum)</span></td>
+                                        <td>@(log.personel_ad ?? "—")</td>
+                                        <td>@(log.log_aciklama ?? "—")</td>
+                                        <td>@log.log_tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="8" class="text-center text-muted">@localizer["Henüz log kaydı bulunmuyor."]</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("searchLog").addEventListener("keyup", function () {
+            const filter = this.value.toLowerCase();
+            const rows = document.querySelectorAll("#logTable tbody tr");
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+            });
+        });
+    </script>
+}

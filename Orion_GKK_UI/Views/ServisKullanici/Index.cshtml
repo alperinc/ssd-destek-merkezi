@@ -1,0 +1,130 @@
+﻿@model List<Orion_GKK_UI.Dtos.ServisPortalDtos.GetServisKullaniciYonetimDto>
+@{
+    ViewData["Title"] = "Servis Kullanıcıları";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+    }
+
+    <div class="row">
+        <!-- Yeni kullanıcı -->
+        <div class="col-lg-4">
+            <div class="bg-light rounded p-4 mb-4">
+                <h6 class="mb-3">Yeni Servis Kullanıcısı</h6>
+                <form method="post" asp-controller="ServisKullanici" asp-action="Ekle">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label">Teknik Servis</label>
+                        <select name="sk_servis_id" class="form-select" required>
+                            <option value="">-- Servis seçin --</option>
+                            @foreach (var s in (List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.ServisListesi)
+                            {
+                                <option value="@s.Value">@s.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Adı Soyadı</label>
+                        <input type="text" name="sk_ad" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        <input type="email" name="sk_email" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Şifre (en az 6 karakter)</label>
+                        <input type="text" name="sifre" class="form-control" minlength="6" required
+                               placeholder="Servise ileteceğiniz şifre" />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Kullanıcı Ekle</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Kullanıcı listesi -->
+        <div class="col-lg-8">
+            <div class="bg-light rounded p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h6 class="mb-0">Kayıtlı Kullanıcılar</h6>
+                    <span class="badge bg-secondary">@Model.Count kullanıcı</span>
+                </div>
+                @if (!Model.Any())
+                {
+                    <div class="alert alert-info mb-0">Henüz servis kullanıcısı eklenmemiş.</div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Servis</th>
+                                    <th>Adı</th>
+                                    <th>E-posta</th>
+                                    <th>Durum</th>
+                                    <th style="min-width:260px;">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var k in Model)
+                                {
+                                    <tr class="@(k.sk_aktif ? "" : "table-secondary")">
+                                        <td>@k.servis_adi</td>
+                                        <td>@k.sk_ad</td>
+                                        <td>@k.sk_email</td>
+                                        <td>
+                                            @if (k.sk_aktif)
+                                            {
+                                                <span class="badge bg-success">Aktif</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger">Pasif</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div class="d-flex gap-2">
+                                                <!-- Şifre sıfırla -->
+                                                <form method="post" asp-controller="ServisKullanici" asp-action="SifreSifirla" class="d-flex gap-1">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="sk_id" value="@k.sk_id" />
+                                                    <input type="text" name="yeni_sifre" class="form-control form-control-sm"
+                                                           placeholder="Yeni şifre" minlength="6" required style="width:120px;" />
+                                                    <button type="submit" class="btn btn-sm btn-warning"
+                                                            onclick="return confirm('@k.sk_email için şifre sıfırlansın mı?');">Sıfırla</button>
+                                                </form>
+                                                <!-- Aktif/Pasif -->
+                                                <form method="post" asp-controller="ServisKullanici" asp-action="AktifDegistir">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="sk_id" value="@k.sk_id" />
+                                                    <input type="hidden" name="sk_aktif" value="@((!k.sk_aktif).ToString().ToLower())" />
+                                                    <button type="submit" class="btn btn-sm @(k.sk_aktif ? "btn-outline-danger" : "btn-outline-success")"
+                                                            onclick="return confirm('@k.sk_email @(k.sk_aktif ? "pasifleştirilsin" : "aktifleştirilsin") mi?');">
+                                                        @(k.sk_aktif ? "Pasifleştir" : "Aktifleştir")
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

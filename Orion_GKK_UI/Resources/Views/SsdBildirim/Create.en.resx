@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Yeni SSD Bildirim Oluştur" xml:space="preserve">
+    <value>Create New SSD Notification</value>
+  </data>
+  <data name="Bu sayfa yeni SSD bildirimlerini eklemek içindir." xml:space="preserve">
+    <value>This page is for adding new SSD notifications.</value>
+  </data>
+  <data name="Müşteri Kayıt Alanı" xml:space="preserve">
+    <value>Customer Registration Area</value>
+  </data>
+  <data name="Müşteri Adı" xml:space="preserve">
+    <value>Customer Name</value>
+  </data>
+  <data name="Telefon Numarası" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="İl seçiniz" xml:space="preserve">
+    <value>Select a province</value>
+  </data>
+  <data name="Kırklareli" xml:space="preserve">
+    <value>Kırklareli</value>
+  </data>
+  <data name="Tekirdağ" xml:space="preserve">
+    <value>Tekirdağ</value>
+  </data>
+  <data name="İlçe seçiniz" xml:space="preserve">
+    <value>Select a district</value>
+  </data>
+  <data name="Açık Adres" xml:space="preserve">
+    <value>Full Address</value>
+  </data>
+  <data name="Müşteriyi Kaydet" xml:space="preserve">
+    <value>Save Customer</value>
+  </data>
+  <data name="Bildirim Kayıt Alanı" xml:space="preserve">
+    <value>Notification Registration Area</value>
+  </data>
+  <data name="Müşteri" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Lütfen bir müşteri seçin" xml:space="preserve">
+    <value>Please select a customer</value>
+  </data>
+  <data name="Müşteri Listesi Yüklenemedi" xml:space="preserve">
+    <value>Customer list could not be loaded</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Lütfen bir sebep seçin" xml:space="preserve">
+    <value>Please select a reason</value>
+  </data>
+  <data name="Sebep Listesi Yüklenemedi" xml:space="preserve">
+    <value>Reason list could not be loaded</value>
+  </data>
+  <data name="Ürün" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="Lütfen bir ürün seçin" xml:space="preserve">
+    <value>Please select a product</value>
+  </data>
+  <data name="Ürün Listesi Yüklenemedi" xml:space="preserve">
+    <value>Product list could not be loaded</value>
+  </data>
+  <data name="Açıklama" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Garanti" xml:space="preserve">
+    <value>Warranty</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Yönlendiren" xml:space="preserve">
+    <value>Referrer</value>
+  </data>
+  <data name="Lütfen bir yönlendiren seçin" xml:space="preserve">
+    <value>Please select a referrer</value>
+  </data>
+  <data name="Yönlendiren Listesi Yüklenemedi" xml:space="preserve">
+    <value>Referrer list could not be loaded</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Yapı Tipi" xml:space="preserve">
+    <value>Structure Type</value>
+  </data>
+  <data name="Lütfen bir yapı tipi seçin" xml:space="preserve">
+    <value>Please select a structure type</value>
+  </data>
+  <data name="Yapı Tip Listesi Yüklenemedi" xml:space="preserve">
+    <value>Structure type list could not be loaded</value>
+  </data>
+  <data name="Bildirimi Kaydet" xml:space="preserve">
+    <value>Save Notification</value>
+  </data>
+  <data name="Lütfen tüm alanları doldurun." xml:space="preserve">
+    <value>Please fill in all fields.</value>
+  </data>
+  <data name="Müşteri eklenirken bir hata oluştu." xml:space="preserve">
+    <value>An error occurred while adding the customer.</value>
+  </data>
+  <data name="Müşteri başarıyla eklendi." xml:space="preserve">
+    <value>Customer added successfully.</value>
+  </data>
+  <data name="Müşteri listesi güncellenemedi:" xml:space="preserve">
+    <value>Customer list could not be updated:</value>
+  </data>
+</root>

@@ -1,0 +1,261 @@
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@inject Microsoft.Extensions.Options.IOptions<Orion_GKK_UI.Demo.DemoAyarlari> DemoAyar
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+@await Component.InvokeAsync("_AdminLayoutHeadComponentPartial")
+
+<body>
+    <partial name="~/Views/Shared/_DemoSerit.cshtml" />
+    @await Component.InvokeAsync("_AdminLayoutSpinnerComponentPartial")
+    <!-- Spinner End -->
+    <!-- Sidebar Start -->
+    <div class="sidebar pe-4 pb-3">
+        <nav class="navbar bg-light navbar-light">
+            <a href="/SsdBildirim/Dashboard" class="navbar-brand mx-4 mb-3">
+                <h3 class="text-primary"><i class="fa fa-hashtag me-2"></i>SSD</h3>
+            </a>
+            <div class="d-flex align-items-center ms-4 mb-4">
+                <div class="position-relative">
+                    <img class="rounded-circle" src="~/images/orion_mark.svg" alt="" style="width: 40px; height: 40px;">
+                    <div class="bg-success rounded-circle border border-2 border-white position-absolute end-0 bottom-0 p-1"></div>
+                </div>
+                <div class="ms-3">
+                    <h6 class="mb-0 text-truncate" style="max-width:150px" title="@User.Identity?.Name">@(User.Identity?.Name ?? "")</h6>
+                    <span>@Orion_GKK_UI.Demo.Roller.Ad(User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+                </div>
+            </div>
+            <div class="navbar-nav w-100">
+                <div class="nav-item">
+                    <a href="/SsdBildirim/Dashboard" class="nav-link"><i class="fa fa-tachometer-alt me-2"></i>@localizer["Dashboard"]</a>
+                </div>
+                <div class="nav-item dropdown">
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-bell me-2"></i>@localizer["Bildirim"]</a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            @if (!User.IsInRole("Izleyici"))
+                            {
+                                <a href="/SsdBildirim/Create" class="dropdown-item">@localizer["Bildirim Ekle"]</a>
+                            }
+                            <a href="/SsdBildirim/Index" class="dropdown-item">@localizer["Bildirimler"]</a>
+                        </div>
+                    </div>
+
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-warehouse me-2"></i>@localizer["Aksiyon"]</a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            @if (!User.IsInRole("Izleyici"))
+                            {
+                                <a href="/SsdAksiyon/Create" class="dropdown-item">@localizer["Aksiyon Ekle"]</a>
+                            }
+                            <a href="/SsdAksiyon/Index" class="dropdown-item">@localizer["Aksiyonlar"]</a>
+                        </div>
+                    </div>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-tools me-2"></i>@localizer["Servis"]</a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a href="/SsdServis/Create" class="dropdown-item">@localizer["Servis Ekle"]</a>
+                                <a href="/SsdServis/Index" class="dropdown-item">@localizer["Servisler"]</a>
+                            }
+                            <a href="/ServisTakip/Index" class="dropdown-item">@localizer["Servis Takip"]</a>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a href="/ServisKullanici/Index" class="dropdown-item">@localizer["Servis Kullanıcıları"]</a>
+                            }
+                        </div>
+                    </div>
+             @*        <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-users me-2"></i>@localizer["Müşteri"]</a>
+                        <div class="dropdown-menu bg-transparent border-0">
+             
+                            <a href="/SsdMusteri/Index" class="dropdown-item">@localizer["Müşteri Kayıtlar"]</a>
+                        </div>
+                    </div> *@
+                    <div class="nav-item">
+                        <a href="/SsdMusteri/Index" class="nav-link"><i class="fa fa-users me-2"></i>@localizer["Müşteri"]</a>
+                    </div>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-box me-2"></i>@localizer["Ürün"]</a>
+                            <div class="dropdown-menu bg-transparent border-0">
+                                <a href="/SsdUrun/Create" class="dropdown-item">@localizer["Ürün Ekle"]</a>
+                                <a href="/SsdUrun/Index" class="dropdown-item">@localizer["Ürünler"]</a>
+                                @if (!DemoAyar.Value.Enabled)
+                                {
+                                    <a href="/SsdUrun/CopyStokToUrun" class="dropdown-item">@localizer["Stok Kopyala"]</a>
+                                }
+                            </div>
+                        </div>
+                    }
+                    <div class="nav-item">
+                        <a href="/SsdBildirim/Rapor" class="nav-link"><i class="fa fa-table"></i>@localizer["Rapor Tasarımcısı"]</a>
+
+                    </div>
+            
+       
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><i class="fa fa-tag me-2"></i>@localizer["Tanımlamalar"]</a>
+                        <div class="dropdown-menu bg-transparent border-0">
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a href="/SsdTip/Index" class="dropdown-item">@localizer["Sebepler"]</a>
+                                <a href="/SsdTeshis/Index" class="dropdown-item">@localizer["Teşhisler"]</a>
+                                <a href="/SsdYapiTip/Index" class="dropdown-item">@localizer["Yapı Tipleri"]</a>
+                                <a href="/SsdYonlendiren/Index" class="dropdown-item">@localizer["Yönlendirenler"]</a>
+                            }
+                            <a href="/SsdIade/Index" class="dropdown-item">@localizer["İadeler"]</a>
+                        </div>
+                    </div>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="nav-item">
+                            <a href="/OperatorKullanici/Index" class="nav-link"><i class="fa fa-users-cog me-2"></i>@localizer["Kullanıcılar"]</a>
+                        </div>
+                        <div class="nav-item">
+                            <a href="/SsdBildirim/Log" class="nav-link"><i class="fa fa-history me-2"></i>@localizer["Loglar"]</a>
+                        </div>
+                    }
+
+                </div>
+        </nav>
+    </div>
+    <!-- Sidebar End -->
+    <!-- Content Start -->
+    <div class="content">
+        <!-- Navbar Start -->
+        <nav class="navbar navbar-expand bg-light navbar-light sticky-top px-4 py-0">
+            <a href="/SsdBildirim/Dashboard" class="navbar-brand d-flex d-lg-none me-4">
+                <h2 class="text-primary mb-0"><i class="fa fa-hashtag"></i></h2>
+            </a>
+            <a href="#" class="sidebar-toggler flex-shrink-0">
+                <i class="fa fa-bars"></i>
+            </a>
+            <form class="d-none d-md-flex ms-4">
+                <input class="form-control border-0" type="Ara" placeholder="@localizer["Ara"]">
+            </form>
+            <div class="navbar-nav align-items-center ms-auto">
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fa fa-envelope me-lg-2"></i>
+                        <span class="d-none d-lg-inline-flex">@localizer["Klavuzlar"]</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                        <a href="/Admin/Klavuz" class="dropdown-item">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle" src="~/images/orion_mark.svg" alt="" style="width: 40px; height: 40px;">
+                                <div class="ms-2">
+                                    <h6 class="fw-normal mb-0">@localizer["Özet Akış"]</h6>
+                                    <small>@localizer["Döküman"]</small>
+                                </div>
+                            </div>
+                        </a>
+                        <hr class="dropdown-divider">
+                        <a href="/Admin/Klavuz2" class="dropdown-item">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle" src="~/images/orion_mark.svg" alt="" style="width: 40px; height: 40px;">
+                                <div class="ms-2">
+                                    <h6 class="fw-normal mb-0">@localizer["Detaylı Akış"]</h6>
+                                    <small>@localizer["Döküman"]</small>
+                                </div>
+                            </div>
+                        </a>
+                   @*      <hr class="dropdown-divider">
+                        <a href="#" class="dropdown-item">
+                            <div class="d-flex align-items-center">
+                                <img class="rounded-circle" src="~/images/orion_mark.svg" alt="" style="width: 40px; height: 40px;">
+                                <div class="ms-2">
+                                    <h6 class="fw-normal mb-0">@localizer["#"]</h6>
+                                    <small>@localizer["#"]</small>
+                                </div>
+                            </div>
+                        </a> *@
+                        <hr class="dropdown-divider">
+                        <a href="#" class="dropdown-item text-center">@localizer["Tüm Mesajlar"]</a>
+                    </div>
+                </div>
+                <div class="nav-item dropdown">
+                    <!-- Dil seçenekleri değişmeden kalacak -->
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fa fa-globe me-lg-2"></i>
+                        <span class="d-none d-lg-inline-flex">@localizer["Dil Seçenekleri"]</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                        <a class="dropdown-item" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="tr" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">
+                            <h6 class="fw-normal mb-0">TUR-Turkish</h6>
+                        </a>
+                        <hr class="dropdown-divider">
+                        <a class="dropdown-item" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="en" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">
+                            <h6 class="fw-normal mb-0">ENG-English</h6>
+                        </a>
+                        <hr class="dropdown-divider">
+                        <a class="dropdown-item" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="ru" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">
+                            <h6 class="fw-normal mb-0">РУС-Russian</h6>
+                        </a>
+                        <hr class="dropdown-divider">
+                        <a class="dropdown-item" asp-controller="Home" asp-action="SetLanguage" asp-route-culture="ar" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">
+                            <h6 class="fw-normal mb-0">عرب-Arabic</h6>
+                        </a>
+                        <hr class="dropdown-divider">
+                       
+                    </div>
+                </div>
+
+
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                        <img class="rounded-circle me-lg-2" src="~/images/orion_mark.svg" alt="" style="width: 40px; height: 40px;">
+                        <span class="d-none d-lg-inline-flex">@Orion_GKK_UI.Demo.Roller.Ad(User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                        <a href="mailto:admin@example.com?subject=SSD-Sorun%20Bildirim&body=Sorun%20tarih%20ve%20saat:%20[TarihSaat]%0ADetaylar:%20"
+                           class="dropdown-item"
+                           onclick="addTimestampToEmail()">@localizer["Sorun Bildir"]</a>
+                        <form asp-controller="Admin" asp-action="Logout" method="post" class="m-0">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="dropdown-item">@localizer["Çıkış"]</button>
+                        </form>
+                    </div>
+                </div>
+
+                <script>
+                    // Tarih ve saati otomatik eklemek için bir JavaScript fonksiyonu
+                    function addTimestampToEmail() {
+                        const date = new Date();
+                        const formattedDate = date.toLocaleString(); // Tarih ve saat
+                        const mailLink = document.querySelector('a[href^="mailto:"]');
+                        const originalHref = mailLink.getAttribute('href');
+                        const newHref = originalHref.replace("[TarihSaat]", encodeURIComponent(formattedDate));
+                        mailLink.setAttribute('href', newHref);
+                    }
+                </script>
+
+            </div>
+        </nav>
+        <!-- Blank Start -->
+        <div class="container-fluid pt-4 px-4">
+            @RenderBody()
+        </div>
+        <!-- Blank End -->
+        <!-- Footer Start -->
+        @await Component.InvokeAsync("_AdminLayoutFooterComponentPartial")
+        <!-- Footer End -->
+    </div>
+    <!-- Content End -->
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    @await Component.InvokeAsync("_AdminLayoutScriptComponentPartial")
+
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

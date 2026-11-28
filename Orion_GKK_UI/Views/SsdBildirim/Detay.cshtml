@@ -1,0 +1,234 @@
+﻿@model Orion_GKK_UI.ViewModels.DetaySsdBildirimViewModel
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer
+
+@{
+    ViewData["Title"] = @localizer["SSD Bildirim Detay"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="fa fa-info-circle me-2"></i>
+        @localizer["Bu sayfa, seçili SSD bildiriminin detaylarını görüntülemek için kullanılmaktadır:"]
+        <ul class="mt-2" style="list-style-type: none; padding-left: 0;">
+            <li><i class="bi bi-info-circle"></i> @localizer["Bildirim Bilgileri bölümü, temel bilgileri içerir."]</li>
+            <li><i class="bi bi-list-check"></i> @localizer["Aksiyon Bilgileri bölümü, bildirime ait geçmiş aksiyonların detaylarını gösterir."]</li>
+            <li><i class="bi bi-sticky"></i> @localizer["Kapama Notu alanı, bildirim kapatma sırasında girilen notu görüntüler."]</li>
+            <li><i class="bi bi-calendar"></i> @localizer["Teşhis, İlk Aksiyon Tarihi ve Kapanma Tarihi alanları, arızaya ait önemli bilgileri içerir."]</li>
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                <h3 class="text-primary mb-4">@localizer["SSD Bildirim Detay"]</h3>
+
+                <!-- Bildirim Bilgileri -->
+                <h4 class="text-secondary">@localizer["Bildirim Bilgileri"]</h4>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">@localizer["Bildirim İsmi"]</label>
+                        <input type="text" class="form-control" value="@Model.Bildirim.bil_isim" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">@localizer["Tarih"]</label>
+                        <input type="text" class="form-control" value="@Model.Bildirim.bil_tarih.ToString("dd.MM.yyyy")" readonly />
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="musteri_ad" class="form-label fw-bold">@localizer["Müşteri"]</label>
+                        <input type="text" class="form-control" name="musteri_ad" id="musteri_ad" value="@Model.Bildirim.musteri_ad" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="yapitip_ad" class="form-label fw-bold">@localizer["Yapı Tipi"]</label>
+                        <input type="text" class="form-control" name="yapitip_ad" id="yapitip_ad" value="@Model.Bildirim.yapitip_ad" readonly />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="urun_ad" class="form-label fw-bold">@localizer["Ürün"]</label>
+                        <input type="text" class="form-control" name="urun_ad" id="urun_ad" value="@Model.Bildirim.urun_ad" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="garanti_ad" class="form-label fw-bold">@localizer["Garanti"]</label>
+                        <input type="text" class="form-control" name="garanti_ad" id="garanti_ad" value="@Model.Bildirim.bil_garanti" readonly />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="sebep_ad" class="form-label fw-bold">@localizer["Sebep"]</label>
+                        <input type="text" class="form-control" name="sebep_ad" id="sebep_ad" value="@Model.Bildirim.sebep_ad" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="adet_ad" class="form-label fw-bold">@localizer["Adet"]</label>
+                        <input type="text" class="form-control" name="adet_ad" id="adet_ad" value="@Model.Bildirim.bil_adet" readonly />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="yonlendiren" class="form-label fw-bold">@localizer["Yönlendiren"]</label>
+                        <input type="text" class="form-control" name="yonlendiren" id="yonlendiren" value="@Model.Bildirim.yonlendiren_ad" readonly />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="aciklama" class="form-label fw-bold">@localizer["Müşteri Bildirimi"]</label>
+                        <textarea class="form-control" name="aciklama" id="aciklama" rows="3" readonly>@Model.Bildirim.bil_aciklama</textarea>
+                    </div>
+                </div>
+
+                <!-- Aksiyon Bilgileri -->
+                <h4 class="text-secondary">@localizer["Aksiyon Bilgileri"]</h4>
+                @if (Model.AksiyonList != null && Model.AksiyonList.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>@localizer["Tür"]</th>
+                                    <th>@localizer["Detay"]</th>
+                                    <th>@localizer["Miktar"]</th>
+                                    <th>@localizer["İlgili Kişi"]</th>
+                                    <th>@localizer["Notlar"]</th>
+                                    <th>@localizer["Tarih"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var aksiyon in Model.AksiyonList)
+                                {
+                                    <tr>
+                                        @if (aksiyon.aks_secim == "1")
+                                        {
+                                            <td><span class="badge bg-primary">@localizer["Servis"]</span></td>
+                                            <td>@(aksiyon.servis_ad ?? "—")</td>
+                                            <td class="text-muted">—</td>
+                                        }
+                                        else
+                                        {
+                                            <td><span class="badge bg-warning text-dark">@localizer["Kargo"]</span></td>
+                                            <td>@(aksiyon.urun_ad ?? "—")</td>
+                                            <td>@aksiyon.aks_adet</td>
+                                        }
+                                        <td>@(aksiyon.personel_ad ?? "—")</td>
+                                        <td>@(aksiyon.aks_bilgi ?? "—")</td>
+                                        <td>@aksiyon.aks_tarih?.ToString("dd.MM.yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">@localizer["Aksiyon bulunamadı."]</p>
+                }
+
+                <!-- Kapama Notu -->
+                <h4 class="text-secondary">@localizer["Kapama Notu"]</h4>
+                <div class="mb-3">
+                    <textarea class="form-control" rows="3" readonly>@Model.Bildirim.bil_kapamanotu</textarea>
+                </div>
+
+                <div class="mb-3 d-flex">
+                    <div class="flex-fill me-2">
+                        <label class="form-label" style="font-weight: bold;">@localizer["Teşhis"]</label>
+                        <input type="text" class="form-control" value="@Model.Teshis.teshis_ad" readonly />
+                    </div>
+
+                    <div class="flex-fill me-2">
+                        <label class="form-label" style="font-weight: bold;">@localizer["İlk Aksiyon Tarihi"]</label>
+                        <input type="text" class="form-control" value="@Model.Bildirim.bil_akstarih?.ToString("dd.MM.yyyy")" readonly />
+                    </div>
+
+                    <div class="flex-fill">
+                        <label class="form-label" style="font-weight: bold;">@localizer["Kapanma Tarihi"]</label>
+                        <input type="text" class="form-control" value="@Model.Bildirim.bildirim_kaptarih?.ToString("dd.MM.yyyy")" readonly />
+                    </div>
+                </div>
+
+                <!-- Bildirim Geçmişi -->
+                <h4 class="text-secondary mt-4">@localizer["Bildirim Geçmişi"]</h4>
+                @if (Model.LogList != null && Model.LogList.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>@localizer["Tarih"]</th>
+                                    <th>@localizer["Önceki Durum"]</th>
+                                    <th></th>
+                                    <th>@localizer["Yeni Durum"]</th>
+                                    <th>@localizer["Açıklama"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var log in Model.LogList)
+                                {
+                                    <tr>
+                                        <td>@log.log_tarih.ToString("dd.MM.yyyy HH:mm")</td>
+                                        <td>
+                                            @if (log.log_eski_durum == null)
+                                            {
+                                                <span class="text-muted">—</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge @GetDurumBadge(log.log_eski_durum)">@GetDurumAd(log.log_eski_durum)</span>
+                                            }
+                                        </td>
+                                        <td class="text-center text-muted">→</td>
+                                        <td><span class="badge @GetDurumBadge(log.log_yeni_durum)">@GetDurumAd(log.log_yeni_durum)</span></td>
+                                        <td>@(log.log_aciklama ?? "—")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">@localizer["Bu bildirim için henüz log kaydı bulunmuyor."]</p>
+                }
+
+                <div class="mt-4">
+                    <a href="@Url.Action("Index", "SsdBildirim")" class="btn btn-secondary">@localizer["Geri Dön"]</a>
+                </div>
+
+@functions {
+    string GetDurumAd(int? durum) => durum switch
+    {
+        2 => "Açık",
+        3 => "İnceleniyor",
+        4 => "Aksiyonda",
+        5 => "Kapatıldı",
+        6 => "İade Sürecinde",
+        7 => "Kalite Sürecinde",
+        _ => "Bilinmiyor"
+    };
+
+    string GetDurumBadge(int? durum) => durum switch
+    {
+        2 => "bg-primary",
+        3 => "bg-info text-dark",
+        4 => "bg-warning text-dark",
+        5 => "bg-success",
+        6 => "bg-danger",
+        7 => "bg-secondary",
+        _ => "bg-light text-dark"
+    };
+}
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,94 @@
+﻿@model IEnumerable<Orion_GKK_UI.Dtos.SsdMusteriDtos.GetSsdMusteriDto>
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["Musteri Listesi"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-exclamation-circle me-2"></i>
+                    @localizer["Bu sayfa kayitli musterileri gostermektedir. Ikonlara tiklayarak ilgili islemleri gerceklestirebilirsiniz."]
+                    <br>
+                    <i class="bi bi-pencil"></i> @localizer["Duzenleme"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <p class="h3 text-primary mb-0">@localizer["Musteri Listesi"]</p>
+                    <a href="@Url.Action("Create", "SsdBildirim")" class="btn btn-primary">
+                        @localizer["Musteri Ekle"] <i class="fa fa-plus ms-2"></i>
+                    </a>
+                </div>
+
+                <!-- Arama Cubugu -->
+                <div class="mt-3 mb-3">
+                    <input type="text" id="searchInputMusteri" class="form-control" placeholder="@localizer["Arama yapin..."]">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table" id="musteriTable">
+                        <thead>
+                            <tr>
+                                <th>@localizer["Musteri ID"]</th>
+                                <th>@localizer["Isim"]</th>
+                                <th>@localizer["Telefon"]</th>
+                                <th>@localizer["Il"]</th>
+                                <th>@localizer["Ilce"]</th>
+                                <th>@localizer["Adres"]</th>
+                                <th>@localizer["Islem"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderBy(m => m.mus_id))
+                            {
+                                <tr>
+                                    <td>@item.mus_id</td>
+                                    <td>@item.mus_isim</td>
+                                    <td>@item.mus_tel</td>
+                                    <td>@item.mus_il</td>
+                                    <td>@item.mus_ilce</td>
+                                    <td>@item.mus_adres</td>
+                                    <td>
+                                        <a asp-action="Update" asp-route-id="@item.mus_id" class="btn btn-primary" title="@localizer["Kaydi Guncelle"]">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @section Scripts {
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const searchInput = document.getElementById('searchInputMusteri');
+                            const table = document.getElementById('musteriTable');
+                            const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+                            searchInput.addEventListener('keyup', function () {
+                                const filter = searchInput.value.toLowerCase();
+
+                                for (let i = 0; i < rows.length; i++) {
+                                    let rowText = rows[i].innerText.toLowerCase();
+
+                                    if (rowText.includes(filter)) {
+                                        rows[i].style.display = '';
+                                    } else {
+                                        rows[i].style.display = 'none';
+                                    }
+                                }
+                            });
+                        });
+                    </script>
+                }
+            </div>
+        </div>
+    </div>
+</div>

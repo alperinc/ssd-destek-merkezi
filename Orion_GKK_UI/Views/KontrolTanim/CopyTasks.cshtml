@@ -1,0 +1,309 @@
+﻿@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer localizer
+@model IEnumerable<Orion_GKK_UI.Dtos.KontrolTanimDtos.ResultKontrolTanimDto>
+
+@{
+    ViewData["Title"] = "Görevleri Getir ve Kopyala";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+
+
+<h1>@localizer["Görevleri Getir ve Kopyala"]</h1>
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <i class="fa fa-exclamation-circle me-2"></i>
+    Bu sayfa, seçtiğiniz kaynak stoğun görevlerini listeleyip, başka bir hedef stoğa kopyalamanıza olanak tanır. Aşağıdaki işlemleri gerçekleştirebilirsiniz:
+    <br>
+
+    <i class="bi bi-files"></i> Kopyala: Bir görevi seçerek, başka bir stoğa aynı görevi kopyalayabilirsiniz. Kopyalama işlemi, seçilen hedef stok listesine eklenir.
+    <br /><br />
+    <strong>Not:</strong> Görevlerin sorunsuz bir şekilde kopyalanması için hem kaynak stoğu hem de hedef stoğu seçtiğinizden emin olun. Eğer kopyalama sırasında herhangi bir hata alırsanız, lütfen işlemi tekrar deneyin.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+
+
+<!-- Mesajları göstermek için eklenen alan -->
+<!-- Dropdown: Kaynak Stok Seçimi -->
+
+<div class="form-group">
+    <label for="sourceStockId">@localizer["Kaynak Stok"]</label>
+
+    <div class="input-group mb-2">
+        <span class="input-group-text bg-primary text-white" id="basic-addon1">
+            <i class="fa fa-search"></i>
+        </span>
+        <input type="text" id="stockSearch" placeholder="Stok Ara" class="form-control bg-primary text-white" onkeyup="filterDropdown('sourceStockId','stockSearch')" aria-label="Search" aria-describedby="basic-addon1" />
+    </div>
+
+    <select id="sourceStockId" name="sourceStockId" class="form-control" onchange="loadTasks()">
+        <option value="">Stok Seçiniz</option>
+        @foreach (var stok in ViewBag.StokList)
+        {
+            <option value="@stok.s_id">@stok.s_id - @stok.s_adi - @stok.s_kod</option>
+        }
+    </select>
+</div>
+
+
+
+<!-- Görev Listesi (Tablo) -->
+<div id="taskList" style="margin-top: 20px;">
+    <div class="row g-4 mt-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+
+
+                <p class="h3 text-dark mb-0">Kaynak Stoğun Görevleri</p>
+
+                <div class="table-responsive mt-3">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Stok ID</th>
+                                <th scope="col">Tanım</th>
+                                <th scope="col">Açıklama</th>
+                                <th scope="col">Kabul Kriteri</th>
+                                <th scope="col">Şartlı Eşik</th>
+                                <th scope="col">Red Eşiği</th>
+                                <th scope="col">Tarih</th>
+                                <th scope="col">Statü</th>
+                                <th scope="col">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskTableBody">
+                            <!-- Görevler buraya yüklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="messageDiv"></div>
+
+<!-- Dropdown: Hedef Stok Seçimi -->
+
+<div class="form-group" style="margin-top: 20px;">
+    <label for="targetStockId">Hedef Stok</label>
+    <div class="input-group mb-2">
+        <span class="input-group-text bg-primary text-white" id="basic-addon2">
+            <i class="fa fa-search"></i>
+        </span>
+        <input type="text" id="targetStockSearch" placeholder="Stok Ara" class="form-control bg-primary text-white" onkeyup="filterDropdown('targetStockId', 'targetStockSearch')" aria-label="Search" aria-describedby="basic-addon2" />
+    </div>
+    <select id="targetStockId" name="targetStockId" class="form-control" onchange="loadTargetTasks()">
+        <option value="">Stok Seçiniz</option>
+        @foreach (var stok in ViewBag.StokList)
+        {
+            <option value="@stok.s_id">@stok.s_id - @stok.s_adi - @stok.s_kod</option>
+        }
+    </select>
+</div>
+
+<!-- Hedef Görev Listesi (Tablo) -->
+
+
+<div id="taskList" style="margin-top: 20px;">
+    <div class="row g-4 mt-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <p class="h3 text-dark">Hedef Stoğun Görevleri</p>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Stok ID</th>
+                                <th scope="col">Tanım</th>
+                                <th scope="col">Açıklama</th>
+                                <th scope="col">Kabul Kriteri</th>
+                                <th scope="col">Şartlı Eşik</th>
+                                <th scope="col">Red Eşiği</th>
+                                <th scope="col">Tarih</th>
+                                <th scope="col">Statü</th>
+                            </tr>
+                        </thead>
+                        <tbody id="targetTaskTableBody">
+                            <!-- Hedef stoğun görevleri buraya yüklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    // GOREVLERI YUKLEME FONSKYONU SECILENIN GOREVLERI
+    function loadTasks() {
+        var sourceStockId = document.getElementById('sourceStockId').value;
+        var taskTableBody = document.getElementById('taskTableBody');
+        var messageDiv = document.getElementById('messageDiv');
+
+        messageDiv.innerHTML = '';
+
+        if (sourceStockId) {
+            fetch('https://localhost:7048/api/KontrolTanim/GetTasksByStock/' + sourceStockId)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('API isteği başarısız oldu: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    taskTableBody.innerHTML = ''; // Tabloyu temizle
+                    if (data.length === 0) {
+                        messageDiv.innerHTML = '<div class="alert alert-warning">Bu stok için tanımlanmış görev yok.</div>';
+                    } else {
+                        data.forEach(task => {
+                            var row = `
+                                            <tr>
+                                                <td>${task.kt_id}</td>
+                                                <td>${task.kt_stokid}</td>
+                                                <td>${task.kt_tanim}</td>
+                                                <td>${task.kt_aciklama}</td>
+                                                <td>${task.kt_kabulkriteri}</td>
+                                                <td>${task.kt_sartliesik}</td>
+                                                <td>${task.kt_redesik}</td>
+                                                <td>${task.kt_tarih}</td>
+                                                <td>${task.kt_statu ? "Aktif" : "Pasif"}</td>
+
+                                                <td>
+                                                    <button type="button" class="btn btn-success" onclick="copyTask(${task.kt_id})">Kopyala</button>
+                                                </td>
+                                            </tr>
+                                        `;
+                            taskTableBody.insertAdjacentHTML('beforeend', row);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('API çağrısı sırasında hata oluştu: ', error);
+                    messageDiv.innerHTML = '<div class="alert alert-danger">Görevler yüklenemedi: ' + error.message + '</div>';
+                });
+        } else {
+            messageDiv.innerHTML = '<div class="alert alert-info">Lütfen bir stok seçiniz.</div>';
+            taskTableBody.innerHTML = '<tr><td colspan="11">Lütfen bir stok seçiniz.</td></tr>';
+        }
+    }
+
+    // GOREVLERI YUKLEME FONKSIYONU HEDEFIN GOREVLERI
+    function loadTargetTasks() {
+        var targetStockId = document.getElementById('targetStockId').value;
+        var targetTaskTableBody = document.getElementById('targetTaskTableBody');
+        var messageDiv = document.getElementById('messageDiv');
+
+        if (targetStockId) {
+            fetch('https://localhost:7048/api/KontrolTanim/GetTasksByStock/' + targetStockId)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('API isteği başarısız oldu: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    targetTaskTableBody.innerHTML = ''; // Tabloyu temizle
+                    if (data.length === 0) {
+                        targetTaskTableBody.innerHTML = '<tr><td colspan="11">Bu stok için tanımlanmış görev yok.</td></tr>';
+                    } else {
+                        data.forEach(task => {
+                            var row = `
+                                            <tr>
+                                                <td>${task.kt_id}</td>
+                                                <td>${task.kt_stokid}</td>
+                                                <td>${task.kt_tanim}</td>
+                                                <td>${task.kt_aciklama}</td>
+                                                <td>${task.kt_kabulkriteri}</td>
+                                                <td>${task.kt_sartliesik}</td>
+                                                <td>${task.kt_redesik}</td>
+                                                <td>${task.kt_tarih}</td>
+                                                <td>${task.kt_statu ? "Aktif" : "Pasif"}</td>
+
+                                            </tr>
+                                        `;
+                            targetTaskTableBody.insertAdjacentHTML('beforeend', row);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('API çağrısı sırasında hata oluştu: ', error);
+                    messageDiv.innerHTML = '<div class="alert alert-danger">Hedef stoğun görevleri yüklenemedi: ' + error.message + '</div>';
+                });
+        } else {
+            targetTaskTableBody.innerHTML = '<tr><td colspan="11">Lütfen bir hedef stok seçiniz.</td></tr>';
+        }
+    }
+
+    // KOPAYALAMA FONKISYONU
+
+    function copyTask(taskId) {
+        var targetStockId = document.getElementById('targetStockId').value;
+        var messageDiv = document.getElementById('messageDiv');
+
+        if (!targetStockId) {
+            messageDiv.innerHTML = '<div class="alert alert-warning">Lütfen bir hedef stok seçiniz.</div>';
+            return;
+        }
+
+        fetch('https://localhost:7048/api/KontrolTanim/CopyTask', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ TaskId: taskId, TargetStockId: targetStockId })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    messageDiv.innerHTML = '<div class="alert alert-success">Görev başarıyla kopyalandı.</div>';
+                    loadTargetTasks(); // Kopyalamadan sonra hedef stokun görevlerini güncelle
+                } else {
+                    messageDiv.innerHTML = '<div class="alert alert-danger">Kopyalama sırasında hata oluştu: ' + data.message + '</div>';
+                }
+            })
+            .catch(error => {
+                console.error('API çağrısı sırasında hata oluştu: ', error);
+                messageDiv.innerHTML = '<div class="alert alert-danger">Görev kopyalanamadı: ' + error.message + '</div>';
+            });
+    }
+
+    // FILTRELEME FONKSIYONU
+    function filterDropdown(selectId, inputId) {
+        var input = document.getElementById(inputId).value.toLowerCase();
+        var select = document.getElementById(selectId);
+        var options = select.getElementsByTagName("option");
+
+        var turkishCharMap = {
+            'i': '[iİıI]',
+            'ı': '[ıI]',
+            'ş': '[şŞsS]',
+            'ğ': '[ğĞgG]',
+            'ü': '[üÜuU]',
+            'ö': '[öÖoO]',
+            'ç': '[çÇcC]'
+        };
+
+        var normalizedInput = input.replace(/[iışğüöç]/g, function (match) {
+            return turkishCharMap[match];
+        });
+
+        for (var i = 0; i < options.length; i++) {
+            var optionText = options[i].textContent.toLowerCase();
+            var normalizedOptionText = optionText.replace(/[iışğüöç]/g, function (match) {
+                return turkishCharMap[match];
+            });
+
+            if (new RegExp(normalizedInput).test(normalizedOptionText)) {
+                options[i].style.display = "";
+            } else {
+                options[i].style.display = "none";
+            }
+        }
+    }
+
+
+
+
+</script>

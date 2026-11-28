@@ -1,0 +1,40 @@
+﻿    @model List<ResultKontrolKayitDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+<h1>Kontrol Kayıtları</h1>
+<div class="col-12">
+    <div class="bg-light rounded h-100 p-4">
+        <h6 class="mb-4">Veri Seti</h6>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">GKK ID</th>
+                        <th scope="col">KontrolTanim ID</th>
+                        <th scope="col">Kabul Adet</th>
+                        <th scope="col">Red Adet</th>
+                        <th scope="col">Sonuç</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <th scope="row">@item.kk_id</th>
+                            <td>@item.kk_gkkid</td>
+                            <td>@item.kk_ktid</td>
+                            <td>@item.kk_kabuladet</td>
+                            <td>@item.kk_redadet</td>
+                            <td>@item.kk_sonuc</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+
+        </div>
+    </div>
+</div>

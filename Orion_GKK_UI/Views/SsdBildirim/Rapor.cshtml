@@ -1,0 +1,390 @@
+﻿@model IEnumerable<Orion_GKK_UI.Dtos.SsdBildirimDtos.GetSsdBildirimRaporDto>
+@using Microsoft.AspNetCore.Mvc.Localization
+@using System.Globalization
+@inject IViewLocalizer localizer
+
+@{
+    Layout = "~/Views/Admin/Index.cshtml";
+    ViewData["Title"] = "SSD Rapor";
+
+    var startDate = ViewBag.StartDate as string;
+    var endDate = ViewBag.EndDate as string;
+
+    bool isTurkish = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr";
+}
+
+<div class="container-fluid">
+    <div class="row mt-3">
+        <div class="col-12">
+            <h2 class="text-primary">@localizer["Rapor Tasarımcısı"]</h2>
+        </div>
+    </div>
+
+    <!-- Filtre + Excel üstte -->
+    <div class="row mt-3">
+        <div class="col-12">
+            <div class="row g-3 align-items-end">
+                <!-- GET form for filtering -->
+                <form method="get" asp-action="Rapor" asp-controller="SsdBildirim" class="col-md-8 row g-3 align-items-end">
+                    <div class="col-sm-4">
+                        <label for="startDate" class="form-label">@localizer["Başlangıç Tarihi"]</label>
+                        <input type="date" class="form-control" id="startDate" name="startDate" value="@startDate" />
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="endDate" class="form-label">@localizer["Bitiş Tarihi"]</label>
+                        <input type="date" class="form-control" id="endDate" name="endDate" value="@endDate" />
+                    </div>
+                    <div class="col-sm-4">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fa fa-filter"></i> @localizer["Filtrele"]
+                        </button>
+                    </div>
+                </form>
+
+                <!-- POST form for Excel download -->
+                <form method="post" asp-action="Raporla" asp-controller="SsdBildirim" class="col-md-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <input type="hidden" name="startDate" value="@startDate" />
+                            <input type="hidden" name="endDate" value="@endDate" />
+                            <input type="hidden" name="selectedCols" id="selectedCols" value="" />
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="fa fa-file-excel"></i> @localizer["Excel İndir"]
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sütun Seçimi -->
+    <div class="row mt-3">
+        <div class="col-12">
+            <small class="text-muted">@localizer["Tabloda görünmesini istediğiniz sütunları seçin"]</small>
+            <hr />
+            <div class="d-flex flex-wrap" style="gap: 15px;">
+                <!-- 2 Yeni checkbox: Tüm sütunları seç / Tüm sütunları kaldır -->
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="checkAllCols" />
+                    <label class="form-check-label" for="checkAllCols">Tümünü Seç</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="uncheckAllCols" />
+                    <label class="form-check-label" for="uncheckAllCols">Tümünü Kaldır</label>
+                </div>
+                <small class="text-muted">@localizer["Veya diğer sütunları ekleyin;"]</small>
+                <hr />
+                <div class="d-flex flex-wrap" style="gap: 15px;">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="0" id="col0" />
+                        <label class="form-check-label" for="col0">Bildirim ID</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="1" id="col1" />
+                        <label class="form-check-label" for="col1">Bildirim Adı</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="2" id="col2" />
+                        <label class="form-check-label" for="col2">Bildirim Tarihi</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="3" id="col3" />
+                        <label class="form-check-label" for="col3">Aşama</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="4" id="col4" />
+                        <label class="form-check-label" for="col4">Ürün Adı</label>
+                    </div>
+                    @if (!isTurkish)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input toggle-col" data-col="5" id="col5" />
+                            <label class="form-check-label" for="col5">Ürün Adı TR</label>
+                        </div>
+                    }
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="6" id="col6" />
+                        <label class="form-check-label" for="col6">Sebep</label>
+                    </div>
+                    @if (!isTurkish)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input toggle-col" data-col="7" id="col7" />
+                            <label class="form-check-label" for="col7">Sebep TR</label>
+                        </div>
+                    }
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="8" id="col8" />
+                        <label class="form-check-label" for="col8">Müşteri Bildirimi</label>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="9" id="col9" />
+                        <label class="form-check-label" for="col9">Müşteri</label>
+                    </div>
+                    <!-- Aksiyon Planı (col 10) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="10" id="col10" />
+                        <label class="form-check-label" for="col10">Aksiyon Planı</label>
+                    </div>
+                    <!-- Ürün Adet (col 11) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="11" id="col11" />
+                        <label class="form-check-label" for="col11">Ürün Adet</label>
+                    </div>
+                    <!-- Bölge (col 12) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="12" id="col12" />
+                        <label class="form-check-label" for="col12">Bölge</label>
+                    </div>
+                    <!-- SSD Açıklaması (col 13) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="13" id="col13" />
+                        <label class="form-check-label" for="col13">SSD Açıklaması</label>
+                    </div>
+                    <!-- Aksiyon Tarihi (col 14) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="14" id="col14" />
+                        <label class="form-check-label" for="col14">Aksiyon Tarihi</label>
+                    </div>
+                    <!-- Servis (col 15) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="15" id="col15" />
+                        <label class="form-check-label" for="col15">Servis</label>
+                    </div>
+                    <!-- Kargo (col 16) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="16" id="col16" />
+                        <label class="form-check-label" for="col16">Kargo</label>
+                    </div>
+                    <!-- Adet (col 17) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="17" id="col17" />
+                        <label class="form-check-label" for="col17">Adet</label>
+                    </div>
+                    <!-- Yapı Tipi (col 18) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="18" id="col18" />
+                        <label class="form-check-label" for="col18">Yapı Tipi</label>
+                    </div>
+                    <!-- Yapı Tipi TR (col 19) -->
+                    @if (!isTurkish)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input toggle-col" data-col="19" id="col19" />
+                            <label class="form-check-label" for="col19">Yapı Tipi TR</label>
+                        </div>
+                    }
+                    <!-- Kayıt İlgilisi (col 20) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="20" id="col20" />
+                        <label class="form-check-label" for="col20">Kayıt İlgilisi</label>
+                    </div>
+                    <!-- Garanti (col 21) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="21" id="col21" />
+                        <label class="form-check-label" for="col21">Garanti</label>
+                    </div>
+                    <!-- Kapama Notu (col 22) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="22" id="col22" />
+                        <label class="form-check-label" for="col22">Kapama Notu</label>
+                    </div>
+                    <!-- Kapama Tarihi (col 23) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="23" id="col23" />
+                        <label class="form-check-label" for="col23">Kapama Tarihi</label>
+                    </div>
+                    <!-- Teşhis (col 24) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="24" id="col24" />
+                        <label class="form-check-label" for="col24">Teşhis</label>
+                    </div>
+                    <!-- Teşhis TR (col 25) -->
+                    @if (!isTurkish)
+                    {
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input toggle-col" data-col="25" id="col25" />
+                            <label class="form-check-label" for="col25">Teşhis TR</label>
+                        </div>
+                    }
+                    <!-- İlk Aksiyon Tarihi (col 26) -->
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input toggle-col" data-col="26" id="col26" />
+                        <label class="form-check-label" for="col26">İlk Aksiyon Tarihi</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rapor Tablosu -->
+    <div class="row mt-3">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="raporTable">
+                    <thead>
+                        <tr>
+                            <th>Bildirim ID</th>          <!-- col 0 -->
+                            <th>Bildirim Adı</th>         <!-- col 1 -->
+                            <th>Bildirim Tarihi</th>      <!-- col 2 -->
+                            <th>Aşama</th>                <!-- col 3 -->
+                            <th>Ürün Adı</th>             <!-- col 4 -->
+                            <th>Ürün Adı TR</th>          <!-- col 5 -->
+                            <th>Sebep</th>                <!-- col 6 -->
+                            <th>Sebep TR</th>             <!-- col 7 -->
+                            <th>Müşteri Bildirimi</th>    <!-- col 8 -->
+                            <th>Müşteri</th>              <!-- col 9 -->
+                            <th>Aksiyon Planı</th>        <!-- col 10 -->
+                            <th>Ürün Adet</th>            <!-- col 11 -->
+                            <th>Bölge</th>                <!-- col 12 -->
+                            <th>SSD Açıklaması</th>       <!-- col 13 -->
+                            <th>Aksiyon Tarihi</th>       <!-- col 14 -->
+                            <th>Servis</th>               <!-- col 15 -->
+                            <th>Kargo</th>                <!-- col 16 -->
+                            <th>Adet</th>                 <!-- col 17 -->
+                            <th>Yapı Tipi</th>            <!-- col 18 -->
+                            <th>Yapı Tipi TR</th>         <!-- col 19 -->
+                            <th>Kayıt İlgilisi</th>       <!-- col 20 -->
+                            <th>Garanti</th>              <!-- col 21 -->
+                            <th>Kapama Notu</th>          <!-- col 22 -->
+                            <th>Kapama Tarihi</th>        <!-- col 23 -->
+                            <th>Teşhis</th>               <!-- col 24 -->
+                            <th>Teşhis TR</th>            <!-- col 25 -->
+                            <th>İlk Aksiyon Tarihi</th>        <!-- col 26 -->
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.bildirim_id</td>
+                                    <td>@item.bildirim_adi</td>
+                                    <td>@item.bildirim_tarihi.ToString("dd.MM.yyyy")</td>
+                                    <td>@item.asama</td>
+                                    <td>@item.urun_adi</td>
+                                    <td>@item.urun_adi_tr</td>
+                                    <td>@item.sebep</td>
+                                    <td>@item.sebep_tr</td>
+                                    <td>@item.musteri_bildirimi</td>
+                                    <td>@item.musteri</td>
+                                    <td>@item.aksiyon_plani</td>
+                                    <td>@item.urun_adet</td>
+                                    <td>@item.bolge</td>
+                                    <td>@item.ssd_aciklamasi</td>
+                                    <td>@item.aksiyon_tarihi</td>
+                                    <td>@item.servis</td>
+                                    <td>@item.kargo</td>
+                                    <td>@item.adet</td>
+                                    <td>@item.yapi_tipi</td>
+                                    <td>@item.yapi_tipi_tr</td>
+                                    <td>@item.kayit_ilgilisi</td>
+                                    <td>@item.garanti</td>
+                                    <td>@item.kapama_notu</td>
+                                    <td>
+                                        @(item.kapama_tarihi.HasValue
+                                            ? item.kapama_tarihi.Value.ToString("dd.MM.yyyy")
+                                            : "")
+                                    </td>
+                                    <td>@item.teshis</td>
+                                    <td>@item.teshis_tr</td>
+                                    <td>
+                                        @(item.uretim_tarihi.HasValue
+                                            ? item.uretim_tarihi.Value.ToString("dd.MM.yyyy")
+                                            : "")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="27" class="text-center">@localizer["Kayıt bulunamadı."]</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- DataTables CSS/JS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var isTurkish = @(isTurkish ? "true" : "false");
+            // TR'ye özel gizlenecek kolonlar: Ürün Adı TR(5), Sebep TR(7), Yapı Tipi TR(19), Teşhis TR(25)
+            var trOnlyCols = [5, 7, 19, 25];
+
+            // Tabloyu hiç kolon görünmeyecek şekilde başlatıyoruz.
+            var table = $('#raporTable').DataTable({
+                "pageLength": 10,
+                "lengthChange": false,
+                "language": {
+                    "url": "https://cdn.datatables.net/plug-ins/1.11.5/i18n/tr.json"
+                },
+                // Başlangıçta tüm kolonları görünmez yap
+                "columnDefs": [
+                    { "targets": "_all", "visible": false }
+                ]
+            });
+
+            // Türkçe'de TR kolonlarını tamamen devre dışı bırak
+            if (isTurkish) {
+                trOnlyCols.forEach(function(col) {
+                    table.column(col).visible(false);
+                });
+            }
+
+            // Sütun checkbox'ları değiştiğinde tabloyu güncelleyen fonksiyon
+            function updateSelectedColumns() {
+                let checkedCols = [];
+                $('.toggle-col').each(function() {
+                    let colIndex = parseInt($(this).data('col'));
+                    let isChecked = $(this).is(':checked');
+                    table.column(colIndex).visible(isChecked);
+                    if (isChecked) {
+                        checkedCols.push(colIndex);
+                    }
+                });
+                $('#selectedCols').val(checkedCols.join(','));
+            }
+
+            // Tüm sütunları seç (tek seferlik)
+            $('#checkAllCols').on('change', function () {
+                if ($(this).is(':checked')) {
+                    $('.toggle-col').each(function() {
+                        var col = parseInt($(this).data('col'));
+                        // Türkçe'de TR kolonlarını atla
+                        if (isTurkish && trOnlyCols.includes(col)) return;
+                        $(this).prop('checked', true);
+                    });
+                    updateSelectedColumns();
+                    $('#uncheckAllCols').prop('checked', false);
+                }
+            });
+
+            // Tüm sütunları kaldır (tek seferlik)
+            $('#uncheckAllCols').on('change', function () {
+                if ($(this).is(':checked')) {
+                    // Hepsini kaldır
+                    $('.toggle-col').prop('checked', false);
+                    updateSelectedColumns();
+                    // Diğerini işaretsiz hale getir
+                    $('#checkAllCols').prop('checked', false);
+                }
+            });
+
+            // Checkbox değişiminde sütunları güncelle
+            $('.toggle-col').on('change', function () {
+                updateSelectedColumns();
+            });
+        });
+    </script>
+}

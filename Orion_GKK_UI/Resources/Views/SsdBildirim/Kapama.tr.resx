@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SSD Bildirim Kapama" xml:space="preserve">
+    <value>SSD Bildirim Kapama</value>
+  </data>
+  <data name="Bu sayfa SSD bildirimlerini kapatma islemleri icin kullanilmaktadir:" xml:space="preserve">
+    <value>Bu sayfa SSD bildirimlerini kapatma islemleri icin kullanilmaktadir:</value>
+  </data>
+  <data name="Bildirim Bilgileri bolumu kapatilacak bildirimin detaylarini goruntulemenizi saglar." xml:space="preserve">
+    <value>Bildirim Bilgileri bolumu kapatilacak bildirimin detaylarini goruntulemenizi saglar.</value>
+  </data>
+  <data name="Aksiyon Bilgileri bolumu bildirime ait gecmis aksiyonlari listeler." xml:space="preserve">
+    <value>Aksiyon Bilgileri bolumu bildirime ait gecmis aksiyonlari listeler.</value>
+  </data>
+  <data name="Kapama Notu alani bildirim kapatma notunuzu ve teshis bilgisini girmenize olanak tanir." xml:space="preserve">
+    <value>Kapama Notu alani bildirim kapatma notunuzu ve teshis bilgisini girmenize olanak tanir.</value>
+  </data>
+  <data name="Bildirim Bilgileri" xml:space="preserve">
+    <value>Bildirim Bilgileri</value>
+  </data>
+  <data name="Bildirim Ismi" xml:space="preserve">
+    <value>Bildirim Ismi</value>
+  </data>
+  <data name="Tarih" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="Musteri" xml:space="preserve">
+    <value>Musteri</value>
+  </data>
+  <data name="Yapi Tipi" xml:space="preserve">
+    <value>Yapi Tipi</value>
+  </data>
+  <data name="Urun" xml:space="preserve">
+    <value>Urun</value>
+  </data>
+  <data name="Garanti" xml:space="preserve">
+    <value>Garanti</value>
+  </data>
+  <data name="Sebep" xml:space="preserve">
+    <value>Sebep</value>
+  </data>
+  <data name="Adet" xml:space="preserve">
+    <value>Adet</value>
+  </data>
+  <data name="Aksiyon Bilgileri" xml:space="preserve">
+    <value>Aksiyon Bilgileri</value>
+  </data>
+  <data name="Aksiyon" xml:space="preserve">
+    <value>Aksiyon</value>
+  </data>
+  <data name="Miktar" xml:space="preserve">
+    <value>Miktar</value>
+  </data>
+  <data name="Notlar" xml:space="preserve">
+    <value>Notlar</value>
+  </data>
+  <data name="Aksiyon bulunamadi." xml:space="preserve">
+    <value>Aksiyon bulunamadi.</value>
+  </data>
+  <data name="Kapama Notu" xml:space="preserve">
+    <value>Kapama Notu</value>
+  </data>
+  <data name="Kapatma Notu" xml:space="preserve">
+    <value>Kapatma Notu</value>
+  </data>
+  <data name="Uretim Tarihi" xml:space="preserve">
+    <value>Uretim Tarihi</value>
+  </data>
+  <data name="Teshis" xml:space="preserve">
+    <value>Teshis</value>
+  </data>
+  <data name="Lutfen bir teshis secin" xml:space="preserve">
+    <value>Lutfen bir teshis secin</value>
+  </data>
+  <data name="Teshis Listesi Yuklenemedi" xml:space="preserve">
+    <value>Teshis Listesi Yuklenemedi</value>
+  </data>
+  <data name="Bildirimi Kapat" xml:space="preserve">
+    <value>Bildirimi Kapat</value>
+  </data>
+</root>

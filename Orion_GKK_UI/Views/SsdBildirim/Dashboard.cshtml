@@ -1,0 +1,542 @@
+@model Orion_GKK_UI.ViewModels.DashboardViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Newtonsoft.Json
+@inject IViewLocalizer localizer
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Admin/Index.cshtml";
+
+    string[] ayAdlari = { "Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara" };
+
+    int minYil = 2024;
+    int maxYil = DateTime.Now.Year + 1;
+
+    string GetDurumBadge(int durum) => durum switch
+    {
+        2 => "bg-primary",
+        3 => "bg-info text-dark",
+        4 => "bg-warning text-dark",
+        5 => "bg-success",
+        6 => "bg-danger",
+        _ => "bg-secondary"
+    };
+    string GetDurumAd(int durum) => durum switch
+    {
+        2 => "Açık",
+        3 => "İnceleniyor",
+        4 => "Aksiyonda",
+        5 => "Kapatıldı",
+        6 => "İade",
+        _ => "?"
+    };
+    string GetLogDurumBadge(int? d) => d switch
+    {
+        2 => "bg-primary", 3 => "bg-info text-dark", 4 => "bg-warning text-dark",
+        5 => "bg-success",  6 => "bg-danger",          _ => "bg-light text-dark"
+    };
+    string GetLogDurumAd(int? d) => d switch
+    {
+        2 => "Açık", 3 => "İnceleniyor", 4 => "Aksiyonda",
+        5 => "Kapatıldı", 6 => "İade", _ => "—"
+    };
+}
+
+@* ---- Yıl Seçici ---- *@
+<div class="container-fluid pt-4 px-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+        <div>
+            <h4 class="text-primary mb-0">
+                <i class="fa fa-tachometer-alt me-2"></i>Dashboard
+                <small class="text-muted fs-6 ms-2">
+                    @(Model.TumYillar ? "— Tüm Yıllar" : $"— {Model.SelectedYear}")
+                </small>
+            </h4>
+        </div>
+        <form method="get" asp-action="Dashboard" asp-controller="SsdBildirim" class="d-flex align-items-center gap-2">
+            <label class="form-label mb-0 text-muted small">Yıl:</label>
+            <select name="year" class="form-select form-select-sm" style="width:140px;" onchange="this.form.submit()">
+                <option value="0" selected="@Model.TumYillar">Tüm Yıllar</option>
+                @for (int y = minYil; y <= maxYil; y++)
+                {
+                    var isSelected = !Model.TumYillar && Model.SelectedYear == y;
+                    <option value="@y" selected="@isSelected">@y</option>
+                }
+            </select>
+        </form>
+    </div>
+</div>
+
+@* ---- KPI Satır 1: Temel Bildirim İstatistikleri ---- *@
+<div class="container-fluid px-4">
+    <div class="row g-3">
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(0,156,255,.12)">
+                    <i class="fa fa-bell fa-lg text-primary"></i>
+                </div>
+                <div>
+                    <p class="mb-1 small text-muted">Toplam Bildirim</p>
+                    <h4 class="mb-0 fw-bold text-primary">@Model.ToplamBildirim</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(255,193,7,.15)">
+                    <i class="fa fa-envelope-open fa-lg text-warning"></i>
+                </div>
+                <div>
+                    <p class="mb-1 small text-muted">Yeni Bildirim</p>
+                    <h4 class="mb-0 fw-bold text-warning">@Model.AcikBildirim</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(220,53,69,.12)">
+                    <i class="fa fa-cogs fa-lg text-danger"></i>
+                </div>
+                <div>
+                    <p class="mb-1 small text-muted">Aksiyonda</p>
+                    <h4 class="mb-0 fw-bold text-danger">@Model.AksiyondaBildirim</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(40,167,69,.12)">
+                    <i class="fa fa-check-circle fa-lg text-success"></i>
+                </div>
+                <div>
+                    <p class="mb-1 small text-muted">Kapatıldı</p>
+                    <h4 class="mb-0 fw-bold text-success">@Model.KapatildiBildirim</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(23,162,184,.12)">
+                    <i class="fa fa-chart-line fa-lg text-info"></i>
+                </div>
+                <div>
+                    <p class="mb-1 small text-muted">Aylık Ort.</p>
+                    <h4 class="mb-0 fw-bold text-info">@Model.AylikOrtBildirim.ToString("F1")<small class="fs-6 fw-normal"> bil/ay</small></h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@* ---- Grafikler Satır 1: Aylık Trend + Durum Dağılımı ---- *@
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+
+        <div class="col-sm-12 col-xl-8">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h6 class="mb-0">
+                        <i class="fa fa-chart-bar text-primary me-2"></i>Aylık Bildirim Trendi
+                    </h6>
+                    <span class="badge bg-primary rounded-pill">@(Model.TumYillar ? "Tüm Yıllar" : Model.SelectedYear.ToString())</span>
+                </div>
+                <canvas id="chartAylik" style="max-height:280px;"></canvas>
+            </div>
+        </div>
+
+        <div class="col-sm-12 col-xl-4">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h6 class="mb-0">
+                        <i class="fa fa-chart-pie text-primary me-2"></i>Durum Dağılımı
+                    </h6>
+                </div>
+                @if (Model.DurumData.Any(d => d > 0))
+                {
+                    <canvas id="chartDurum" style="max-height:280px;"></canvas>
+                }
+                else
+                {
+                    <div class="d-flex align-items-center justify-content-center" style="height:260px;">
+                        <p class="text-muted">Veri yok</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@* ---- KPI Satır 2: Aksiyon İstatistikleri ---- *@
+<div class="container-fluid px-4 pt-3">
+    <div class="row g-3">
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(0,156,255,.10)">
+                    <i class="fa fa-tools fa-lg text-primary"></i>
+                </div>
+                <div>
+                    <p class="mb-1 small text-muted">Servis Gönderimi</p>
+                    <h4 class="mb-0 fw-bold text-primary">@Model.ToplamServis</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(108,117,125,.12)">
+                    <i class="fa fa-shipping-fast fa-lg text-secondary"></i>
+                </div>
+                <div>
+                    <p class="mb-1 small text-muted">Kargo Gönderimi</p>
+                    <h4 class="mb-0 fw-bold text-secondary">@Model.ToplamKargo</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(255,193,7,.12)">
+                    <i class="fa fa-box fa-lg text-warning"></i>
+                </div>
+                <div class="overflow-hidden">
+                    <p class="mb-1 small text-muted">En Çok Kargo Ürünü</p>
+                    <p class="mb-0 fw-bold text-warning text-truncate" style="max-width:160px;" title="@Model.EnCokKargoUrun">@Model.EnCokKargoUrun</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(40,167,69,.10)">
+                    <i class="fa fa-wrench fa-lg text-success"></i>
+                </div>
+                <div class="overflow-hidden">
+                    <p class="mb-1 small text-muted">En Çok Servis</p>
+                    <p class="mb-0 fw-bold text-success text-truncate" style="max-width:160px;" title="@Model.EnCokServis">@Model.EnCokServis</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-4 col-xl">
+            <div class="bg-light rounded p-3 d-flex align-items-center gap-3 h-100">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                     style="width:52px;height:52px;background:rgba(220,53,69,.10)">
+                    <i class="fa fa-exclamation-triangle fa-lg text-danger"></i>
+                </div>
+                <div class="overflow-hidden">
+                    <p class="mb-1 small text-muted">En Sık Sebep</p>
+                    <p class="mb-0 fw-bold text-danger text-truncate" style="max-width:160px;" title="@Model.EnSikSebep">@Model.EnSikSebep</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@* ---- Grafikler Satır 2: Top Ürünler + Sebep Dağılımı ---- *@
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h6 class="mb-0">
+                        <i class="fa fa-boxes text-primary me-2"></i>En Çok Sorun Çıkaran Ürünler
+                        <small class="text-muted">(Top 5)</small>
+                    </h6>
+                </div>
+                @if (Model.UrunLabels.Any())
+                {
+                    <canvas id="chartUrun" style="max-height:280px;"></canvas>
+                }
+                else
+                {
+                    <div class="d-flex align-items-center justify-content-center" style="height:260px;">
+                        <p class="text-muted">Veri yok</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-sm-12 col-xl-6">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h6 class="mb-0">
+                        <i class="fa fa-tags text-primary me-2"></i>Sebep Dağılımı
+                    </h6>
+                </div>
+                @if (Model.SebepLabels.Any())
+                {
+                    <canvas id="chartSebep" style="max-height:280px;"></canvas>
+                }
+                else
+                {
+                    <div class="d-flex align-items-center justify-content-center" style="height:260px;">
+                        <p class="text-muted">Veri yok</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@* ---- Tablolar: Son Bildirimler + Son Loglar ---- *@
+<div class="container-fluid pt-4 px-4 pb-4">
+    <div class="row g-4">
+
+        @* Son Bildirimler *@
+        <div class="col-sm-12 col-xl-7">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h6 class="mb-0"><i class="fa fa-bell text-primary me-2"></i>Son Bildirimler</h6>
+                    <a href="@Url.Action("Index","SsdBildirim")" class="small text-primary">Tümünü Gör →</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm text-start align-middle table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Bildirim</th>
+                                <th>Müşteri</th>
+                                <th>Ürün</th>
+                                <th>Durum</th>
+                                <th>Tarih</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.SonBildirimler.Any())
+                            {
+                                @foreach (var b in Model.SonBildirimler)
+                                {
+                                    <tr style="cursor:pointer;" onclick="window.location='@(b.bil_durum == 5 ? Url.Action("Detay","SsdBildirim",new{id=b.bil_id}) : Url.Action("Incele","SsdBildirim",new{id=b.bil_id}))'">
+                                        <td class="fw-semibold">@b.bil_isim</td>
+                                        <td>@(b.musteri_ad ?? "—")</td>
+                                        <td>@(b.urun_ad ?? "—")</td>
+                                        <td><span class="badge @GetDurumBadge(b.bil_durum)">@GetDurumAd(b.bil_durum)</span></td>
+                                        <td class="text-muted small">@b.bil_tarih.ToString("dd.MM.yy")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="5" class="text-center text-muted py-3">Kayıt bulunamadı.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        @* Son Log Hareketleri *@
+        <div class="col-sm-12 col-xl-5">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h6 class="mb-0"><i class="fa fa-history text-primary me-2"></i>Son Log Hareketleri</h6>
+                    <a href="@Url.Action("Log","SsdBildirim")" class="small text-primary">Tümünü Gör →</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm text-start align-middle table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Bildirim</th>
+                                <th>Geçiş</th>
+                                <th>Tarih</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.SonLoglar.Any())
+                            {
+                                @foreach (var l in Model.SonLoglar)
+                                {
+                                    <tr>
+                                        <td class="fw-semibold small">@(l.bil_isim ?? l.bil_id.ToString())</td>
+                                        <td>
+                                            @if (l.log_eski_durum == null)
+                                            {
+                                                <span class="text-muted small">—</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge @GetLogDurumBadge(l.log_eski_durum) me-1" style="font-size:.65rem;">@GetLogDurumAd(l.log_eski_durum)</span>
+                                            }
+                                            <span class="text-muted mx-1">→</span>
+                                            <span class="badge @GetLogDurumBadge(l.log_yeni_durum)" style="font-size:.65rem;">@GetLogDurumAd(l.log_yeni_durum)</span>
+                                        </td>
+                                        <td class="text-muted small">@l.log_tarih.ToString("dd.MM.yy HH:mm")</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="3" class="text-center text-muted py-3">Log bulunamadı.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script>
+        // ---- Razor → JS veri köprüsü ----
+        var aylikData  = @Html.Raw(JsonConvert.SerializeObject(Model.AylikAdet));
+        var ayLabels   = @Html.Raw(JsonConvert.SerializeObject(ayAdlari));
+
+        var durumLabels = @Html.Raw(JsonConvert.SerializeObject(Model.DurumLabels));
+        var durumData   = @Html.Raw(JsonConvert.SerializeObject(Model.DurumData));
+
+        var urunLabels  = @Html.Raw(JsonConvert.SerializeObject(Model.UrunLabels));
+        var urunData    = @Html.Raw(JsonConvert.SerializeObject(Model.UrunData));
+
+        var sebepLabels = @Html.Raw(JsonConvert.SerializeObject(Model.SebepLabels));
+        var sebepData   = @Html.Raw(JsonConvert.SerializeObject(Model.SebepData));
+
+        // ---- Renkler ----
+        // Durum renklerini label ismine göre sabit tut (sıra bağımsız)
+        var durumColorMap = {
+            'Yeni Bildirim':  'rgba(0,156,255,.80)',
+            'İnceleniyor':    'rgba(23,162,184,.80)',
+            'Aksiyonda':      'rgba(255,193,7,.85)',
+            'Kapatıldı':      'rgba(40,167,69,.85)',
+            'İade Sürecinde': 'rgba(220,53,69,.80)'
+        };
+        var durumBgColors = durumLabels.map(function(l) {
+            return durumColorMap[l] || 'rgba(108,117,125,.70)';
+        });
+        var pieColors = [
+            'rgba(0,156,255,.80)', 'rgba(255,99,132,.80)', 'rgba(255,193,7,.85)',
+            'rgba(40,167,69,.80)', 'rgba(153,102,255,.80)', 'rgba(255,159,64,.80)',
+            'rgba(23,162,184,.80)'
+        ];
+
+        // ---- 1. Aylık Trend (Bar) ----
+        var ctxAylik = document.getElementById('chartAylik');
+        if (ctxAylik) {
+            new Chart(ctxAylik, {
+                type: 'bar',
+                data: {
+                    labels: ayLabels,
+                    datasets: [{
+                        label: 'Bildirim Sayısı',
+                        data: aylikData,
+                        backgroundColor: 'rgba(0,156,255,.65)',
+                        borderColor: 'rgba(0,156,255,1)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1, precision: 0 },
+                            grid: { color: 'rgba(0,0,0,.05)' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // ---- 2. Durum Dağılımı (Doughnut) ----
+        var ctxDurum = document.getElementById('chartDurum');
+        if (ctxDurum && durumData.length > 0) {
+            new Chart(ctxDurum, {
+                type: 'doughnut',
+                data: {
+                    labels: durumLabels,
+                    datasets: [{
+                        data: durumData,
+                        backgroundColor: durumBgColors,
+                        borderWidth: 2,
+                        borderColor: '#f3f6f9'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    cutout: '60%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 12, font: { size: 12 } } }
+                    }
+                }
+            });
+        }
+
+        // ---- 3. Top Ürünler (Yatay Bar) ----
+        var ctxUrun = document.getElementById('chartUrun');
+        if (ctxUrun && urunLabels.length > 0) {
+            new Chart(ctxUrun, {
+                type: 'bar',
+                data: {
+                    labels: urunLabels,
+                    datasets: [{
+                        label: 'Bildirim',
+                        data: urunData,
+                        backgroundColor: urunLabels.map((_, i) =>
+                            'rgba(0,156,255,' + (0.85 - i * 0.12).toFixed(2) + ')'),
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1, precision: 0 },
+                            grid: { color: 'rgba(0,0,0,.05)' }
+                        },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // ---- 4. Sebep Dağılımı (Pie) ----
+        var ctxSebep = document.getElementById('chartSebep');
+        if (ctxSebep && sebepLabels.length > 0) {
+            new Chart(ctxSebep, {
+                type: 'pie',
+                data: {
+                    labels: sebepLabels,
+                    datasets: [{
+                        data: sebepData,
+                        backgroundColor: pieColors.slice(0, sebepLabels.length),
+                        borderWidth: 2,
+                        borderColor: '#f3f6f9'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { padding: 10, font: { size: 11 } } }
+                    }
+                }
+            });
+        }
+    </script>
+}

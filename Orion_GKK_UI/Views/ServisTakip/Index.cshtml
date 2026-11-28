@@ -1,0 +1,84 @@
+﻿@model List<Orion_GKK_UI.Dtos.ServisPortalDtos.GetFormTakipDto>
+@{
+    ViewData["Title"] = "Servis Takip";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-light rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h6 class="mb-0">Teknik Servis Hizmet Formları</h6>
+            <span class="badge bg-secondary">@Model.Count form</span>
+        </div>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">Henüz teknik servislerden gelen form bulunmuyor.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Form No</th>
+                            <th>Tarih</th>
+                            <th>Bildirim</th>
+                            <th>Servis</th>
+                            <th>Müşteri</th>
+                            <th>Sonuç</th>
+                            <th>Garanti</th>
+                            <th>Foto</th>
+                            <th>Anket</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var f in Model)
+                        {
+                            <tr>
+                                <td><b>@f.sf_no</b></td>
+                                <td>@f.sf_tarih.ToString("dd.MM.yyyy")</td>
+                                <td>@f.bil_isim</td>
+                                <td>@f.servis_adi</td>
+                                <td>@f.sf_musteri_adsoyad</td>
+                                <td>
+                                    @if (f.sf_sonuc_giderildi == true)
+                                    {
+                                        <span class="badge bg-success">Giderildi</span>
+                                    }
+                                    else if (f.sf_sonuc_giderildi == false)
+                                    {
+                                        <span class="badge bg-danger">Giderilemedi</span>
+                                    }
+                                </td>
+                                <td>@(f.sf_garanti_kapsaminda == true ? "Kapsamında" : f.sf_garanti_kapsaminda == false ? "Değil" : "-")</td>
+                                <td>@f.resim_sayisi</td>
+                                <td>
+                                    @if (f.anket_dolu)
+                                    {
+                                        <span class="badge bg-success">Dolu</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">Bekliyor</span>
+                                    }
+                                </td>
+                                <td><a class="btn btn-sm btn-primary" href="/ServisTakip/Detay?sfId=@f.sf_id">Detay</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

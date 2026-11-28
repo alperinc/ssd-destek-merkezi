@@ -1,0 +1,136 @@
+﻿@model IEnumerable<Orion_GKK_UI.Dtos.GkkKayitDtos.ResultGkkKayitDto>
+
+@{
+    ViewData["Title"] = "Gkk Kayıt Listesi";
+    Layout = "~/Views/Admin/Index.cshtml";  // Layout dosyanıza uygun şekilde düzenleyin
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                @* Alerts Section *@
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-exclamation-circle me-2"></i>
+                    Bu sayfa kontrol sürecindeki ve tamamlanan gkk kayıtlarını göstermektedir. İkonlara tıklayarak ilgili işlemleri gerçekleştirebilirsiniz.
+                    <br>
+                    <i class="bi bi-list-task"></i>   Görevlere Git<br />
+                    <i class="bi bi-pencil"></i>   Düzenleme
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <p class="h3 text-primary mb-0"># Bekleyen Kayıtlar</p>
+                    <a href="@Url.Action("Create", "GkkKayit")" class="btn btn-primary">
+                        GKK Ekle <i class="fa fa-plus ms-2"></i>
+                    </a>
+                </div>
+                <div class="table-responsive mt-3">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                         
+                                <th>Stok</th>
+                                <th>Örneklem Sayısı</th>
+                                <th>Stok Hareket Miktarı</th>
+                                @* <th>Sonuç</th> *@
+                                <th>Kontrol Eden</th>
+                             @*    <th>Statü</th> *@
+                               
+                                <th>Görev</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Where(m => m.gkk_sonuc == "Kontrol Süreci").OrderByDescending(m => m.gkk_islemtarihi)) // Kontrol Sürecinde olan kayıtlar
+                            {
+                                if (item.gkk_statu) // Statüsü aktif olan kayıtları göster
+                                {
+                                    <tr>
+                                        <td>@item.sh_adi</td>
+                                        <td style="display: none;">@item.sh_miktar</td>
+                                        <td>@item.gkk_orneklesemsayisi</td>
+                                        <td>@item.gkk_stokhareketmiktar</td>
+                                        <td style="display: none;">@item.gkk_sonuc</td>
+                                        <td>@item.gkk_kontroleden</td>
+
+                                        <td style="display: none;">@(item.gkk_statu ? "Aktif" : "Pasif")</td>
+                                     
+                                        <td>
+                                            <a asp-action="GorevlereGit" asp-route-id="@item.gkk_id" class="btn btn-dark" title="Görevleri Görüntüle">
+                                                <i class="bi bi-list-task"></i> <!-- Görevler için task list ikonu -->
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a asp-action="Update" asp-route-id="@item.gkk_id" class="btn btn-primary" title="Kaydı Güncelle">
+                                                <i class="bi bi-pencil"></i> <!-- Güncelle için kalem ikonu -->
+                                            </a>
+                                        </td>
+                       
+
+
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-12">
+            <div class="bg-dark text-light rounded h-100 p-4">
+                @* <h6 class="mb-4 text-light">Tamamlanan Kayıtlar</h6> *@
+                <p class="h3 text-light"># Tamamlanan Kayıtlar</p>
+
+                <div class="table-responsive">
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Stok</th>
+                                <th>Örneklem Sayısı</th>
+                                <th>Stok Hareket Miktarı</th>
+                                @* <th>Sonuç</th> *@
+                                <th>Kontrol Eden</th>
+                                @*    <th>Statü</th> *@
+
+                                <th>Görev</th>
+                                <th>İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Where(m => m.gkk_sonuc == "Tamamlandı").OrderByDescending(m => m.gkk_islemtarihi)) // Tamamlandı olan kayıtlar
+                            {
+                                if (item.gkk_statu) // Statüsü aktif olan kayıtları göster
+                                {
+                                    <tr>
+                                        <td>@item.sh_adi</td>
+                                        <td style="display: none;">@item.sh_miktar</td>
+                                        <td>@item.gkk_orneklesemsayisi</td>
+                                        <td>@item.gkk_stokhareketmiktar</td>
+                                        <td style="display: none;">@item.gkk_sonuc</td>
+                                        <td>@item.gkk_kontroleden</td>
+
+                                        <td style="display: none;">@(item.gkk_statu ? "Aktif" : "Pasif")</td>
+                                        <td>
+                                            <a asp-action="GorevlereGit" asp-route-id="@item.gkk_id" class="btn btn-light" title="Görevleri Görüntüle">
+                                                <i class="bi bi-list-task"></i> <!-- Görevler için task list ikonu -->
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a asp-action="Update" asp-route-id="@item.gkk_id" class="btn btn-primary" title="Kaydı Güncelle">
+                                                <i class="bi bi-pencil"></i> <!-- Güncelle için kalem ikonu -->
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

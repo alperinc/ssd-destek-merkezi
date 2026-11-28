@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Orion_GKK_UI.Dtos.SsdTipDtos.GetSsdTipDto>
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["Sebep Listesi"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="fa fa-info-circle me-2"></i>
+        @localizer["Bu sayfa sistemdeki tum sebep kayitlarini..."]
+        <ul class="mt-2" style="list-style-type: none; padding-left: 0;">
+            <li><i class="bi bi-pencil"></i> @localizer["Guncelle butonu mevcut sebebi duzenlemenize..."]</li>
+            <li><i class="fa fa-trash"></i> @localizer["Sil butonu sebebi sistemden kaldirmak icin kullanilir."]</li>
+        </ul>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">@localizer["Sebep Listesi"]</h3>
+                    <a href="@Url.Action("Create", "SsdTip")" class="btn btn-primary">
+                        @localizer["Yeni Sebep Ekle"]
+                        <i class="fa fa-plus"></i>
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>@localizer["Sebep Adi"]</th>
+                                <th>@localizer["Aciklama"]</th>
+                                <th>@localizer["Islemler"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.tip_ad</td>
+                                    <td>@item.tip_acik</td>
+                                    <td>
+                                        <a asp-action="Update" asp-route-id="@item.tip_id" class="btn btn-primary me-2" title="@localizer["Sebebi Guncelle"]">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@item.tip_id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-danger" title="@localizer["Sebebi Sil"]">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger mt-3">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

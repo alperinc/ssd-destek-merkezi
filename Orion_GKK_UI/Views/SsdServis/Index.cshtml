@@ -1,0 +1,106 @@
+﻿@model IEnumerable<Orion_GKK_UI.Dtos.SsdServisDtos.GetSsdServisDto>
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["SSD Servis Listesi"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <i class="fa fa-database me-2"></i>
+                    @localizer["Bu sayfa SSD servislerini listelemek icindir."]
+                    <br>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">@localizer["SSD Servis Listesi"]</h3>
+                    <a href="@Url.Action("Create", "SsdServis")" class="btn btn-primary">
+                        @localizer["Servis Ekle"] <i class="fa fa-plus ms-2"></i>
+                    </a>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" id="searchInputServis" class="form-control" placeholder="@localizer["Arama yapin..."]">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table" id="servisTable">
+                        <thead>
+                            <tr>
+                                <th>@localizer["Servis Adi"]</th>
+                                <th>@localizer["Telefon"]</th>
+                                <th>@localizer["Unvan"]</th>
+                                <th>@localizer["Durum"]</th>
+                                <th>@localizer["Adresler"]</th>
+                                <th>@localizer["Islemler"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.servis_adi</td>
+                                    <td>@item.servis_tel</td>
+                                    <td>@item.servis_bilgi</td>
+                                    <td>@item.servis_statu</td>
+                                    <td>@item.servis_bilgi2</td>
+                                    <td>
+                                        <a asp-action="Update" asp-route-id="@item.servis_id" class="btn btn-primary" title="@localizer["Servisi Guncelle"]">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        @{
+                                            var phoneNumber = new string(item.servis_tel.Where(char.IsDigit).ToArray());
+                                            string whatsappLink = null;
+                                            if (!string.IsNullOrEmpty(phoneNumber))
+                                            {
+                                                var whatsappMessage = "Merhaba, yeni bir ariza bildirimi var.";
+                                                var encodedMessage = Uri.EscapeDataString(whatsappMessage);
+                                                whatsappLink = $"https://api.whatsapp.com/send?phone={phoneNumber}&text={encodedMessage}";
+                                            }
+                                        }
+                                        @if (!string.IsNullOrEmpty(whatsappLink))
+                                        {
+                                            <a href="@whatsappLink" target="_blank" class="btn btn-success" title="@localizer["WhatsApp ile Bildirim"]">
+                                                <i class="bi bi-whatsapp"></i>
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @section Scripts {
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const searchInput = document.getElementById('searchInputServis');
+                            const table = document.getElementById('servisTable');
+                            const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+                            searchInput.addEventListener('keyup', function () {
+                                const filter = searchInput.value.toLowerCase();
+
+                                for (let i = 0; i < rows.length; i++) {
+                                    let rowText = rows[i].innerText.toLowerCase();
+
+                                    if (rowText.includes(filter)) {
+                                        rows[i].style.display = '';
+                                    } else {
+                                        rows[i].style.display = 'none';
+                                    }
+                                }
+                            });
+                        });
+                    </script>
+                }
+            </div>
+        </div>
+    </div>
+</div>

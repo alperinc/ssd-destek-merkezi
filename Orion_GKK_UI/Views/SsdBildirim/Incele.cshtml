@@ -1,0 +1,260 @@
+﻿@model Orion_GKK_UI.ViewModels.InceleSsdBildirimViewModel
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["SSD Bildirim İnceleme"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<div class="container pt-4">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="fa fa-info-circle me-2"></i>
+        @localizer["Bu sayfa, seçili SSD bildiriminin detaylarını incelemek ve yeni aksiyon tanımlamaları içindir. Ayrıca, geçmiş aksiyon tanımlamalarını görebilirsiniz."]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-primary">@localizer["Aksiyon Alma Formu"]</h3>
+        <a href="@Url.Action("Index", "SsdBildirim")" class="btn btn-dark d-flex justify-content-center align-items-center">
+            <i class="fa fa-home"></i>
+        </a>
+    </div>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @if (ViewBag.ModelErrors != null)
+    {
+        foreach (var error in ViewBag.ModelErrors)
+        {
+            <div class="alert alert-danger">@error</div>
+        }
+    }
+
+    <!-- Bildirim Bilgileri -->
+    <h4 class="text-secondary">@localizer["Bildirim Bilgileri"]</h4>
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label fw-bold">@localizer["Bildirim İsmi"]</label>
+            <input type="text" class="form-control" value="@Model.Bildirim.bil_isim" readonly />
+        </div>
+        <div class="col-md-6">
+            <label class="form-label fw-bold">@localizer["Tarih"]</label>
+            <input type="text" class="form-control" value="@Model.Bildirim.bil_tarih.ToString("dd.MM.yyyy")" readonly />
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label for="musteri_ad" class="form-label fw-bold">@localizer["Müşteri"]</label>
+            <input type="text" class="form-control" name="musteri_ad" id="musteri_ad" value="@Model.Bildirim.musteri_ad" readonly />
+        </div>
+        <div class="col-md-6">
+            <label for="yapitip_ad" class="form-label fw-bold">@localizer["Yapı Tipi"]</label>
+            <input type="text" class="form-control" name="yapitip_ad" id="yapitip_ad" value="@Model.Bildirim.yapitip_ad" readonly />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label for="urun_ad" class="form-label fw-bold">@localizer["Ürün"]</label>
+            <input type="text" class="form-control" name="urun_ad" id="urun_ad" value="@Model.Bildirim.urun_ad" readonly />
+        </div>
+        <div class="col-md-6">
+            <label for="garanti_ad" class="form-label fw-bold">@localizer["Garanti"]</label>
+            <input type="text" class="form-control" name="garanti_ad" id="garanti_ad" value="@Model.Bildirim.bil_garanti" readonly />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label for="sebep_ad" class="form-label fw-bold">@localizer["Sebep"]</label>
+            <input type="text" class="form-control" name="sebep_ad" id="sebep_ad" value="@Model.Bildirim.sebep_ad" readonly />
+        </div>
+        <div class="col-md-6">
+            <label for="adet_ad" class="form-label fw-bold">@localizer["Adet"]</label>
+            <input type="text" class="form-control" name="adet_ad" id="adet_ad" value="@Model.Bildirim.bil_adet" readonly />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label for="yonlendiren" class="form-label fw-bold">@localizer["Yönlendiren"]</label>
+            <input type="text" class="form-control" name="yonlendiren" id="yonlendiren" value="@Model.Bildirim.yonlendiren_ad" readonly />
+        </div>
+        <div class="col-md-6">
+            <label for="aciklama" class="form-label fw-bold">@localizer["Müşteri Bildirimi"]</label>
+            <textarea class="form-control" name="aciklama" id="aciklama" rows="3" readonly>@Model.Bildirim.bil_aciklama</textarea>
+        </div>
+    </div>
+
+    <!-- Geçmiş Aksiyonlar -->
+    <h4 class="text-secondary">@localizer["Geçmiş Aksiyonlar"]</h4>
+    @if (Model.AksiyonList != null && Model.AksiyonList.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>@localizer["Tür"]</th>
+                        <th>@localizer["Detay"]</th>
+                        <th>@localizer["Miktar"]</th>
+                        <th>@localizer["İlgili Kişi"]</th>
+                        <th>@localizer["Notlar"]</th>
+                        <th>@localizer["Tarih"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var aksiyon in Model.AksiyonList)
+                    {
+                        <tr>
+                            @if (aksiyon.aks_secim == "1")
+                            {
+                                <td><span class="badge bg-primary">@localizer["Servis"]</span></td>
+                                <td>@(aksiyon.servis_ad ?? "—")</td>
+                                <td class="text-muted">—</td>
+                            }
+                            else
+                            {
+                                <td><span class="badge bg-warning text-dark">@localizer["Kargo"]</span></td>
+                                <td>@(aksiyon.urun_ad ?? "—")@(aksiyon.urun_kod != null ? $" - {aksiyon.urun_kod}" : "")</td>
+                                <td>@aksiyon.aks_adet</td>
+                            }
+                            <td>@(aksiyon.personel_ad ?? "—")</td>
+                            <td>@(aksiyon.aks_bilgi ?? "—")</td>
+                            <td>@aksiyon.aks_tarih?.ToString("dd.MM.yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">@localizer["Bu bildirim için henüz bir aksiyon alınmadı."]</p>
+    }
+
+    <!-- Yeni Aksiyon Tanımlama Alanı -->
+    <h4 class="text-secondary">@localizer["Yeni Aksiyon Tanımlama Alanı"]</h4>
+    <form method="post" action="@Url.Action("Incele", "SsdBildirim", new { id = Model.Bildirim.bil_id })">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Aksiyon.aks_secim" class="form-label">@localizer["Seçim"]</label>
+            <select asp-for="Aksiyon.aks_secim" class="form-control" id="aks_secim">
+                <option value="">@localizer["Seçiniz"]</option>
+                @foreach (var secim in ViewBag.SecimListesi)
+                {
+                    <option value="@secim.Value">@secim.Text</option>
+                }
+            </select>
+            <span asp-validation-for="Aksiyon.aks_secim" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Aksiyon.aks_personel_id" class="form-label">@localizer["İlgili Kişi"]</label>
+            <select asp-for="Aksiyon.aks_personel_id" class="form-control">
+                <option value="">@localizer["Seçiniz"]</option>
+                @foreach (var personel in ViewBag.PersonelListesi)
+                {
+                    <option value="@personel.Value">@personel.Text</option>
+                }
+            </select>
+            <span asp-validation-for="Aksiyon.aks_personel_id" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3 servis-fields" style="display:none;">
+            <label asp-for="Aksiyon.aks_servis_id" class="form-label">@localizer["Servis"]</label>
+            <select asp-for="Aksiyon.aks_servis_id" class="form-control" id="aks_servis_id">
+                <option value="">@localizer["Lütfen bir servis seçin"]</option>
+                @if (ViewBag.ServisList != null)
+                {
+                    foreach (var servis in ViewBag.ServisList)
+                    {
+                        <option value="@servis.Value">@servis.Text</option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="Aksiyon.aks_servis_id" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3 kargo-fields" style="display:none;">
+            <label asp-for="Aksiyon.aks_urun_id" class="form-label">@localizer["Kargo/Ürün Seçimi"]</label>
+            <select asp-for="Aksiyon.aks_urun_id" class="form-control" id="aks_urun_id">
+                <option value="">@localizer["Lütfen bir ürün seçin"]</option>
+                @if (ViewBag.UrunList != null)
+                {
+                    foreach (var urun in ViewBag.UrunList)
+                    {
+                        <option value="@urun.Value">@urun.Text</option>
+                    }
+                }
+            </select>
+            <span asp-validation-for="Aksiyon.aks_urun_id" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3 kargo-fields" style="display:none;">
+            <label asp-for="Aksiyon.aks_adet" class="form-label">@localizer["Adet"]</label>
+            <input type="number" asp-for="Aksiyon.aks_adet" class="form-control" id="aks_adet" />
+            <span asp-validation-for="Aksiyon.aks_adet" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Aksiyon.aks_bilgi" class="form-label">@localizer["Bilgi"]</label>
+            <input type="text" asp-for="Aksiyon.aks_bilgi" class="form-control" />
+            <span asp-validation-for="Aksiyon.aks_bilgi" class="text-danger"></span>
+        </div>
+
+        @Html.HiddenFor(m => m.Aksiyon.bil_id)
+        @Html.HiddenFor(m => m.Aksiyon.aks_durum)
+
+        <button type="submit" class="btn btn-primary float-end">@localizer["Kaydet"]</button>
+        <br />
+        <br />
+    </form>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger mt-3">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        function updateFields() {
+            var secimValue = $("#aks_secim").val();
+
+            if (secimValue === "1") {
+                $(".servis-fields").show();
+                $(".kargo-fields").hide();
+                $("#aks_urun_id").val("");
+                $("#aks_adet").val(1);
+                $("#aks_servis_id").prop("disabled", false);
+            }
+            else if (secimValue === "2") {
+                $(".servis-fields").hide();
+                $(".kargo-fields").show();
+                $("#aks_servis_id").val("").prop("disabled", true);
+            }
+            else {
+                $(".servis-fields").hide();
+                $(".kargo-fields").hide();
+            }
+        }
+
+        updateFields();
+        $("#aks_secim").change(updateFields);
+    });
+</script>

@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Orion_GKK_UI.Dtos.KontrolResimDtos.ResultKontrolResimDto>
+
+@{
+    ViewData["Title"] = "Kontrol Resimler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <h6 class="mb-4">Kontrol Resimler</h6>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Resim ID</th>
+                            <th scope="col">Resim Yolu</th>
+                            <th scope="col">Resim KT</th>
+                            <th scope="col">Aksiyonlar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td>
+                                    <img src="@Url.Content($"~/{item.ResimYolu}")" alt="Resim" style="width: 100px; height: auto;" />
+                                </td>
+                                <td>@item.ResimKT</td>
+                                <td>
+                                    <a href="@Url.Action("UpdateKontrolResim", "KontrolResim", new { id = item.Id })" class="btn btn-primary">Güncelle</a>
+                                    <a href="@Url.Action("DeleteKontrolResim", "KontrolResim", new { id = item.Id })" class="btn btn-danger">Sil</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <a href="@Url.Action("CreateKontrolResim", "KontrolResim")" class="btn btn-success">Yeni Kontrol Resim Ekle</a>
+            </div>
+        </div>
+    </div>
+</div>

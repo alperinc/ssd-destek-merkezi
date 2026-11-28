@@ -1,0 +1,84 @@
+﻿@model IEnumerable<Orion_GKK_UI.Dtos.SsdUrunDtos.GetSsdUrunDto>
+@using Microsoft.AspNetCore.Mvc.Localization;
+@inject IViewLocalizer localizer;
+
+@{
+    ViewData["Title"] = localizer["SSD Ürün Listesi"];
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<div class="container-fluid pt-4 px-4">
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="bg-light rounded h-100 p-4">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fa fa-database me-2"></i>
+                    @localizer["Bu sayfa SSD ürünlerini listelemek içindir."]
+                    <br>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-primary mb-0">@ViewData["Title"]</h3>
+                    <a href="@Url.Action("Create", "SsdUrun")" class="btn btn-primary">
+                        @localizer["Ürün Ekle"] <i class="fa fa-plus ms-2"></i>
+                    </a>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" id="searchInputUrun" class="form-control" placeholder="@localizer["Arama yapın..."]">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table" id="urunTable">
+                        <thead>
+                            <tr>
+                                <th>@localizer["Ürün Adı"]</th>
+                                <th>@localizer["Ürün Kodu"]</th>
+                                <th>@localizer["İşlemler"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.urun_ad</td>
+                                    <td>@item.urun_kod</td>
+                                    <td>
+                                        <a asp-action="Update" asp-route-id="@item.urun_id" class="btn btn-primary" title="@localizer["Ürünü Güncelle"]">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @section Scripts {
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            const searchInput = document.getElementById('searchInputUrun');
+                            const table = document.getElementById('urunTable');
+                            const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+                            searchInput.addEventListener('keyup', function () {
+                                const filter = searchInput.value.toLowerCase();
+
+                                for (let i = 0; i < rows.length; i++) {
+                                    let rowText = rows[i].innerText.toLowerCase();
+
+                                    if (rowText.includes(filter)) {
+                                        rows[i].style.display = '';
+                                    } else {
+                                        rows[i].style.display = 'none';
+                                    }
+                                }
+                            });
+                        });
+                    </script>
+                }
+            </div>
+        </div>
+    </div>
+</div>
