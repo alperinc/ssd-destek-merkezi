@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Third-party admin template and front-end libraries
+Orion_GKK_UI/wwwroot/dashmin-1.0.0/** linguist-vendored
+Orion_GKK_UI/wwwroot/lib/** linguist-vendored
